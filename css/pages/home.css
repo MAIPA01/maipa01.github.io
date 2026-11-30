@@ -254,8 +254,9 @@
 }
 
 /* specialization + diploma thesis (education entries) */
-.tl-field { font-size: 14px; color: #e6e6e6; margin-bottom: 8px; }
-.tl-field span { display: block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.8; color: #8a8a8a; text-transform: uppercase; }
+.tl-spec { margin: 6px 0 12px; }
+.tl-spec-label { display: inline-block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.6; color: #fff; background: var(--red); padding: 4px 7px; text-transform: uppercase; box-shadow: inset 0 -2px 0 var(--red-dark); }
+.tl-spec-name { display: block; margin-top: 5px; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--red-bright); }
 .tl-thesis { margin-top: 12px; padding: 12px 14px; background: rgba(209, 23, 23, .08); border: 1px dashed rgba(209, 23, 23, .55); }
 .tl-thesis-label { display: flex; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 7px; line-height: 1.8; color: var(--red-bright); text-transform: uppercase; }
 .tl-thesis-label .icon { width: 14px; height: 14px; fill: currentColor; }

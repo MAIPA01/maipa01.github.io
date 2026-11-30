@@ -17,10 +17,6 @@
         "en": "Lodz, Poland",
         "pl": "Łódź, Polska"
       },
-      "description": {
-        "en": "Team game projects (ZTGK), my own engine and renderer in C++/OpenGL.",
-        "pl": "Zespołowe projekty gier (ZTGK), własny silnik i renderer w C++/OpenGL."
-      },
       "specialization": {
         "en": "Computer Game and Simulation Technologies.",
         "pl": "Technologie gier i symulacji komputerowych."
@@ -51,10 +47,6 @@
       "location": {
         "en": "Lodz, Poland",
         "pl": "Łódź, Polska"
-      },
-      "description": {
-        "en": "Team game projects (ZTGK), UI and Rendering Engine.",
-        "pl": "Zespołowe projekty gier (ZTGK), UI i Silnik Renderujący."
       },
       "specialization": {
         "en": "Game and Interactive Systems Technologies.",

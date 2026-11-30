@@ -88,8 +88,8 @@ function renderJourney(tl = {}) {
       <article class="tl-card reveal">
         <p class="tl-date"><time datetime="${esc(e.start)}">${esc(monthLabel(e.start))}</time> — ${e.end ? `<time datetime="${esc(e.end)}">${esc(monthLabel(e.end))}</time>` : `<span class="tl-now">${esc(t('sections.journey.present'))}</span>`}${draftBadge(e)}</p>
         <h3>${txt(e.title)}</h3>
+        ${e.specialization ? `<p class="tl-spec"><span class="tl-spec-label">${esc(t('sections.journey.specialization'))}</span><span class="tl-spec-name">${txt(e.specialization)}</span></p>` : ''}
         ${placeHTML || e.location ? `<p class="tl-place">${placeHTML}${e.location ? `<span class="tl-loc">${icon('pin')}${txt(e.location)}</span>` : ''}</p>` : ''}
-        ${e.specialization ? `<p class="tl-field"><span>${esc(t('sections.journey.specialization'))}</span>${txt(e.specialization)}</p>` : ''}
         ${e.description ? `<p class="tl-desc">${inlineMD(tr(e.description))}</p>` : ''}
         ${thesisHTML(e.thesis)}
         ${e.grade ? `<p class="tl-grade"><span>${esc(t('sections.journey.grade'))}</span><b>${txt(e.grade)}</b></p>` : ''}
