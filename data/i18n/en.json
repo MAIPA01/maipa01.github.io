@@ -21,7 +21,8 @@
     "themeDay": "Day",
     "themeNight": "Night",
     "journey": "Journey",
-    "toolbox": "Tools"
+    "toolbox": "Tools",
+    "beyond": "Beyond code"
   },
   "hero": {
     "greeting": "> hello world_",

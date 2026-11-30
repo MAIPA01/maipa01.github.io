@@ -21,7 +21,8 @@
     "themeDay": "Dzień",
     "themeNight": "Noc",
     "journey": "Droga",
-    "toolbox": "Narzędzia"
+    "toolbox": "Narzędzia",
+    "beyond": "Poza kodem"
   },
   "hero": {
     "greeting": "> witaj świecie_",

@@ -19,10 +19,12 @@ export function renderChrome(page) {
     <button class="nav-toggle" type="button" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span></button>
     <nav class="nav-links" aria-label="Main">
       <a href="${home}#about" data-i18n="nav.about">About</a>
+      <a href="${home}#toolbox" data-i18n="nav.toolbox">Toolbox</a>
       <a href="${home}#journey" data-i18n="nav.journey">Journey</a>
       <a href="${home}#projects" data-i18n="nav.projects">Projects</a>
       <a href="${home}#models" data-i18n="nav.models">3D</a>
       <a href="${home}#characters" data-i18n="nav.characters">Characters</a>
+      <a href="${home}#beyond" data-i18n="nav.beyond">Beyond</a>
       <a href="${home}#contact" data-i18n="nav.contact">Contact</a>
       <div class="nav-tools">
         <button class="theme-toggle" type="button" data-i18n-attr="aria-label:nav.theme; title:nav.theme" aria-label="Theme">
@@ -128,7 +130,7 @@ export function initNav() {
     if (!e.isIntersecting) return;
     links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'projects', 'models', 'characters', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  ['about', 'toolbox', 'projects', 'models', 'characters', 'beyond', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
 export function initLanguageSwitch() {
