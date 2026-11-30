@@ -60,7 +60,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     G.spawn({ top: resumed && !session.get('maipa-spawn') });
     G.applyLocks();
     G.updateHud(true);
-    G.showToast(G.ui.isTouch ? G.T().startTouch : G.T().start, 8);
+    G.showToast(G.text('start'), 8);
     G.blip(440, 0.1, 'square', 2);
     last = performance.now();
     raf = requestAnimationFrame(loop);
@@ -69,6 +69,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
 
   function stop() {
     if (!G.active) return;
+    G.exitCarGame();                       // leaves the phone full view too
     G.active = false;
     cancelAnimationFrame(raf);
     opts.onActiveChange?.(false);

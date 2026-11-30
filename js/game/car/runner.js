@@ -7,8 +7,16 @@
      ramp    – drive over it for a big jump (the car tilts back);
                bonus stars hang along the jump → extra points
    R = restart, E = get out, ESC = quit the play mode.
+
+   Phones / tablets: the game fills the whole screen ("full view"): the page bar
+   disappears, the view is scaled so the jumps fit, the road runs along the bottom
+   edge, and the phone is turned to landscape when the browser allows it.
    ========================================================= */
-import { clamp, fill, overlaps, pickWeighted, store } from '../util.js';
+import { cachedImage, clamp, fill, overlaps, pickWeighted, store } from '../util.js';
+
+const VIEW_ABOVE = 430;   // full view: world px above the road (the highest ramp jump fits)
+const VIEW_MIN_W = 720;   // … and at least this much road ahead (portrait phones)
+const GROUND_PX = 108;    // screen px of asphalt below the road line: the touch buttons sit there, not on the road
 
 export function installCarRunner(G) {
   const { CAR, input, player, ui } = G;
@@ -32,12 +40,59 @@ export function installCarRunner(G) {
     return egg && document.querySelector(egg.at);
   };
 
-  /** the game area = the band element on the page */
+  /* ---------- full view (touch devices) ---------- */
+  const view = cg.view = { on: false, zoom: 1, backdrop: null };
+  const root = document.documentElement;
+  /** fullscreen + landscape lock — only where the browser allows it (needs a tap) */
+  const landscape = async () => {
+    try {
+      if (!document.fullscreenElement) await root.requestFullscreen?.({ navigationUI: 'hide' });
+      await screen.orientation?.lock?.('landscape');
+    } catch { /* not allowed (e.g. iPhone): the "turn your phone" hint stays */ }
+    updateRotateHint();
+  };
+  const rotateHint = document.createElement('div');
+  rotateHint.className = 'game-rotate';
+  rotateHint.hidden = true;
+  rotateHint.addEventListener('click', (e) => { if (e.target.closest('button')) landscape(); });
+  document.body.appendChild(rotateHint);
+  function updateRotateHint() {
+    const show = view.on && innerHeight > innerWidth;
+    rotateHint.hidden = !show;
+    if (show) rotateHint.innerHTML = `<span>${G.T().rotate || ''}</span><button type="button">${G.T().fullscreen || '⤢'}</button>`;
+  }
+  function setView(on) {
+    view.on = on;
+    root.classList.toggle('game-full', on);
+    if (on) {
+      landscape();
+      // the band's own picture becomes the background of the full view
+      const url = getComputedStyle(carSpot() || document.body).backgroundImage.match(/url\(["']?([^"')]+)["']?\)(?!.*url\()/)?.[1];
+      if (url) cachedImage(url).then((img) => { view.backdrop = img; });
+    } else {
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      screen.orientation?.unlock?.();
+    }
+    updateRotateHint();
+  }
+  addEventListener('resize', updateRotateHint);
+
+  /** the game area = the band element on the page, or the whole screen in the full view */
   G.layoutCarGame = () => {
-    const r = carSpot() && G.rectOf(carSpot());
+    let r;
+    if (view.on) {
+      view.zoom = Math.min((innerHeight - GROUND_PX) / VIEW_ABOVE, innerWidth / VIEW_MIN_W);
+      r = { x: 0, y: 0, w: innerWidth / view.zoom, h: innerHeight / view.zoom };
+    } else r = carSpot() && G.rectOf(carSpot());
     if (!r || !cg.L) return;
+    const road = r.y + r.h - (view.on ? GROUND_PX / view.zoom : 34);
+    // the road moved (page reflow, phone rotated): everything on it moves too
+    const dy = cg.road ? road - cg.road : 0;
+    cg.obstacles.forEach((o) => { o.y += dy; o.baseY += dy; });
+    cg.stars.forEach((q) => { q.y += dy; });
+    cg.oy += dy;
     cg.left = r.x; cg.right = r.x + r.w; cg.top = r.y; cg.bottom = r.y + r.h;
-    cg.road = r.y + r.h - 34;
+    cg.road = road;
     cg.ox = r.x + Math.max(40, r.w * 0.14);
     if (cg.ground && !cg.ramp) cg.oy = groundY();
   };
@@ -47,8 +102,10 @@ export function installCarRunner(G) {
     G.mode = 'car';
     document.body.classList.add('game-car');
     G.setBubble('');
+    if (G.ui.isTouch) setView(true);
+    cg.road = 0;
     resetCarGame();
-    G.showToast(first ? G.T().carFound : G.T().carStart, first ? 7 : 4);
+    G.showToast(G.text(first ? 'carFound' : 'carStart'), first ? 7 : 4);
     G.blip(220, 0.15, 'sawtooth', 2);
   };
 
@@ -73,7 +130,12 @@ export function installCarRunner(G) {
     G.hideToast();
     document.body.classList.remove('game-car');
     G.particles = G.particles.filter((q) => !q.car);
-    const b = box();
+    let b = box();
+    if (view.on) {   // back on the page: next to the band, where the car stood
+      setView(false);
+      const r = G.rectOf(carSpot()) || { x: 0, y: scrollY + 200, w: innerWidth, h: 200 };
+      b = { x: r.x + Math.max(40, r.w * 0.14), y: r.y + r.h - 120 };
+    }
     Object.assign(player, { x: clamp(b.x, 0, G.docWidth() - player.w), y: b.y - player.h, vy: -380, ground: null, wall: null });
     G.updateHud(true);
   };
@@ -301,16 +363,29 @@ export function installCarRunner(G) {
     G.burst(b.x + b.w, b.y + b.h / 2, 24, '#ffb347');
     G.blip(110, 0.35, 'sawtooth', 0.4);
     // stays until restart / getting out (hideToast in resetCarGame / exitCarGame)
-    G.showToast(`${fill(G.T().carOver, { score })}${record ? `  ${G.T().newRecord}` : ''}`, Infinity);
+    G.showToast(`${fill(G.text('carOver'), { score })}${record ? `  ${G.T().newRecord}` : ''}`, Infinity);
     G.updateHud(true);
   }
 
-  G.carCamera = (dt) => G.scrollToward((cg.top + cg.bottom) / 2, dt, 6);
+  G.carCamera = (dt) => { if (!view.on) G.scrollToward((cg.top + cg.bottom) / 2, dt, 6); };
+  /** full view: the whole screen (world px × zoom) — on the page: page coordinates */
+  G.carViewport = () => (view.on ? { ox: 0, oy: 0, zoom: view.zoom } : { ox: scrollX, oy: scrollY, zoom: 1 });
 
   /* ---------- drawing ---------- */
   G.drawCarGame = (ox, oy) => {
-    const W = innerWidth;
+    const W = view.on ? cg.right : innerWidth;
     const top = cg.top - oy, road = cg.road - oy;
+    if (view.on) {   // full view: the band's picture as the background (cover), dimmed
+      ctx.fillStyle = '#0b0b0b'; ctx.fillRect(0, 0, W, cg.bottom);
+      const img = view.backdrop;
+      if (img) {
+        const k = Math.max(W / img.width, cg.bottom / img.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(img, (W - img.width * k) / 2, (cg.bottom - img.height * k) / 2, img.width * k, img.height * k);
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, cg.bottom);
+      }
+    }
     // road + shade for contrast
     ctx.fillStyle = 'rgba(10,10,10,.78)'; ctx.fillRect(0, road, W, cg.bottom - cg.road);
     ctx.fillStyle = '#d11717'; ctx.fillRect(0, road, W, 4);

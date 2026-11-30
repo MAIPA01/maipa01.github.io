@@ -29,6 +29,14 @@ export function installUI(G) {
   if (ui.isTouch) { ui.touch.classList.add('enabled'); ui.toast.classList.add('touch'); }
   ui.playNodes = [ui.canvas, ui.hud, ui.toast, ui.bubble, ui.touch];
   [...ui.playNodes, ui.picker, ui.garage].forEach((n) => { n.hidden = true; document.body.appendChild(n); });
+  // menus close with their ✕ button or a tap on the dark background (phones have no ESC)
+  // (the background reacts to pointerdown: the click of the tap that opened the menu must not close it)
+  [ui.picker, ui.garage].forEach((menu) => {
+    menu.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) G.press('quit'); });
+    menu.addEventListener('pointerdown', (e) => { if (e.target === menu) G.press('quit'); });
+  });
+  /** the ✕ button of the character picker / garage */
+  G.closeButton = () => `<button type="button" class="game-menu-close" data-close aria-label="${G.T().close || 'Close'}">✕</button>`;
 
   let toastLeft = 0;
   G.showToast = (msg, secs = 3) => {
@@ -40,12 +48,13 @@ export function installUI(G) {
   };
   G.hideToast = () => { ui.toast.classList.add('hide'); toastLeft = 0; helpOpen = false; };
 
+
   /** H: the controls for the current mode (the same text as when the game starts) — H again hides it */
   let helpOpen = false;
   G.toggleHelp = () => {
     if (helpOpen && !ui.toast.classList.contains('hide')) { G.hideToast(); return; }
     const tx = G.T();
-    const text = G.mode === 'car' ? tx.carStart : ui.isTouch ? tx.startTouch : tx.start;
+    const text = G.mode === 'car' ? G.text('carStart') : G.text('start');
     G.showToast(text, 12);
     helpOpen = true;
   };

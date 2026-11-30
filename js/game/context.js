@@ -53,6 +53,8 @@ export function createContext(cfg = {}, opts = {}) {
     run: { start: null, time: 0, done: false },   // challenge timer
     menu: null,              // 'picker' | 'garage' | null — menus pause the game
   };
+  /** text for this device: "<key>Touch" on phones / tablets when it exists */
+  G.text = (key) => { const tx = G.T(); return (G.ui?.isTouch && tx[`${key}Touch`]) || tx[key]; };
   G.releaseAll = () => { Object.keys(G.input).forEach((k) => { G.input[k] = false; }); };
   G.docWidth = () => document.documentElement.clientWidth;
   return G;

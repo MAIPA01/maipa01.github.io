@@ -184,7 +184,15 @@
     "nextNone": "To ostatni poziom — czeka finał!",
     "nextLocked": "Najpierw ukończ tu wyzwanie (T).",
     "bonus": "+{points}",
-    "shieldHit": "TARCZA!"
+    "shieldHit": "TARCZA!",
+    "carFoundTouch": "SEKRET ZNALEZIONY! Wyścig Challengerem: A skok · ▼ docisk pod dronami · rampy = wielkie skoki · E wysiądź · X wyjście",
+    "carStartTouch": "A skok · ▼ docisk pod dronami · rampy = wielkie skoki + gwiazdki · E wysiądź · X wyjście",
+    "carOverTouch": "KRAKSA! Wynik: {score} · A jeszcze raz · E wysiądź",
+    "garageHintTouch": "Dotknij, by kupić / użyć · ✕ zamyka. Monety zdobywasz, kończąc wyzwania na poziomach.",
+    "pickHintTouch": "Dotknij postaci · ✕ zamyka",
+    "close": "Zamknij",
+    "rotate": "Obróć telefon poziomo — będzie widać więcej",
+    "fullscreen": "PEŁNY EKRAN"
   },
   "errors": {
     "load": "Nie udało się wczytać plików z danymi. Jeśli otworzyłeś index.html bezpośrednio z dysku, uruchom lokalny serwer: python -m http.server i wejdź na http://localhost:8000"

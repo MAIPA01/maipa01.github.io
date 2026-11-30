@@ -57,12 +57,17 @@ export function installRender(G) {
   G.draw = () => {
     const ox = scrollX, oy = scrollY;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    if (G.mode === 'challenge') drawCoins(ox, oy);
-    if (G.mode === 'car') G.drawCarGame(ox, oy);
-    drawParticles(ox, oy);
-    if (G.mode !== 'car') {
-      drawPlayer(ox, oy);
-      G.positionBubble(p.x - ox + p.w / 2, p.y - oy - 10);
+    if (G.mode === 'car') {   // on the page, or scaled to the whole screen on phones
+      const v = G.carViewport();
+      ctx.save(); ctx.scale(v.zoom, v.zoom);
+      G.drawCarGame(v.ox, v.oy);
+      drawParticles(v.ox, v.oy);
+      ctx.restore();
+      return;
     }
+    if (G.mode === 'challenge') drawCoins(ox, oy);
+    drawParticles(ox, oy);
+    drawPlayer(ox, oy);
+    G.positionBubble(p.x - ox + p.w / 2, p.y - oy - 10);
   };
 }

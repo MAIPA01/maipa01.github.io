@@ -374,3 +374,9 @@ tools/                  optimize-images.py, obfuscate-model.py, validate-data.py
 `import { bootPage } from '../core/index.js'; bootPage({ page: 'nazwa', render(data) { … } });`
 **Nowa funkcja gry:** nowy plik w `js/game/` z `export function installCośTam(G) { G.mojaFunkcja = … }`
 i jedno wywołanie w `js/game/index.js`.
+
+**Na telefonie:** przyciski na dole ekranu, menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
+Gra autem włącza się na **cały ekran**: znika pasek strony, widok jest przeskalowany tak, by zmieściły się skoki z rampy,
+droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **A** (skok) po prawej,
+**✕** i **?** u góry. Telefon obraca się poziomo, jeśli przeglądarka na to pozwala (Android/Chrome — pełny ekran);
+na iPhonie pojawia się prośba „Obróć telefon poziomo” z przyciskiem pełnego ekranu.

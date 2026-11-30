@@ -37,9 +37,9 @@ export function installGarage(G) {
   function renderNoCar() {
     const tx = G.T();
     ui.garage.innerHTML = `<div class="game-garage-box" role="dialog" aria-label="${escapeHTML(tx.garage)}">
-      <h2>${escapeHTML(tx.garage)}</h2>
+      ${G.closeButton()}<h2>${escapeHTML(tx.garage)}</h2>
       <div class="game-garage-empty"><canvas class="silhouette"></canvas><p>${escapeHTML(tx.garageNoCar)}</p></div>
-      <small class="hint">G / ESC</small></div>`;
+      <small class="hint">${G.ui.isTouch ? '✕' : 'G / ESC'}</small></div>`;
     const cv = ui.garage.querySelector('canvas');
     const { body, wheels } = G.carEquip();
     G.paintCarPreview(cv, body, wheels);
@@ -70,10 +70,10 @@ export function installGarage(G) {
       return html ? `<h3>${escapeHTML(title)}</h3><div class="game-garage-list">${html}</div>` : '';
     };
     ui.garage.innerHTML = `<div class="game-garage-box" role="dialog" aria-label="${escapeHTML(tx.garage)}">
-      <h2>${escapeHTML(tx.garage)}</h2>
+      ${G.closeButton()}<h2>${escapeHTML(tx.garage)}</h2>
       <div class="wallet"><i></i>${escapeHTML(fill(tx.wallet, { coins: p.wallet, total }))}</div>
       ${section('body', tx.garageBodies)}${section('wheels', tx.garageWheels)}${section('upgrade', tx.garageUpgrades)}
-      <small class="hint">${escapeHTML(tx.garageHint)}</small></div>`;
+      <small class="hint">${escapeHTML(G.text('garageHint'))}</small></div>`;
 
     // previews: a body with your wheels / your body with these wheels
     ui.garage.querySelectorAll('canvas[data-kind]').forEach((cv) => {

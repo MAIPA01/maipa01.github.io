@@ -96,3 +96,33 @@ body.play-mode .game-locked .card-link { cursor: not-allowed; }
 .hud-shields { display: inline-flex; gap: 4px; }
 .hud-shields img { width: 16px; height: 16px; image-rendering: pixelated; }
 .hud-shields img.used { opacity: .25; filter: grayscale(1); }
+
+/* ✕ in the character picker / garage (phones have no ESC) */
+.game-menu-close {
+  position: sticky; top: 0; float: right; z-index: 2; margin: -12px -12px 0 8px; width: 40px; height: 40px;
+  font: 700 22px/1 system-ui, sans-serif; color: #fff; background: var(--red); box-shadow: inset 0 -3px 0 var(--red-dark);
+}
+.game-menu-close:hover { background: var(--red-bright); }
+.game-picker-box { position: relative; }
+
+/* car game on a touch screen: only the car buttons — ▼ on the left, E + A on the right, ✕ / ? at the top */
+body.game-car .game-touch .pad button:not([data-k="down"], [data-k="act"], [data-k="jump"]) { display: none; }
+body.game-car .game-touch .pad { display: flex; align-items: flex-end; gap: 12px; }
+body.game-car .game-touch [data-k="down"], body.game-car .game-touch [data-k="jump"] { width: 84px; height: 84px; font-size: 22px; opacity: .9; }
+body.game-car .game-touch [data-k="act"] { width: 56px; height: 56px; }
+body.game-car .game-touch [data-k="down"] { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); }
+body.game-car .game-touch { bottom: max(14px, env(safe-area-inset-bottom)); padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
+
+/* full view (car game on phones): no page bar, no scrolling, the game covers the screen */
+html.game-full { overflow: hidden; }
+html.game-full .site-nav, html.game-full .skip-link { display: none; }
+html.game-full .game-hud { top: 8px; left: max(12px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 150px); overflow: hidden; }
+html.game-full .game-canvas { pointer-events: auto; touch-action: none; }   /* taps don't reach the page below */
+html.game-full .game-toast { top: 52px; bottom: auto; }
+html.game-full .game-touch button.quit, html.game-full .game-touch button.help { top: 8px; }
+.game-rotate {
+  position: fixed; left: 50%; top: 128px; transform: translateX(-50%); z-index: 62; width: max-content; max-width: 92vw;
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-family: var(--font-pixel); font-size: 8px; line-height: 1.6;
+  color: #fff; background: rgba(11,11,11,.9); border: 2px solid #ffd34d;
+}
+.game-rotate button { font-family: inherit; font-size: 8px; color: #111; background: #ffd34d; padding: 8px; white-space: nowrap; }

@@ -184,7 +184,15 @@
     "nextNone": "This is the last level — the finale awaits!",
     "nextLocked": "Complete the challenge here first (T).",
     "bonus": "+{points}",
-    "shieldHit": "SHIELD!"
+    "shieldHit": "SHIELD!",
+    "carFoundTouch": "SECRET FOUND! The Challenger runner: A jump · ▼ slam down under drones · ramps = big jumps · E get out · X quit",
+    "carStartTouch": "A jump · ▼ slam down under drones · ramps = big jumps + stars · E get out · X quit",
+    "carOverTouch": "CRASH! Score: {score} · A again · E get out",
+    "garageHintTouch": "Tap to buy / use · ✕ closes. Coins come from completing level challenges.",
+    "pickHintTouch": "Tap a character · ✕ closes",
+    "close": "Close",
+    "rotate": "Turn your phone sideways for the best view",
+    "fullscreen": "FULL SCREEN"
   },
   "errors": {
     "load": "Couldn't load the data files. If you opened index.html straight from disk, run a local server instead: python -m http.server and open http://localhost:8000"

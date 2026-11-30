@@ -47,10 +47,10 @@ export function installCharacters(G) {
     const tx = G.T();
     const eggs = G.eggCount();
     ui.picker.innerHTML = `<div class="game-picker-box" role="dialog" aria-label="${escapeHTML(tx.pick)}">
-      <h2>${escapeHTML(tx.pick)}</h2>
+      ${G.closeButton()}<h2>${escapeHTML(tx.pick)}</h2>
       <div class="game-picker-list">${list.map((c, i) => `<button type="button" class="game-picker-item${c.locked ? ' locked' : ''}" data-i="${i}" aria-pressed="${i === pickIndex}"${c.locked ? ` title="${escapeHTML(tx.lockedCharHint)}"` : ''}>
         <canvas width="16" height="16"></canvas>${escapeHTML(c.locked ? tx.lockedChar : c.name)}</button>`).join('')}</div>
-      <small>${escapeHTML(tx.pickHint)}</small>
+      <small>${escapeHTML(G.text('pickHint'))}</small>
       ${eggs.total ? `<small class="game-picker-eggs"><i class="egg-icon"></i>${eggs.found}/${eggs.total}</small>` : ''}</div>`;
     ui.picker.hidden = false;
     ui.picker.querySelectorAll('.game-picker-item').forEach((b) => b.addEventListener('click', () => { pickIndex = +b.dataset.i; confirm(); }));
