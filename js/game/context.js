@@ -11,11 +11,10 @@ const DEFAULT_PHYSICS = {
   wallSlideSpeed: 140, climbSpeed: 170, climbStamina: 4, wallJumpPush: 360, elementWalls: false,
 };
 const DEFAULT_CAR = {
-  enabled: true, secretAt: '.band-1',
-  size: { w: 32, h: 16 }, hitbox: { x: 1, y: 3, w: 30, h: 13 },
-  wheelSize: 8, wheelFrames: 4, wheelAnchors: [[4, 8], [22, 8]],
+  enabled: true,
+  wheelSize: 8, wheelAnchors: [[7, 13], [26, 13]], exhaust: [1, 11.5],
   speed: 430, speedUp: 14, maxSpeed: 1150, gravity: 2600, jumpVelocity: 900, slamSpeed: 1700, rampVelocity: 1350,
-  bodies: [], wheels: [], upgrades: [], obstacles: [],
+  bodies: [], wheels: [], upgrades: [], obstacles: [], bonus: null,
 };
 /** Fallback texts — the real ones come from data/i18n/<lang>.json → "game". */
 const DEFAULT_TEXTS = {

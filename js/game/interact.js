@@ -2,21 +2,16 @@
    E = interact with the element you stand on.
    What happens is configured in data/game.json → "interact":
    CSS selector → action (open-project, open-team, back, click,
-   select-character). The hidden car spot (car.secretAt) starts the
-   car game. A small bubble above the player shows what E will do.
+   select-character). Easter eggs (eggs.js) come after that.
+   A small bubble above the player shows what E will do.
    ========================================================= */
-import { fill, store, session } from './util.js';
+import { fill, session } from './util.js';
 
 export function installInteract(G) {
   const { player } = G;
 
-  const inSecretSpot = () => {
-    if (!G.carReady() || G.mode !== 'free') return false;
-    const spot = G.CAR.secretAt && document.querySelector(G.CAR.secretAt);
-    const r = spot && G.rectOf(spot);
-    const p = player;
-    return !!r && p.x + p.w > r.x && p.x < r.x + r.w && p.y + p.h > r.y && p.y < r.y + r.h;
-  };
+  /** the playable character for a card in the "Characters" section */
+  const characterForCard = (cardId) => G.characters().find((c) => (c.card === cardId || c.id === cardId) && !c.locked);
 
   G.interactTarget = () => {
     const g = player.ground;
@@ -24,11 +19,12 @@ export function installInteract(G) {
       for (const [sel, action] of G.interactMap) {
         const target = g.closest(sel);
         if (!target) continue;
-        if (action === 'select-character' && !G.characters().some((c) => c.id === target.dataset.char)) continue;
+        if (action === 'select-character' && !characterForCard(target.dataset.char)) continue;
         return { el: target, action };
       }
     }
-    if (inSecretSpot()) return { action: 'car' };
+    const egg = G.eggHere();
+    if (egg) return { action: 'egg', egg: egg.egg, el: egg.el };
     return null;
   };
 
@@ -41,8 +37,8 @@ export function installInteract(G) {
       }
       case 'open-team': return tx.openProject;
       case 'back': return tx.back;
-      case 'select-character': return fill(tx.pickHere, { name: G.characters().find((c) => c.id === it.el.dataset.char)?.name || '' });
-      case 'car': return store.get('maipa-secrets', {}).car ? tx.carHint : '';   // stays secret until found
+      case 'select-character': return fill(tx.pickHere, { name: characterForCard(it.el.dataset.char)?.name || '' });
+      case 'egg': return G.eggFound(it.egg.id) ? G.tr(it.egg.hint) || tx.open : '';   // stays secret until found
       default: return tx.open;
     }
   };
@@ -52,7 +48,7 @@ export function installInteract(G) {
     const it = G.interactTarget();
     document.querySelectorAll('.game-hover').forEach((n) => { if (!it || n !== it.el) n.classList.remove('game-hover'); });
     const label = it ? bubbleText(it) : '';
-    if (it && label) it.el?.classList.add('game-hover');
+    if (it && label && it.action !== 'egg') it.el?.classList.add('game-hover');
     G.setBubble(label);
   };
 
@@ -61,7 +57,7 @@ export function installInteract(G) {
     if (!it) return;
     G.blip(660, 0.06);
     switch (it.action) {
-      case 'car': G.startCarGame(); return;
+      case 'egg': G.useEgg(it.egg); return;
       case 'open-project':
       case 'open-team': {
         const a = it.el.querySelector('a.card-link') || it.el.closest('a');
@@ -79,7 +75,7 @@ export function installInteract(G) {
         it.el.click();
         return;
       }
-      case 'select-character': G.setCharacter(it.el.dataset.char, { announce: true }); return;
+      case 'select-character': G.setCharacter(characterForCard(it.el.dataset.char)?.id, { announce: true }); return;
       default: it.el.click();
     }
   };

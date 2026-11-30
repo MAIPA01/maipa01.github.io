@@ -19,7 +19,9 @@
     "home": "Home",
     "theme": "Toggle day / night mode",
     "themeDay": "Day",
-    "themeNight": "Night"
+    "themeNight": "Night",
+    "journey": "Journey",
+    "toolbox": "Tools"
   },
   "hero": {
     "greeting": "> hello world_",
@@ -61,6 +63,26 @@
       "title": "Contact",
       "subtitle": "let's talk",
       "text": "Want to work together, have a question about one of my projects or found a bug in a game? Reach out — I'm happy to talk."
+    },
+    "toolbox": {
+      "title": "Toolbox",
+      "subtitle": "languages, engines & tools I use"
+    },
+    "journey": {
+      "title": "Journey",
+      "subtitle": "education & experience",
+      "education": "Education",
+      "work": "Experience",
+      "present": "present",
+      "grade": "Final grade",
+      "draft": "DRAFT — visible only locally"
+    },
+    "beyond": {
+      "title": "Beyond code",
+      "subtitle": "languages & hobbies",
+      "languages": "Languages",
+      "hobbies": "Hobbies",
+      "native": "native"
     }
   },
   "projects": {
@@ -97,10 +119,11 @@
   },
   "footer": {
     "note": "This page is playable — press P or the PLAY button.",
-    "madeBy": "Made by"
+    "madeBy": "Made by",
+    "pixelArtShort": "Pixel art by me"
   },
   "game": {
-    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · grab the page edge and ↑ climb · E use · T challenge · G garage · C character · R to the top · ESC quit",
+    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · ESC quit",
     "startTouch": "PLAY MODE — buttons below · T challenge · G garage · X quits",
     "open": "E: open",
     "collected": "coins",
@@ -136,7 +159,7 @@
     "carOver": "CRASH! Score: {score} · SPACE again · E get out",
     "score": "score",
     "garage": "GARAGE",
-    "wallet": "Coins: {coins} (all levels: {total})",
+    "wallet": "Coins: {coins} (everything costs {total})",
     "garageUpgrades": "Tuning",
     "garageHint": "↑ ↓ choose · ENTER buy / use · G or ESC close. Coins come from completing level challenges.",
     "equipped": "IN USE",
@@ -146,7 +169,18 @@
     "garageBusy": "The garage is closed during a challenge.",
     "garageBodies": "Body",
     "garageWheels": "Wheels",
-    "allDone": "PORTFOLIO COMPLETED! Taking you to the finale…"
+    "allDone": "PORTFOLIO COMPLETED! Taking you to the finale…",
+    "eggFound": "EASTER EGG {count}/{total}: {name}!",
+    "eggAgain": "Easter egg already found ({count}/{total}).",
+    "eggs": "eggs",
+    "garageNoCar": "You don't have a car yet. Rumour says one is parked somewhere on the home page…",
+    "lockedChar": "???",
+    "lockedCharHint": "locked — find an easter egg",
+    "lockedItem": "secret",
+    "next": "N: next level → {level}",
+    "nextNone": "This is the last level — the finale awaits!",
+    "nextLocked": "Complete the challenge here first (T).",
+    "bonus": "+{points}"
   },
   "errors": {
     "load": "Couldn't load the data files. If you opened index.html straight from disk, run a local server instead: python -m http.server and open http://localhost:8000"
@@ -218,6 +252,7 @@
     "home": "Back to the home page",
     "projects": "Browse projects",
     "preview": "PREVIEW — the real page needs every level completed",
-    "pageTitle": "Portfolio completed! · MAIPA"
+    "pageTitle": "Portfolio completed! · MAIPA",
+    "eggs": "Easter eggs"
   }
 }

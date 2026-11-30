@@ -2,8 +2,8 @@
    MAIPA portfolio — home page. Everything comes from /data/*.json.
    ========================================================= */
 import {
-  bootPage, $, $$, esc, txt, tr, t, icon, visible, tagsHTML, linksHTML, projectUrl,
-  openLightbox, mountModel, playableCharacters, projectCardHTML, homeProjectOrder,
+  bootPage, $, $$, esc, txt, tr, t, icon, visible, draftCls, tagsHTML, linksHTML, projectUrl,
+  openLightbox, mountModel, playableCharacters, projectCardHTML, homeProjectOrder, inlineMD, currentLanguage,
 } from '../core/index.js';
 const home = { filter: '*', typeToken: 0, characters: [], viewers: new Map() };
 
@@ -12,6 +12,9 @@ initDelegatedEvents();
 
 function render(d) {
   renderProfile(d.profile);
+  renderToolbox(d.profile);
+  renderJourney(d.timeline);
+  renderBeyond(d.profile);
   renderProjects(d.projects);
   renderModelTiles(d.projects);
   renderCharacters(d.characters);
@@ -40,6 +43,83 @@ function renderProfile(p) {
       ${tagsHTML(s.tags)}
     </article>`).join('');
   typeRoles(tr(p.roles) || []);
+}
+
+/** small label shown on "draft": true items (they are visible only on localhost) */
+const draftBadge = (item) => (item?.draft ? `<span class="draft-badge" title="${esc(t('sections.journey.draft'))}">DRAFT</span>` : '');
+/** hides a whole section (and its menu link) when it has nothing to show */
+function showSection(id, on) {
+  $(`#${id}`).hidden = !on;
+  const link = $(`.nav-links a[href$="#${id}"]`);
+  if (link) link.hidden = !on;
+}
+
+/* ---------- Toolbox: languages, engines, IDEs, version control… ---------- */
+function renderToolbox(p) {
+  const groups = (p.toolbox || []).filter(visible).map((g) => ({ ...g, items: (g.items || []).filter(visible) })).filter((g) => g.items.length);
+  showSection('toolbox', groups.length);
+  $('.toolbox').innerHTML = groups.map((g) => `
+    <article class="tool-group reveal${draftCls(g)}">
+      <h3>${icon(g.icon || 'wrench')}<span>${txt(g.title)}</span>${draftBadge(g)}</h3>
+      <ul class="tool-list">${g.items.map((it) => `<li class="tool${draftCls(it)}">${txt(it.name)}${it.note ? `<small>${txt(it.note)}</small>` : ''}${draftBadge(it)}</li>`).join('')}</ul>
+    </article>`).join('');
+}
+
+/* ---------- Journey: education + work on one roadmap, sorted by date ---------- */
+const monthLabel = (ym) => {
+  if (!ym) return t('sections.journey.present');
+  const [y, m] = ym.split('-').map(Number);
+  return new Intl.DateTimeFormat(currentLanguage(), { month: 'short', year: 'numeric' }).format(new Date(y, m - 1, 1));
+};
+function renderJourney(tl = {}) {
+  const items = [
+    ...(tl.education || []).filter(visible).map((e) => ({ ...e, kind: 'education' })),
+    ...(tl.work || []).filter(visible).map((e) => ({ ...e, kind: 'work' })),
+  ].sort((a, b) => a.start.localeCompare(b.start) || (a.end || '9999').localeCompare(b.end || '9999'));
+  showSection('journey', items.length);
+  $('.journey-legend').innerHTML = ['education', 'work'].map((k) =>
+    `<span class="legend-item legend-${k}"><i></i>${icon(k === 'education' ? 'school' : 'work')}${esc(t(`sections.journey.${k}`))}</span>`).join('');
+  $('.roadmap').innerHTML = items.map((e) => {
+    const place = tr(e.place);
+    const placeHTML = place ? (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(place)}</a>` : esc(place)) : '';
+    return `
+    <li class="tl-item tl-${e.kind}${e.end ? '' : ' tl-current'}${draftCls(e)}">
+      <span class="tl-dot" aria-hidden="true">${icon(e.kind === 'education' ? 'school' : 'work')}</span>
+      <article class="tl-card reveal">
+        <p class="tl-date"><time datetime="${esc(e.start)}">${esc(monthLabel(e.start))}</time> — ${e.end ? `<time datetime="${esc(e.end)}">${esc(monthLabel(e.end))}</time>` : `<span class="tl-now">${esc(t('sections.journey.present'))}</span>`}${draftBadge(e)}</p>
+        <h3>${txt(e.title)}</h3>
+        ${placeHTML || e.location ? `<p class="tl-place">${placeHTML}${e.location ? `<span class="tl-loc">${icon('pin')}${txt(e.location)}</span>` : ''}</p>` : ''}
+        ${e.description ? `<p class="tl-desc">${inlineMD(tr(e.description))}</p>` : ''}
+        ${e.grade ? `<p class="tl-grade"><span>${esc(t('sections.journey.grade'))}</span><b>${txt(e.grade)}</b></p>` : ''}
+        <span class="tl-kind">${esc(t(`sections.journey.${e.kind}`))}</span>
+      </article>
+    </li>`;
+  }).join('');
+}
+
+/* ---------- Beyond code: languages + hobbies ---------- */
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+function renderBeyond(p) {
+  const langs = (p.languages || []).filter(visible);
+  const hobbies = (p.hobbies || []).filter(visible);
+  showSection('beyond', langs.length || hobbies.length);
+  $('.langs').closest('.beyond-col').hidden = !langs.length;
+  $('.hobbies').closest('.beyond-col').hidden = !hobbies.length;
+  $('.langs').innerHTML = langs.map((l) => {
+    const native = l.level === 'native';
+    const filled = native ? CEFR.length : CEFR.indexOf(l.level) + 1;
+    return `
+    <article class="lang-card reveal${draftCls(l)}">
+      <div class="lang-head"><h4>${txt(l.name)}</h4><span class="lang-level">${native ? esc(t('sections.beyond.native')) : esc(l.level)}</span></div>
+      <div class="lang-bar" role="img" aria-label="${esc(native ? t('sections.beyond.native') : l.level)}">${CEFR.map((c, i) => `<i class="${i < filled ? 'on' : ''}" title="${c}"></i>`).join('')}</div>
+      ${l.label ? `<p class="lang-label">${txt(l.label)}</p>` : ''}${draftBadge(l)}
+    </article>`;
+  }).join('');
+  $('.hobbies').innerHTML = hobbies.map((h) => `
+    <article class="hobby-card reveal${h.accent ? ` hobby-${esc(h.accent)}` : ''}${draftCls(h)}"${h.id ? ` data-hobby="${esc(h.id)}"` : ''}>
+      ${icon(h.icon || 'heart')}
+      <div><h4>${txt(h.title)}${draftBadge(h)}</h4>${h.text ? `<p>${inlineMD(tr(h.text))}</p>` : ''}</div>
+    </article>`).join('');
 }
 
 function typeRoles(roles) {
@@ -132,7 +212,8 @@ function renderCharacters(cfg) {
   $('.nav-links a[href$="#characters"]').hidden = !list.length;
   home.characters = list;
   home.viewers.forEach((v) => v.destroy()); home.viewers.clear();
-  const playable = new Set(playableCharacters().map((c) => c.id));
+  // pixel-art version of the character (data/game.json → characters, "character": "<card id>")
+  const sprites = new Map(playableCharacters({ includeLocked: false }).filter((g) => g.card).map((g) => [g.card, g]));
 
   $('.characters-grid').innerHTML = list.map((c, ci) => {
     const imgs = c.images;
@@ -149,7 +230,7 @@ function renderCharacters(cfg) {
           <img src="${esc(imgs[0].src)}" alt="${txt(imgs[0].alt || c.name)}" loading="lazy">
         </button>
         ${dots}
-        ${playable.has(c.id) ? `<span class="char-sprite" style="--sprite:url('${esc(new URL(c.game.sprite, location.href).href)}')" aria-hidden="true"></span>` : ''}
+        ${sprites.has(c.id) ? `<span class="char-sprite" style="--sprite:url('${esc(new URL(sprites.get(c.id).sprite, location.href).href)}')" aria-hidden="true"></span>` : ''}
         <div class="character-3d"></div>
       </div>
       <div class="character-body">

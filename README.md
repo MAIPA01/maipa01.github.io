@@ -19,17 +19,20 @@ Nagłówek, stopka, tryb dzień/noc, wybór języka i tryb gry działają na ka�
 ## Gdzie co edytować
 | Plik | Co zawiera |
 |---|---|
-| `data/profile.json` | imię, role w hero, „O mnie”, statystyki, karty umiejętności |
+| `data/profile.json` | imię, role w hero, „O mnie”, statystyki, karty umiejętności, **narzędzia**, **języki**, **hobby**, prawa autorskie w stopce |
+| `data/timeline.json` | **edukacja i doświadczenie** → sekcja „Droga” (roadmapa) |
 | `data/projects.json` | projekty (gry, silniki, biblioteki, aplikacje, **modele 3D**) + kategorie |
 | `data/teams.json` | zespoły: nazwa, logo, opis, członkowie (id osób), linki |
 | `data/people.json` | osoby: imię i nazwisko, linki (GitHub, itch…), `"me": true` przy Tobie |
-| `data/characters.json` | postacie (pozy, opis, model VRM/GLB, sprite do gry) |
+| `data/characters.json` | karty postaci (pozy, opis, model VRM/GLB) |
 | `data/socials.json` | kontakty i social media |
-| `data/game.json` | tryb gry: fizyka, platformy, auto, animacje |
+| `data/game.json` | tryb gry: **grywalne postacie**, **easter eggi**, fizyka, platformy, auto i garaż |
 | `data/i18n/*.json` | tłumaczenia interfejsu (menu, przyciski, tytuły sekcji, teksty gry) |
 
 Ogólne zasady: każdy tekst może być zwykłym napisem albo `{"en": "...", "pl": "..."}`;
 `"hidden": true` chowa element bez kasowania; link z pustym `"url"` jest ukryty.
+`"draft": true` (szkic) — element widać **tylko lokalnie** (`localhost`) z żółtą przerywaną ramką i etykietą DRAFT,
+a na prawdziwej stronie go nie ma. Tak oznaczyłem wpisy, których nie znałem (daty studiów, IDE…) — popraw je i usuń `"draft"`.
 
 ### Podpowiedzi w VS Code (schematy JSON)
 Każdy plik w `data/` ma na górze `"$schema"` (plus `.vscode/settings.json`), więc VS Code:
@@ -189,13 +192,26 @@ Co realnie pomaga (od najskuteczniejszego):
 4. **Modele VRoid**: na VRoid Hub możesz zablokować pobieranie, ale plik `.vrm` wrzucony do repo GitHub Pages jest publiczny —
    używaj `.vrm.obf`.
 
-## Postacie (`data/characters.json`)
-`images` (pozy), `description`, `tags`, `links`, `model` (`.vrm`, `.glb` lub ich `.obf`) oraz `game`:
-```json
-"game": { "sprite": "assets/game/characters/remi.png" }
-```
-Postać z `game` jest grywalna (wybór klawiszem **C**, albo stań na jej karcie i wciśnij **E**).
-Opcjonalnie w `game`: `frameWidth`, `frameHeight`, `hitbox`, `animations` — nadpisują domyślne z `data/game.json`.
+## Sekcje „Narzędzia”, „Droga” i „Poza kodem”
+- **Narzędzia** (`profile.json` → `toolbox`): grupy z ikoną (`code`, `engine`, `wrench`, `branch`, `brush`…) i listą `items`
+  (`name` + opcjonalny `note`, np. wersja języka).
+- **Droga** (`data/timeline.json`): `education` i `work` — każdy wpis: `start` / `end` (`"RRRR-MM"`, brak `end` = obecnie),
+  `title`, `place`, `location`, `description`, `url`, a dla studiów `grade` (ocena końcowa). Strona sama układa wszystko
+  po dacie na jednej drodze: edukacja po lewej, praca po prawej (na telefonie jedna kolumna).
+- **Poza kodem** (`profile.json` → `languages`, `hobbies`): język + poziom (`A1`…`C2` albo `native`) + opcjonalny opis poziomu;
+  hobby: `id`, `icon`, `title`, `text`, `accent: "folk"` (pasy jak na stroju łowickim). `id` hobby można użyć w easter eggu.
+- **Stopka** (`profile.json` → `copyright`): rok od którego, właściciel, notka „wszelkie prawa zastrzeżone” i informacja, że pixel art jest Twój.
+
+## Postacie
+- **Karty** w sekcji „Postacie”: `data/characters.json` — `images` (pozy), `description`, `tags`, `links`, `model` (`.vrm`, `.glb` lub ich `.obf`).
+- **Grywalne postacie**: `data/game.json` → `characters` (całe ustawienia gry w jednym pliku):
+  ```jsonc
+  { "id": "remi", "character": "remi", "sprite": "assets/game/characters/remi/remi.png" },   // "character" = id karty z characters.json
+  { "id": "folk-dancer", "name": {"en": "Folk Dancer", "pl": "Tancerka ludowa"},
+    "sprite": "assets/game/characters/folk-dancer/folk-dancer.png", "unlock": "folk-dance" }  // bez karty, odblokowana easter eggiem
+  ```
+  `character` łączy postać z kartą (stąd nazwa i E na karcie wybiera tę postać). Opcjonalnie: `name`, `frameWidth`, `frameHeight`,
+  `hitbox`, `animations` (nadpisują `player`). Z `unlock` postać jest pod **C** czarną sylwetką „???” aż do znalezienia easter egga.
 
 ## Języki
 Przełącznik w menu (EN/PL). Język wybiera się sam według przeglądarki i jest zapamiętywany; wymuszenie: `?lang=pl`.
@@ -216,13 +232,14 @@ Strona jest poziomem: górne krawędzie elementów to platformy, a **boki strony
 | ← → / A D | ruch |
 | Spacja / Z / K / ↑ / W | skok, w powietrzu drugi skok |
 | dociśnij do boku strony w powietrzu | chwyć się ściany; ↑ wspinaczka (ograniczona wytrzymałość), ↓ zjazd, Spacja odbicie |
-| ↓ na platformie | zeskok |
+| ↓ na platformie | zeskok — **trzymaj ↓**, a postać spada przez kolejne platformy |
 | E | użyj: otwórz projekt / zespół, wróć, wybierz postać, kliknij link |
 | F | machnij |
 | C | wybór postaci |
 | **T** | **wyzwanie** na tej stronie |
 | **G** | **garaż** (tuning auta za monety) |
-| R | bez wyzwania: na górę strony · w wyzwaniu: od nowa · w grze autem: od nowa |
+| R | bez wyzwania (i po wygranym wyzwaniu): na górę strony · w trakcie wyzwania: od nowa · w grze autem: od nowa |
+| **N** | **następny poziom** (gdy ten jest ukończony) — od razu, bez startu wyzwania |
 | Esc | zamyka garaż / wybór postaci, poza tym wyjście z trybu gry |
 
 **Tryb swobodny** (po P): chodzisz po stronie, monet nie ma.
@@ -236,27 +253,45 @@ Wyjście z trybu gry (Esc) przerywa wyzwanie.
 (najpierw siatka projektów, potem modele 3D). Zablokowane mają kłódkę, ukończone — ptaszka. Blokady działają **tylko w trybie gry** —
 zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 nie są poziomami (można po nich chodzić, ale nie ma wyzwania).
 
-**Garaż (G):** auto składa się z **karoserii** i **kół** (każde osobno do kupienia, koła mają wspólną animację obrotu)
-oraz **tuningu**: sportowe sprężyny (wyższy skok), nitro-skok (drugi skok), klatka bezpieczeństwa (przetrwanie jednej kraksy).
-Ceny liczą się same: waga przedmiotu / suma wag × **wszystkie monety możliwe do zdobycia na wszystkich poziomach**,
-więc za komplet ukończonych wyzwań kupisz dokładnie wszystko. Przedmiot z `"weight": 0` jest darmowy (startowy).
+**Easter eggi** (`data/game.json` → `easterEggs`): miejsce na stronie (selektor CSS `at`) — stań na nim / dotknij go i wciśnij **E**.
+```jsonc
+{ "id": "folk-dance", "name": {...}, "at": ".hobby-card[data-hobby=\"folk-dance\"]",
+  "hint": {...},      // dymek nad postacią — pokazuje się dopiero PO znalezieniu (przed znalezieniem nic nie zdradza)
+  "message": {...} }  // komunikat przy pierwszym znalezieniu
+{ "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
+```
+Wszystko, co ma `"unlock": "<id egga>"` (postacie w `characters`, karoserie/koła/tuning w `car`), jest zablokowane
+(czarne / „???”) do znalezienia egga, a potem darmowe. Licznik znalezionych jest w HUD, pod **C** i na stronie finału
+(aktualizuje się też po przejściu gry). Nowy egg = nowy wpis w JSON, bez zmian w kodzie.
 
-**Sekret:** gdzieś na stronie głównej, w odpowiednim miejscu, E robi coś specjalnego 🙂 (`data/game.json` → `car.secretAt`).
+**Garaż (G):** zamknięty, dopóki nie znajdziesz auta („nie masz jeszcze auta”). Auto składa się z **karoserii** i **kół**
+(każde osobno do kupienia, koła mają wspólną animację obrotu) oraz **tuningu**. **Ceny są stałe** (`"price"` w monetach,
+0 = darmowe od początku) — dodanie projektów nie zmienia trudności, najwyżej zostanie graczowi trochę monet.
+Teraz wszystko kosztuje razem 173, a do zdobycia jest 187 (`python tools/validate-data.py` pokazuje sumę cen).
+Domyślnie założona jest pierwsza darmowa karoseria i pierwsze darmowe koła z listy.
+
 W grze autem: przeszkody na ziemi przeskakujesz, **drony** latają tuż nad dachem — przelatują nad autem na ziemi,
-ale jeśli jesteś jeszcze w powietrzu po skoku, musisz szybko docisnąć **↓**. **Rampa** wybija auto wysoko (auto przechyla się do tyłu).
+ale jeśli jesteś jeszcze w powietrzu po skoku, musisz szybko docisnąć **↓**. **Rampa** wybija auto wysoko (auto przechyla się do tyłu),
+a wzdłuż lotu wiszą **gwiazdki** (`car.bonus`, +25 pkt każda — inne niż monety z wyzwań).
 
 **Auto w `data/game.json` → `car`** (wszystkie obrazki w `assets/game/car/`):
 ```jsonc
-"bodies":    [{ "id": "midnight", "name": {"en": "Midnight", "pl": "Północ"}, "sprite": "assets/game/car/bodies/midnight.png", "weight": 1 }],
-"wheels":    [{ "id": "sport", "name": {...}, "sprite": "assets/game/car/wheels/sport.png", "weight": 1 }],
-"upgrades":  [{ "id": "shield", "name": {...}, "description": {...}, "icon": "assets/game/car/upgrades/shield.png", "weight": 3 }],
-"obstacles": [{ "id": "drone", "sprite": "assets/game/car/obstacles/drone.png", "kind": "air", "frames": 2, "fps": 10, "chance": 2 }],
-"wheelAnchors": [[4, 8], [22, 8]]      // lewy górny róg każdego koła na karoserii (w pikselach sprite'a)
+"wheelAnchors": [[7, 13], [26, 13]],   // ŚRODKI kół na karoserii (piksele karoserii) — działa dla kół każdego rozmiaru i skali
+"exhaust": [1, 11.5],                  // rura wydechowa (piksele karoserii)
+"bodies": [{ "id": "monster-truck", "sprite": "...", "price": 20,
+             "wheelAnchors": [[7, 12], [26, 12]], "exhaust": [0, 6],      // nadpisania tylko dla tej karoserii
+             "hitbox": { "x": 0, "y": 0, "w": 32, "h": 20 },               // opcjonalnie; bez niego liczy się sam z obrazka + kół
+             "size": { "w": 32, "h": 16 }, "frames": 2, "fps": 6,          // animowana karoseria (klatki obok siebie)
+             "pixelScale": 4 }],
+"wheels": [{ "id": "sport-big", "sprite": "...", "price": 6, "size": 16,   // rozmiar klatki koła (duże koła: 16)
+             "frames": [0, 1, 2, 3], "pixelScale": 4 }],                  // kolejność klatek obrotu
+"upgrades": [{ "id": "springs", "icon": "...", "price": 15, "effect": { "jumpMultiplier": 1.22 } }],
+                                       // efekty: jumpMultiplier, airJumps (dodatkowe skoki), shields (przetrwane kraksy)
+"obstacles": [{ "id": "drone", "sprite": "...", "kind": "air", "frames": 2, "fps": 10, "chance": 2, "pixelScale": 4 }],
+"bonus": { "sprite": "assets/game/car/bonus/star/star.png", "frames": 4, "fps": 10, "points": 25, "perRamp": 5 }
 ```
-- karoseria: 32×16 px **bez kół**; koła: pasek `wheelFrames` klatek po `wheelSize` px (np. 4 klatki 8×8 → 32×8);
-- przeszkody: `kind` = `ground` (przeskocz), `air` (dron — pojawia się zaraz za przeszkodą naziemną), `ramp` (rampa);
-  `chance` = jak często; animowane — klatki obok siebie + `frames`, `fps`;
-- id tuningu (`springs`, `doubleJump`, `shield`) są w kodzie gry — nazwy, opisy, ikony i ceny zmieniasz w JSON.
+- przeszkody: `kind` = `ground` (przeskocz), `air` (dron — leci tuż nad dachem TWOJEGO auta), `ramp` (rampa); `chance` = jak często;
+- `pixelScale` można nadpisać w karoserii, kołach, przeszkodzie i gwiazdce (domyślnie `car.pixelScale`, a bez niego globalne `pixelScale`).
 
 ### Strona „Portfolio ukończone!” (`finale.html`)
 Po ukończeniu wyzwania na **ostatnim** poziomie gra sama przenosi na `finale.html`: fajerwerki na całej stronie,
@@ -266,12 +301,13 @@ przycisk **„Portfolio ukończone!”**. Wejście na `finale.html` bez ukończe
 **Podgląd bez przechodzenia gry:**
 - lokalnie: http://localhost:8000/finale.html?preview (działa tylko na `localhost` — na prawdziwej stronie `?preview` nic nie daje);
 - albo w konsoli przeglądarki (F12): `maipa.completeAll()` (zalicza wszystkie poziomy + monety), potem odśwież;
-  `maipa.resetProgress()` czyści postęp. `maipa.progress()` pokazuje zapisany stan.
+  `maipa.resetProgress()` czyści postęp, `maipa.findAllEggs()` znajduje wszystkie easter eggi, `maipa.eggs()` pokazuje,
+  które masz, a `maipa.resetAll()` czyści wszystko (postęp, eggi, rekordy) — jak przy pierwszej wizycie.
 
 Postęp (ukończone poziomy, monety, zakupy) zapisuje się w przeglądarce (`localStorage`: `maipa-progress`).
 
 ### Własne sprite'y (Aseprite)
-Każda postać ma jeden poziomy pasek klatek 16×16 (`assets/game/characters/<id>.png`), układ wspólny:
+Każda postać ma jeden poziomy pasek klatek 17×17 (`assets/game/characters/<id>/<id>.png`), układ wspólny:
 
 | klatki | animacja |
 |---|---|
@@ -284,8 +320,9 @@ Każda postać ma jeden poziomy pasek klatek 16×16 (`assets/game/characters/<id
 | 12 | zjazd po ścianie |
 
 Aseprite: **File → Export Sprite Sheet → Sheet type: Horizontal Strip**, bez paddingu. Inny układ/rozmiar ustawisz w `data/game.json` → `player`
-(albo per postać w `characters.json` → `game`). Auto: `assets/game/car/` (opis wyżej), moneta: `assets/game/coin.png`.
-Obecne sprite'y to placeholdery wygenerowane skryptem `tools/placeholder-sprites.py`.
+(albo per postać w `data/game.json` → `characters`). Auto: `assets/game/car/` (opis wyżej), moneta: `assets/game/coin/coin.png`.
+`python tools/placeholder-sprites.py` tworzy placeholdery **tylko brakujących** plików (teraz: gwiazdka za rampę i ludowe koła) —
+Twoich sprite'ów nigdy nie nadpisuje.
 
 ## Podgląd lokalny
 Nie otwieraj plików dwuklikiem (przeglądarka blokuje JSON z dysku). W folderze repo:
@@ -311,7 +348,7 @@ js/pages/               jeden plik na stronę: home.js, project.js (+ project/),
 js/game/                tryb gry (spis modułów w js/game/index.js):
   index.js                createPlayMode(), pętla gry
   context.js              konfiguracja + wspólny stan „G”
-  player.js, physics.js, level.js, input.js, interact.js, challenge.js, progress.js, hud.js, ui.js, render.js, ...
+  player.js, physics.js, level.js, input.js, interact.js, eggs.js (easter eggi), challenge.js, progress.js, hud.js, ui.js, render.js, ...
   car/parts.js, car/runner.js, car/garage.js   auto: części, gra, garaż
 js/vendor/              model-viewer, three.js + three-vrm (bez CDN)
 data/                   TREŚĆ

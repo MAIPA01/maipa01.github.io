@@ -6,7 +6,7 @@
    - FREE (after pressing P): walk, jump, climb the page edges, open projects with E.
      R = back to the top of the page.
    - CHALLENGE (T): coins above cards/blocks, timer, level completion (challenge.js).
-   - CAR (secret): E inside the band with the car render → endless runner (car/runner.js).
+   - CAR (secret, an easter egg): E inside the band with the car render → endless runner (car/runner.js).
    ESC leaves the play mode (or closes an open menu).
 
    Modules (each adds functions to the shared context G, see context.js):
@@ -14,7 +14,8 @@
      audio.js        8-bit sounds                  progress.js  saved progress, levels, locks
      level.js        platforms & coins from DOM    physics.js   landing / falling / walls
      characters.js   characters + picker (C)       player.js    movement, climbing, camera
-     interact.js     E actions + hint bubble       challenge.js T challenge + rewards
+     interact.js     E actions + hint bubble       challenge.js T challenge + rewards, N next level
+     eggs.js         easter eggs (data/game.json)
      hud.js          top bar                       input.js     keyboard + touch buttons
      render.js       drawing                       car/         parts, runner, garage
    ========================================================= */
@@ -30,6 +31,7 @@ import { installPlayer } from './player.js';
 import { installInteract } from './interact.js';
 import { installChallenge } from './challenge.js';
 import { installHud } from './hud.js';
+import { installEggs } from './eggs.js';
 import { installInput } from './input.js';
 import { installRender } from './render.js';
 import { installCarParts } from './car/parts.js';
@@ -45,6 +47,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
   installPhysics(G);
   installCharacters(G);
   installPlayer(G);
+  installEggs(G);
   installInteract(G);
   installChallenge(G);
   installHud(G);

@@ -20,7 +20,7 @@ export function installUI(G) {
     <div class="pad pad-left"><button class="small" data-k="pick">C</button><button class="small" data-k="restart">R</button>
       <button class="small" data-k="challenge">T</button><button class="small" data-k="garage">G</button>
       <button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
-    <div class="pad pad-right"><button class="small" data-k="act">E</button><button class="small" data-k="wave">F</button><span></span>
+    <div class="pad pad-right"><button class="small" data-k="act">E</button><button class="small" data-k="wave">F</button><button class="small" data-k="next">N</button>
       <button data-k="down" aria-label="Down">▼</button><button data-k="up" aria-label="Up">▲</button><button class="jump" data-k="jump" aria-label="Jump">A</button></div>
     <button data-k="quit" class="quit" aria-label="Quit">X</button>`);
   ui.picker = el('div', 'game-picker');

@@ -17,6 +17,23 @@ export function installChallenge(G) {
     document.body.classList.remove('game-challenge');
     G.applyLocks(); G.updateHud(true);
   };
+  /** true while the "GG" celebration is running (challenge done, coins still on screen) */
+  G.challengeWon = () => G.mode === 'challenge' && run.done;
+  /** R after winning: no restart — end the challenge and go to the top */
+  G.finishWonChallenge = () => { if (G.challengeWon()) endChallenge(); };
+
+  /** N: go straight to the next level (in free mode — the challenge there starts only with T) */
+  G.nextLevel = () => {
+    const tx = G.T();
+    if (G.mode === 'car' || (G.mode === 'challenge' && !run.done)) return;
+    if (!G.isLevel()) return;
+    if (!G.progress().done[G.pageKey]) { G.showToast(tx.nextLocked, 2.5); G.errorSound(); return; }
+    const next = G.levels()[G.levelIndex(G.pageKey) + 1];
+    const url = next ? next.url : G.isPortfolioComplete() ? 'finale.html' : null;
+    if (!url) { G.showToast(tx.nextNone, 2.5); return; }
+    G.blip(660, 0.08, 'square', 2);
+    location.href = url;
+  };
 
   G.startChallenge = (restart = false) => {
     const tx = G.T();
@@ -84,6 +101,7 @@ export function installChallenge(G) {
     if (reward) parts.push(fill(tx.reward, { coins: reward }));
     if (next && reward) parts.push(fill(tx.unlocked, { level: next.title }));
     if (finished) parts.push(tx.allDone);
+    else if (next) parts.push(fill(tx.next, { level: next.title }));
     G.showToast(parts.join('  '), finished ? 6 : 10);
 
     player.emote = 3;

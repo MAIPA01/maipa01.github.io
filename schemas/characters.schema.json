@@ -73,30 +73,6 @@
             "items": {
               "$ref": "common.schema.json#/definitions/link"
             }
-          },
-          "game": {
-            "type": "object",
-            "description": "Sprite do trybu gry — postać staje się grywalna.",
-            "required": [
-              "sprite"
-            ],
-            "properties": {
-              "sprite": {
-                "type": "string"
-              },
-              "frameWidth": {
-                "type": "number"
-              },
-              "frameHeight": {
-                "type": "number"
-              },
-              "hitbox": {
-                "type": "object"
-              },
-              "animations": {
-                "type": "object"
-              }
-            }
           }
         }
       }

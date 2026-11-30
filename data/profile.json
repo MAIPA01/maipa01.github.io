@@ -139,5 +139,235 @@
         "Rendering"
       ]
     }
-  ]
+  ],
+  "toolbox": [
+    {
+      "icon": "code",
+      "title": {
+        "en": "Programming languages",
+        "pl": "Języki programowania"
+      },
+      "items": [
+        {
+          "name": "C++",
+          "note": "17 / 20 / 23"
+        },
+        {
+          "name": "C",
+          "note": "11 / 23"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "GLSL"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "CUDA"
+        },
+        {
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "icon": "engine",
+      "title": {
+        "en": "Engines & graphics APIs",
+        "pl": "Silniki i API graficzne"
+      },
+      "items": [
+        {
+          "name": "Unity"
+        },
+        {
+          "name": "Unreal Engine",
+          "note": "C++ / Blueprints"
+        },
+        {
+          "name": "OpenGL"
+        },
+        {
+          "name": "Vulkan"
+        },
+        {
+          "name": "Processing"
+        },
+        {
+          "name": "SDL2"
+        }
+      ]
+    },
+    {
+      "icon": "wrench",
+      "title": {
+        "en": "IDEs & build tools",
+        "pl": "IDE i narzędzia budowania"
+      },
+      "items": [
+        {
+          "name": "Visual Studio Code"
+        },
+        {
+          "name": "Visual Studio",
+          "note": "2019 / 2020 / 2022 / 2026"
+        },
+        {
+          "name": "CLion"
+        },
+        {
+          "name": "CMake"
+        }
+      ]
+    },
+    {
+      "icon": "branch",
+      "title": {
+        "en": "Version control",
+        "pl": "Kontrola wersji"
+      },
+      "items": [
+        {
+          "name": "Git"
+        },
+        {
+          "name": "GitHub"
+        }
+      ]
+    },
+    {
+      "icon": "brush",
+      "title": {
+        "en": "3D & pixel art",
+        "pl": "3D i pixel art"
+      },
+      "items": [
+        {
+          "name": "Blender"
+        },
+        {
+          "name": "VRoid Studio"
+        },
+        {
+          "name": "Aseprite"
+        },
+        {
+          "name": "Pixel Composer"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Polish",
+        "pl": "Polski"
+      },
+      "level": "native"
+    },
+    {
+      "name": {
+        "en": "English",
+        "pl": "Angielski"
+      },
+      "level": "B2",
+      "label": {
+        "en": "Upper-Intermediate",
+        "pl": "Zaawansowany"
+      }
+    }
+  ],
+  "hobbies": [
+    {
+      "id": "folk-dance",
+      "icon": "music",
+      "accent": "folk",
+      "title": {
+        "en": "Folk dance",
+        "pl": "Taniec ludowy"
+      },
+      "text": {
+        "en": "I dance in the Poltex folk song and dance ensemble — traditional costumes, dances from all over Poland and lots of energy on stage.",
+        "pl": "Tańczę w zespole ludowym pieśni i tańca Poltex — tradycyjne stroje, tańce z różnych regionów Polski i mnóstwo energii na scenie."
+      }
+    },
+    {
+      "id": "game-jams",
+      "icon": "gamepad",
+      "title": {
+        "en": "Game jams",
+        "pl": "Game jamy"
+      },
+      "text": {
+        "en": "48 hours, one theme, a team and and many ideas — Global Game Jam and Komiks Game Jam.",
+        "pl": "48 godzin, jeden temat, zespół i dużo pomysłów — Global Game Jam i Komiks Game Jam."
+      }
+    },
+    {
+      "id": "pixel-art",
+      "icon": "brush",
+      "title": "Pixel Art",
+      "text": {
+        "en": "Every sprite in this page's play mode — characters, cars, coins — was drawn by me in Aseprite.",
+        "pl": "Każdy sprite w trybie gry tej strony — postacie, auta, monety — narysowałem sam w Aseprite."
+      }
+    },
+    {
+      "id": "3d",
+      "icon": "cube",
+      "title": {
+        "en": "3D Models",
+        "pl": "Modele 3D"
+      },
+      "text": {
+        "en": "Every model on this page was made by me in Blender or VRoid Studio.",
+        "pl": "Każdy model na tej stronie został zrobiony przezmnie w Blenderze lub w VRoid Studio."
+      }
+    },
+    {
+      "id": "garden",
+      "icon": "heart",
+      "title": {
+        "en": "Gardening",
+        "pl": "Ogrodnictwo"
+      },
+      "text": {
+        "en": "I like working in garden.",
+        "pl": "Lubię pracować w ogrodzie."
+      }
+    },
+    {
+      "id": "cooking",
+      "icon": "heart",
+      "title": {
+        "en": "Cooking",
+        "pl": "Gotowanie"
+      },
+      "text": {
+        "en": "I like cooking and trying new dishes.",
+        "pl": "Lubię gotować i próbować nowych potraw."
+      }
+    }
+  ],
+  "copyright": {
+    "holder": "Patryk Antosik",
+    "since": 2016,
+    "notice": {
+      "en": "All rights reserved. 3D models, renders, characters and pixel art on this page are my own work — please don't reuse them without permission.",
+      "pl": "Wszelkie prawa zastrzeżone. Modele 3D, rendery, postacie i pixel art na tej stronie to moja praca — nie wykorzystuj ich bez zgody."
+    },
+    "pixelArt": {
+      "en": "All pixel art (play-mode characters, cars, coins, obstacles) was drawn by me.",
+      "pl": "Cały pixel art (postacie z trybu gry, auta, monety, przeszkody) narysowałem sam."
+    }
+  }
 }

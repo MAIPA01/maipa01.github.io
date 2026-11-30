@@ -10,8 +10,8 @@ import { homeProjectOrder } from './content.js';
 
 /* =========================================================
    Game levels: hub (home) → every project page, in home-page order.
-   Coins per level are computed from the data (same rules as the play mode),
-   so shop prices can add up to exactly what can be earned.
+   Coins per level are computed from the data with the same rules as the play mode
+   (data/game.json → coinsOn): HUD totals, maipa.completeAll().
    ========================================================= */
 export const PROJECT_LAYOUTS = {
   game:    ['play', 'videos', 'gallery', 'about', 'sections', 'model'],
@@ -49,7 +49,9 @@ export function levelList(data = site.data) {
   const { grid, models } = homeProjectOrder(data);
   const chars = (data.characters?.characters || []).filter((c) => visible(c) && (c.images || []).length).length;
   const skills = (data.profile.skills || []).filter(visible).length;
-  const levels = [{ key: 'home', title: t('nav.home'), url: 'index.html', coins: grid.length + models.length + chars + skills }];
+  const timeline = ['education', 'work'].reduce((a, k) => a + (data.timeline?.[k] || []).filter(visible).length, 0);
+  const hobbies = (data.profile.hobbies || []).filter(visible).length;
+  const levels = [{ key: 'home', title: t('nav.home'), url: 'index.html', coins: grid.length + models.length + chars + skills + timeline + hobbies }];
   [...grid, ...models].forEach((p) => {
     const gallery = (p.gallery || []).filter((g) => visible(g) && (g.src || (g.variants || []).length)).length;
     levels.push({ key: `project:${p.id}`, id: p.id, title: tr(p.title), url: projectUrl(p.id), coins: projectBlocks(p).length + gallery });
@@ -70,10 +72,32 @@ export function isPortfolioComplete(data = site.data) {
   return levels.length > 0 && levels.every((l) => done[l.key]);
 }
 
+/* ---------- Easter eggs (data/game.json → easterEggs, found ones in localStorage "maipa-secrets") ---------- */
+export const SECRETS_KEY = 'maipa-secrets';
+export const eggList = (data = site.data) => (data?.game?.easterEggs || []).filter(visible);
+export const foundEggs = () => store.get(SECRETS_KEY, {}) || {};
+export const isEggFound = (id) => !!foundEggs()[id];
+/** marks an easter egg as found; returns true the first time */
+export function markEggFound(id) {
+  const s = foundEggs();
+  if (s[id]) return false;
+  s[id] = true;
+  store.set(SECRETS_KEY, s);
+  document.dispatchEvent(new CustomEvent('portfolio:egg', { detail: id }));
+  return true;
+}
+/** { found, total } — only eggs that still exist in game.json count */
+export function eggCount(data = site.data) {
+  const list = eggList(data), found = foundEggs();
+  return { found: list.filter((e) => found[e.id]).length, total: list.length };
+}
+
 /**
  * Helpers for testing in the browser console (F12):
  *   maipa.completeAll()   – mark every level as done (+ the coins) → finale page unlocked
  *   maipa.resetProgress() – forget levels, coins and purchases
+ *   maipa.findAllEggs()   – mark every easter egg as found
+ *   maipa.resetAll()      – progress + easter eggs + records: like a first visit
  */
 export function installDevTools() {
   window.maipa = {
@@ -84,6 +108,12 @@ export function installDevTools() {
       return 'All levels completed — open finale.html';
     },
     resetProgress() { store.remove(PROGRESS_KEY); return 'Progress cleared'; },
+    findAllEggs() { eggList().forEach((e) => markEggFound(e.id)); return `Easter eggs: ${eggCount().found}/${eggCount().total}`; },
+    resetAll() {
+      Object.keys(localStorage).filter((k) => k.startsWith('maipa-') && !['maipa-theme', 'maipa-lang'].includes(k)).forEach((k) => localStorage.removeItem(k));
+      return 'Everything cleared (theme and language kept)';
+    },
     progress: readProgress,
+    eggs: () => ({ ...eggCount(), found: foundEggs() }),
   };
 }

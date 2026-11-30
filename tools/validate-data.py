@@ -9,7 +9,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 schemas = {p.name: json.loads(p.read_text(encoding='utf-8')) for p in (root / 'schemas').glob('*.json')}
 registry = Registry().with_resources([(name, Resource.from_contents(s)) for name, s in schemas.items()])
 pairs = {'projects': 'projects', 'teams': 'teams', 'people': 'people', 'characters': 'characters',
-         'socials': 'socials', 'profile': 'profile', 'game': 'game', 'i18n/languages': 'languages'}
+         'socials': 'socials', 'profile': 'profile', 'game': 'game', 'timeline': 'timeline', 'i18n/languages': 'languages'}
 errors = 0
 data = {}
 for f, s in pairs.items():
@@ -38,5 +38,31 @@ for p in data['projects']['projects']:
         if r not in projects: errors += 1; print(f'projects: {p["id"]} → unknown related project "{r}"')
     for img in [p.get('icon'), p.get('banner')] + [g.get('src') for g in p.get('gallery', [])] + [v['src'] for g in p.get('gallery', []) for v in g.get('variants', [])]:
         if img and not (root / img).exists(): errors += 1; print(f'projects: {p["id"]} → missing file {img}')
+
+# play mode: characters, easter eggs, car parts
+def missing(path, where):
+    global errors
+    if path and not (root / path).exists(): errors += 1; print(f'{where} → missing file {path}')
+
+game = data['game']
+cards = {c.get('id') for c in data['characters']['characters']}
+eggs = {e['id'] for e in game.get('easterEggs', [])}
+chars = game.get('characters', [])
+for c in chars:
+    missing(c.get('sprite'), f'game: character {c["id"]}')
+    if c.get('character') and c['character'] not in cards: errors += 1; print(f'game: character {c["id"]} → unknown card "{c["character"]}" in characters.json')
+    if c.get('unlock') and c['unlock'] not in eggs: errors += 1; print(f'game: character {c["id"]} → unknown easter egg "{c["unlock"]}"')
+if game.get('defaultCharacter') and game['defaultCharacter'] not in {c['id'] for c in chars}:
+    errors += 1; print(f'game: defaultCharacter "{game["defaultCharacter"]}" is not in "characters"')
+missing(game.get('collectible', {}).get('sprite'), 'game: collectible')
+car = game.get('car', {})
+missing(car.get('bonus', {}).get('sprite'), 'game: car.bonus')
+total = 0
+for kind, key in (('bodies', 'sprite'), ('wheels', 'sprite'), ('upgrades', 'icon'), ('obstacles', 'sprite')):
+    for it in car.get(kind, []):
+        missing(it.get(key), f'game: car.{kind} {it["id"]}')
+        if it.get('unlock') and it['unlock'] not in eggs: errors += 1; print(f'game: car.{kind} {it["id"]} → unknown easter egg "{it["unlock"]}"')
+        if not it.get('unlock'): total += it.get('price', 0)
+print(f'info: everything in the garage costs {total} coins together (fixed prices)')
 print('OK — no problems found' if not errors else f'\n{errors} problem(s)')
 sys.exit(1 if errors else 0)

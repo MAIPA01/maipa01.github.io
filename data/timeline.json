@@ -1,0 +1,89 @@
+{
+  "$schema": "../schemas/timeline.schema.json",
+  "_info": "Education and work experience → the \"Journey\" roadmap on the home page, sorted by date automatically. start / end: \"YYYY-MM\" (end empty or missing = present). grade: final grade (degrees). \"draft\": true = visible only on localhost (with a DRAFT label) — fill in the real data and remove it. \"hidden\": true hides an entry.",
+  "education": [
+    {
+      "start": "2021-10",
+      "end": "2025-02",
+      "title": {
+        "en": "Computer Science — B.Sc. Eng.",
+        "pl": "Informatyka Stosowana — inżynier"
+      },
+      "place": {
+        "en": "Lodz University of Technology",
+        "pl": "Politechnika Łódzka"
+      },
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "description": {
+        "en": "Game development track: team game projects (ZTGK), my own engine and renderer in C++/OpenGL.",
+        "pl": "Ścieżka tworzenia gier: zespołowe projekty gier (ZTGK), własny silnik i renderer w C++/OpenGL."
+      },
+      "grade": {
+        "en": "very good (5.0)",
+        "pl": "bardzo dobry (5,0)"
+      }
+    },
+    {
+      "start": "2025-03",
+      "end": "2026-10",
+      "title": {
+        "en": "Computer Science — M.Sc.",
+        "pl": "Informatyka Stosowana — magister"
+      },
+      "place": {
+        "en": "Lodz University of Technology",
+        "pl": "Politechnika Łódzka"
+      },
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "description": {
+        "en": "Master's studies — graphics, rendering and game engines.",
+        "pl": "Studia magisterskie — grafika, rendering i silniki gier."
+      },
+      "grade": {
+        "en": "very good (5.0)",
+        "pl": "bardzo dobry (5,0)"
+      }
+    }
+  ],
+  "work": [
+    {
+      "start": "2016-06",
+      "title": {
+        "en": "Indie game developer",
+        "pl": "Niezależny twórca gier"
+      },
+      "place": "MAIPA.INC",
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "description": {
+        "en": "My own label: 6+ released games, mostly Unity on Google Play — Marry Kiss & Kill passed 15k downloads.",
+        "pl": "Własna marka: ponad 6 wydanych gier, głównie Unity w Google Play — Marry Kiss & Kill przekroczyło 15 tys. pobrań."
+      }
+    },
+    {
+      "start": "2024-10",
+      "end": "2025-02",
+      "title": {
+        "en": "Junior programmer (Trainee)",
+        "pl": "Młodszy programista (Praktykant)"
+      },
+      "place": "Artnet Artur Opanowski",
+      "location": {
+        "en": "Olecko, Poland",
+        "pl": "Olecko, Polska"
+      },
+      "description": {
+        "en": "Programming a character on Tibia engine.",
+        "pl": "Programowanie postaci na silniku Tibii."
+      }
+    }
+  ]
+}

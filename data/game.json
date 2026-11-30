@@ -1,10 +1,36 @@
 {
   "$schema": "../schemas/game.schema.json",
-  "_info": "Play mode settings (press P). Texts: data/i18n/<lang>.json → \"game\". Playable characters: data/characters.json → \"game\". Levels = home + project pages (order of the cards). \"shop\": garage items; prices = weight / sum of weights × all coins that can be earned.",
+  "_info": "Play mode settings (press P). Texts: data/i18n/<lang>.json → \"game\". characters: playable characters (\"character\" = id of the card in data/characters.json, \"unlock\" = id of an easter egg). easterEggs: secret spots — stand there and press E. car: the secret car game + garage (fixed prices in coins). Levels = home + project pages (order of the cards).",
   "enabled": true,
   "sound": true,
   "pixelScale": 4,
   "defaultCharacter": "maipa-chan",
+  "characters": [
+    {
+      "id": "maipa-chan",
+      "character": "maipa-chan",
+      "sprite": "assets/game/characters/maipa-chan/maipa-chan.png"
+    },
+    {
+      "id": "remi",
+      "character": "remi",
+      "sprite": "assets/game/characters/remi/remi.png"
+    },
+    {
+      "id": "maipa-senpai",
+      "character": "maipa-senpai",
+      "sprite": "assets/game/characters/maipa-senpai/maipa-senpai.png"
+    },
+    {
+      "id": "folk-dancer",
+      "name": {
+        "en": "Folk Dancer",
+        "pl": "Tancerka ludowa"
+      },
+      "sprite": "assets/game/characters/folk-dancer/folk-dancer.png",
+      "unlock": "folk-dance"
+    }
+  ],
   "player": {
     "frameWidth": 17,
     "frameHeight": 17,
@@ -89,30 +115,115 @@
     "wallJumpPush": 360,
     "elementWalls": false
   },
+  "easterEggs": [
+    {
+      "id": "car",
+      "name": {
+        "en": "Secret car",
+        "pl": "Sekretne auto"
+      },
+      "at": ".band-1",
+      "action": "car-game",
+      "hint": {
+        "en": "E: drive",
+        "pl": "E: jedziemy"
+      }
+    },
+    {
+      "id": "folk-dance",
+      "name": {
+        "en": "Folk dancer",
+        "pl": "Tancerka ludowa"
+      },
+      "at": ".hobby-card[data-hobby=\"folk-dance\"]",
+      "hint": {
+        "en": "E: dance!",
+        "pl": "E: tańczymy!"
+      },
+      "message": {
+        "en": "The folk dancer joins the game (C) — and her car body and wheels wait in the garage, free!",
+        "pl": "Tancerka ludowa dołącza do gry (C) — a jej karoseria i koła czekają w garażu, za darmo!"
+      }
+    }
+  ],
+  "platforms": [
+    ".section-head",
+    ".skill-card",
+    ".stat",
+    ".about-avatar",
+    ".filter-chip",
+    ".project-card",
+    ".model-tile",
+    ".model-tile-body",
+    ".character-card",
+    ".contact-text",
+    ".social-link",
+    ".site-footer",
+    ".hero-actions .btn",
+    ".hero-actions .btn-pixel",
+    ".pp-head",
+    ".pp-block",
+    ".pp-gallery-item",
+    ".pp-side-card",
+    ".pp-back",
+    ".nf-card",
+    ".nf-digit",
+    ".project-link",
+    ".project-body",
+    ".pp-team-head",
+    ".tp-member",
+    ".pp-related-card",
+    ".section",
+    ".character-body",
+    ".finale-char",
+    ".finale-stat",
+    ".finale-actions .btn-pixel",
+    ".tl-card",
+    ".tool-group",
+    ".lang-card",
+    ".hobby-card",
+    ".journey-head"
+  ],
+  "coinsOn": [
+    ".project-card",
+    ".skill-card",
+    ".model-tile",
+    ".character-card",
+    ".pp-block",
+    ".pp-gallery-item",
+    ".nf-card",
+    ".tl-card",
+    ".hobby-card"
+  ],
+  "interact": {
+    ".project-card": "open-project",
+    ".model-tile": "open-project",
+    ".pp-back": "back",
+    ".social-link": "click",
+    ".render-tile": "click",
+    ".filter-chip": "click",
+    ".pp-gallery-item": "click",
+    ".character-card": "select-character",
+    ".pp-team-head": "open-team",
+    ".pp-related-card": "open-project"
+  },
   "car": {
     "enabled": true,
-    "secretAt": ".band-1",
-    "size": {
-      "w": 32,
-      "h": 16
-    },
-    "hitbox": {
-      "x": 1,
-      "y": 3,
-      "w": 30,
-      "h": 13
-    },
     "wheelSize": 8,
     "wheelFrames": 4,
     "wheelAnchors": [
       [
-        3,
-        9
+        7,
+        13
       ],
       [
-        22,
-        9
+        26,
+        13
       ]
+    ],
+    "exhaust": [
+      1,
+      11.5
     ],
     "speed": 430,
     "speedUp": 14,
@@ -121,6 +232,13 @@
     "jumpVelocity": 900,
     "slamSpeed": 1700,
     "rampVelocity": 1350,
+    "bonus": {
+      "sprite": "assets/game/car/bonus/star/star.png",
+      "frames": 4,
+      "fps": 10,
+      "points": 25,
+      "perRamp": 5
+    },
     "bodies": [
       {
         "id": "classic",
@@ -129,7 +247,7 @@
           "pl": "Klasyczna czerwień"
         },
         "sprite": "assets/game/car/bodies/classic/classic.png",
-        "weight": 0
+        "price": 0
       },
       {
         "id": "midnight",
@@ -138,7 +256,7 @@
           "pl": "Północ"
         },
         "sprite": "assets/game/car/bodies/midnight/midnight.png",
-        "weight": 1
+        "price": 8
       },
       {
         "id": "sunset",
@@ -147,7 +265,7 @@
           "pl": "Zachód słońca"
         },
         "sprite": "assets/game/car/bodies/sunset/sunset.png",
-        "weight": 1
+        "price": 8
       },
       {
         "id": "mint",
@@ -156,31 +274,55 @@
           "pl": "Mięta"
         },
         "sprite": "assets/game/car/bodies/mint/mint.png",
-        "weight": 1
+        "price": 8
       },
       {
         "id": "maipa-chan",
         "name": "Maipa-Chan",
         "sprite": "assets/game/car/bodies/maipa-chan/maipa-chan.png",
-        "weight": 1
+        "price": 10
       },
       {
         "id": "remi",
         "name": "Remi",
         "sprite": "assets/game/car/bodies/remi/remi.png",
-        "weight": 1
+        "price": 10
       },
       {
         "id": "maipa-senpai",
         "name": "Maipa-Senpai",
         "sprite": "assets/game/car/bodies/maipa-senpai/maipa-senpai.png",
-        "weight": 1
+        "price": 10
       },
       {
         "id": "monster-truck",
         "name": "Monster Truck",
         "sprite": "assets/game/car/bodies/monster-truck/monster-truck.png",
-        "weight": 2
+        "price": 20,
+        "wheelAnchors": [
+          [
+            7,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "exhaust": [
+          0,
+          6
+        ]
+      },
+      {
+        "id": "folk-dancer",
+        "name": {
+          "en": "Folk",
+          "pl": "Ludowy"
+        },
+        "sprite": "assets/game/car/bodies/folk-dancer/folk-dancer.png",
+        "price": 0,
+        "unlock": "folk-dance"
       }
     ],
     "wheels": [
@@ -191,7 +333,7 @@
           "pl": "Małe zwykłe koła"
         },
         "sprite": "assets/game/car/wheels/standard/standard-small.png",
-        "weight": 0
+        "price": 0
       },
       {
         "id": "sport-small",
@@ -200,16 +342,16 @@
           "pl": "Małe sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport-small.png",
-        "weight": 1
+        "price": 4
       },
       {
         "id": "gold-small",
         "name": {
-          "en": "Samll gold rims",
+          "en": "Small gold rims",
           "pl": "Małe złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold-small.png",
-        "weight": 2
+        "price": 6
       },
       {
         "id": "standard",
@@ -218,7 +360,7 @@
           "pl": "Zwykłe koła"
         },
         "sprite": "assets/game/car/wheels/standard/standard.png",
-        "weight": 0
+        "price": 0
       },
       {
         "id": "sport",
@@ -227,7 +369,7 @@
           "pl": "Sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport.png",
-        "weight": 1
+        "price": 4
       },
       {
         "id": "gold",
@@ -236,7 +378,7 @@
           "pl": "Złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold.png",
-        "weight": 2
+        "price": 6
       },
       {
         "id": "standard-big",
@@ -245,7 +387,8 @@
           "pl": "Duże zwykłe koła"
         },
         "sprite": "assets/game/car/wheels/standard/standard-big.png",
-        "weight": 0
+        "price": 0,
+        "size": 16
       },
       {
         "id": "sport-big",
@@ -254,7 +397,8 @@
           "pl": "Duże sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport-big.png",
-        "weight": 1
+        "price": 6,
+        "size": 16
       },
       {
         "id": "gold-big",
@@ -263,7 +407,18 @@
           "pl": "Duże złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold-big.png",
-        "weight": 2
+        "price": 8,
+        "size": 16
+      },
+      {
+        "id": "folk",
+        "name": {
+          "en": "Folk wheels",
+          "pl": "Ludowe koła"
+        },
+        "sprite": "assets/game/car/wheels/folk/folk.png",
+        "price": 0,
+        "unlock": "folk-dance"
       }
     ],
     "upgrades": [
@@ -278,7 +433,10 @@
           "pl": "Auto skacze o 22% wyżej."
         },
         "icon": "assets/game/car/upgrades/springs/springs.png",
-        "weight": 2
+        "price": 15,
+        "effect": {
+          "jumpMultiplier": 1.22
+        }
       },
       {
         "id": "double-jump",
@@ -291,7 +449,10 @@
           "pl": "Drugi skok w powietrzu."
         },
         "icon": "assets/game/car/upgrades/double-jump/double-jump.png",
-        "weight": 3
+        "price": 25,
+        "effect": {
+          "airJumps": 1
+        }
       },
       {
         "id": "shield",
@@ -304,7 +465,10 @@
           "pl": "Przetrwaj jedną kraksę na przejazd."
         },
         "icon": "assets/game/car/upgrades/shield/shield.png",
-        "weight": 3
+        "price": 25,
+        "effect": {
+          "shields": 1
+        }
       }
     ],
     "obstacles": [
@@ -347,59 +511,5 @@
         "chance": 1
       }
     ]
-  },
-  "platforms": [
-    ".section-head",
-    ".skill-card",
-    ".stat",
-    ".about-avatar",
-    ".filter-chip",
-    ".project-card",
-    ".model-tile",
-    ".model-tile-body",
-    ".character-card",
-    ".contact-text",
-    ".social-link",
-    ".site-footer",
-    ".hero-actions .btn",
-    ".hero-actions .btn-pixel",
-    ".pp-head",
-    ".pp-block",
-    ".pp-gallery-item",
-    ".pp-side-card",
-    ".pp-back",
-    ".nf-card",
-    ".nf-digit",
-    ".project-link",
-    ".project-body",
-    ".pp-team-head",
-    ".tp-member",
-    ".pp-related-card",
-    ".section",
-    ".character-body",
-    ".finale-char",
-    ".finale-stat",
-    ".finale-actions .btn-pixel"
-  ],
-  "coinsOn": [
-    ".project-card",
-    ".skill-card",
-    ".model-tile",
-    ".character-card",
-    ".pp-block",
-    ".pp-gallery-item",
-    ".nf-card"
-  ],
-  "interact": {
-    ".project-card": "open-project",
-    ".model-tile": "open-project",
-    ".pp-back": "back",
-    ".social-link": "click",
-    ".render-tile": "click",
-    ".filter-chip": "click",
-    ".pp-gallery-item": "click",
-    ".character-card": "select-character",
-    ".pp-team-head": "open-team",
-    ".pp-related-card": "open-project"
   }
 }

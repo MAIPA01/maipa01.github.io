@@ -8,12 +8,11 @@ import { escapeHTML, fmtTime, store } from './util.js';
 export function installHud(G) {
   const { hud } = G.ui;
   let hudMode = '';
-  const carIcon = '<canvas class="hud-car" width="32" height="16"></canvas>';
+  const carIcon = '<canvas class="hud-car"></canvas>';
   /** draws the equipped car (body + wheels) into the HUD icon */
   const paintCarIcon = () => hud.querySelectorAll('canvas.hud-car').forEach((cv) => {
-    const c = cv.getContext('2d');
-    c.imageSmoothingEnabled = false;
-    G.drawCar(c, 0, 0, { ...G.carEquip(), scale: 1 });
+    const { body, wheels } = G.carEquip();
+    G.paintCarPreview(cv, body, wheels);
   });
   G.updateHud = (full = false) => {
     const tx = G.T();
@@ -32,12 +31,13 @@ export function installHud(G) {
       const sc = hud.querySelector('.hud-score');
       if (sc) sc.textContent = `${tx.score} ${G.carScore()}`;
     } else if (full) {
-      const p = G.progress();
+      const p = G.progress(), eggs = G.eggCount();
       const level = G.isLevel() ? (p.done[G.pageKey] ? tx.levelDone : G.isUnlocked(G.pageKey) ? tx.levelOpen : tx.levelLocked) : '';
       hud.innerHTML = `<span class="hud-wallet"><span class="coin-icon"></span>${p.wallet}</span>
         ${level ? `<span class="hud-sep"></span><span>${escapeHTML(level)}</span>` : ''}
-        <span class="hud-sep"></span><span class="hud-hint">${escapeHTML(G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel)}</span>
-        ${store.get('maipa-secrets', {}).car && G.carReady() ? carIcon : ''}`;
+        <span class="hud-sep"></span><span class="hud-hint">${escapeHTML(G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel)}${G.isLevel() && p.done[G.pageKey] ? ' · N →' : ''}</span>
+        ${eggs.total ? `<span class="hud-sep"></span><span class="hud-eggs" title="Easter eggs"><i class="egg-icon"></i>${eggs.found}/${eggs.total}</span>` : ''}
+        ${G.hasCar() ? carIcon : ''}`;
     }
     if (full) paintCarIcon();
   };

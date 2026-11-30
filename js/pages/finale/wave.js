@@ -1,6 +1,6 @@
 /* =========================================================
-   Every playable character waving (sprite sheets from
-   data/characters.json → "game", animation "wave" from data/game.json).
+   Every playable character waving (data/game.json → characters,
+   animation "wave" from "player"). Locked ones are black silhouettes.
    ========================================================= */
 const images = new Map();
 const load = (src) => {
@@ -19,9 +19,8 @@ export function startWaving(root, characters, player = {}) {
       const c = characters[+cv.dataset.charIndex];
       const img = c && await load(c.sprite);
       if (!img) return;
-      const g = c.game || {};
-      const fw = g.frameWidth || player.frameWidth || 16, fh = g.frameHeight || player.frameHeight || 16;
-      const anims = { ...(player.animations || {}), ...(g.animations || {}) };
+      const fw = c.frameWidth || player.frameWidth || 16, fh = c.frameHeight || player.frameHeight || 16;
+      const anims = { ...(player.animations || {}), ...(c.animations || {}) };
       const wave = anims.wave || anims.idle || { frames: [0], fps: 2 };
       // everyone waves, slightly out of sync
       const fr = wave.frames[Math.floor((time + n * 0.17) * (wave.fps || 4)) % wave.frames.length];
@@ -31,6 +30,11 @@ export function startWaving(root, characters, player = {}) {
       ctx.imageSmoothingEnabled = false;
       ctx.clearRect(0, 0, fw, fh);
       ctx.drawImage(img, (fr % cols) * fw, Math.floor(fr / cols) * fh, fw, fh, 0, 0, fw, fh);
+      if (c.locked) {   // not unlocked yet: a black silhouette
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, fw, fh);
+        ctx.globalCompositeOperation = 'source-over';
+      }
     }));
     raf = requestAnimationFrame(draw);
   };

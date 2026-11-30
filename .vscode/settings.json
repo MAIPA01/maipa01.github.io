@@ -6,6 +6,7 @@
     { "fileMatch": ["data/characters.json"], "url": "./schemas/characters.schema.json" },
     { "fileMatch": ["data/socials.json"], "url": "./schemas/socials.schema.json" },
     { "fileMatch": ["data/profile.json"], "url": "./schemas/profile.schema.json" },
+    { "fileMatch": ["data/timeline.json"], "url": "./schemas/timeline.schema.json" },
     { "fileMatch": ["data/game.json"], "url": "./schemas/game.schema.json" },
     { "fileMatch": ["data/i18n/languages.json"], "url": "./schemas/languages.schema.json" }
   ]

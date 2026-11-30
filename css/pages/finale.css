@@ -27,7 +27,9 @@
 .finale-title {
   font-family: var(--font-title); font-weight: 900; font-style: italic; line-height: 1;
   font-size: clamp(44px, 11vw, 140px); letter-spacing: -1px; margin: 18px 0 14px; white-space: nowrap;
+  width: 100%; text-align: center;   /* js/pages/finale.js shrinks the font when a translation is too long */
 }
+.finale-title > span { display: inline-block; padding-right: .12em; /* room for the italic + shadow */ }
 .finale-title .fl { display: inline-block; animation: finale-drop .8s calc(var(--i) * 70ms) cubic-bezier(.2, 1.6, .4, 1) both; }
 .finale-title .fl.space { width: .3em; }
 .finale-title .fl i {
@@ -63,7 +65,7 @@
 @keyframes finale-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-14%); } 90% { transform: translateY(0); } }
 
 /* ---------- stats ---------- */
-.finale-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 10px auto 0; max-width: 860px; animation: fade .8s 2s both; }
+.finale-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 10px auto 0; max-width: 980px; animation: fade .8s 2s both; }
 .finale-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; background: rgba(20, 20, 22, .85); border: 2px solid #2a2a2e; border-top: 3px solid var(--red); padding: 14px 10px; }
 .finale-stat dd { font-family: var(--font-pixel); font-size: clamp(14px, 2vw, 20px); color: #fff; line-height: 1.5; }
 .finale-stat dt { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #9a9a9a; margin-top: 4px; }
@@ -71,9 +73,11 @@
 .finale-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; animation: fade .8s 2.5s both; }
 .page-finale .site-footer { position: relative; z-index: 2; }
 
+.finale-char.locked figcaption { background: #333; box-shadow: inset 0 -3px 0 #111; color: #aaa; }
+.finale-stat-eggs dd { color: #ffd34d; }
+
 @media (max-width: 760px) {
   .finale-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .finale-title { white-space: normal; }
   .finale-chars { gap: 14px; }
   .finale-char canvas { width: 84px; }
   .finale-char figcaption { font-size: 7px; padding: 6px 7px; }

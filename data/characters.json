@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/characters.schema.json",
-  "_info": "Your original characters. \"images\" = poses (transparent PNG, ~760 px tall; first = default). \"model\" = optional .vrm (VRoid) or .glb shown after clicking \"View in 3D\". \"game\" = optional pixel-art sprite sheet → the character becomes playable in play mode (frame layout: data/game.json → \"player\"). Texts can be a string or {\"en\": \"...\", \"pl\": \"...\"}. \"hidden\": true hides a character.",
+  "_info": "Your original characters (cards in the \"Characters\" section). \"images\" = poses (transparent PNG, ~760 px tall; first = default). \"model\" = optional .vrm (VRoid) or .glb shown after clicking \"View in 3D\". Playable pixel-art versions are in data/game.json → \"characters\" (they point here by \"character\": \"<id>\"). Texts can be a string or {\"en\": \"...\", \"pl\": \"...\"}. \"hidden\": true hides a character.",
   "characters": [
     {
       "id": "maipa-chan",
@@ -52,10 +52,7 @@
           "type": "vroid",
           "url": "https://hub.vroid.com/en/characters/2775575123311028762/models/5883148803304617630"
         }
-      ],
-      "game": {
-        "sprite": "assets/game/characters/maipa-chan/maipa-chan.png"
-      }
+      ]
     },
     {
       "id": "remi",
@@ -107,10 +104,7 @@
           "type": "vroid",
           "url": "https://hub.vroid.com/en/characters/2715204465061278629/models/4647111655279034534"
         }
-      ],
-      "game": {
-        "sprite": "assets/game/characters/remi/remi.png"
-      }
+      ]
     },
     {
       "id": "maipa-senpai",
@@ -159,10 +153,7 @@
           "type": "vroid",
           "url": "https://hub.vroid.com/en/characters/6798448802277271347/models/1984736792512691561"
         }
-      ],
-      "game": {
-        "sprite": "assets/game/characters/maipa-senpai/maipa-senpai.png"
-      }
+      ]
     }
   ]
 }

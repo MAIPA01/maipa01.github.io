@@ -6,15 +6,21 @@ import { tObj, tr } from './i18n.js';
 import { $$, visible } from './dom.js';
 import { session } from './storage.js';
 import { site, DATA, loadJSON } from './site.js';
-import { levelList } from './levels.js';
+import { levelList, isEggFound } from './levels.js';
 
 const PLAY_KEY = 'maipa-play';
 
-/** Characters from data/characters.json that have a game sprite. */
-export function playableCharacters() {
-  const chars = site.data?.characters?.characters || [];
-  return chars.filter((c) => visible(c) && c.game && c.game.sprite)
-    .map((c) => ({ id: c.id || tr(c.name), name: tr(c.name), sprite: c.game.sprite, game: c.game }));
+/**
+ * Playable characters from data/game.json → "characters".
+ * "character" points to a card in data/characters.json (name fallback, E on the card picks it),
+ * "unlock" = id of an easter egg → locked (black silhouette, ???) until found.
+ */
+export function playableCharacters({ includeLocked = true } = {}) {
+  const cards = site.data?.characters?.characters || [];
+  return (site.data?.game?.characters || []).filter((c) => visible(c) && c.sprite).map((c) => {
+    const card = cards.find((x) => x.id === c.character);
+    return { ...c, name: tr(c.name) || tr(card?.name) || c.id, card: card?.id || null, locked: !!c.unlock && !isEggFound(c.unlock) };
+  }).filter((c) => includeLocked || !c.locked);
 }
 
 /** Key of the current page for records / levels: "home", "project:<id>", "team:<id>", "notfound", "finale". */

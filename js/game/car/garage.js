@@ -1,9 +1,10 @@
 /* =========================================================
    GARAGE (G) — spend the coins from completed challenges on
    car bodies, wheels and tuning (data/game.json → car).
-   Prices: weight / sum of all weights × all coins that can be
-   earned on every level, so buying everything costs exactly
-   what the whole portfolio pays. Items with weight 0 are free.
+   - closed until you find the car (easter egg with "action": "car-game")
+   - prices are fixed in JSON ("price"); 0 = free from the start
+   - parts with "unlock": "<easter egg>" are secret ("???") until that
+     egg is found — then they are yours for free
    ========================================================= */
 import { escapeHTML, fill } from '../util.js';
 
@@ -13,22 +14,11 @@ export function installGarage(G) {
 
   G.shopItems = () => {
     const { bodies, wheels, upgrades } = G.carParts;
-    const items = [
-      ...bodies.map((b) => ({ id: `body:${b.id}`, kind: 'body', part: b, weight: b.weight ?? 1 })),
-      ...wheels.map((w) => ({ id: `wheels:${w.id}`, kind: 'wheels', part: w, weight: w.weight ?? 1 })),
-      ...upgrades.map((u) => ({ id: `upgrade:${u.id}`, kind: 'upgrade', part: u, weight: u.weight ?? 1 })),
-    ];
-    const total = G.totalCoins();
-    const sum = items.reduce((a, i) => a + i.weight, 0) || 1;
-    const paid = items.filter((i) => i.weight > 0);
-    let assigned = 0;
-    paid.forEach((i, n) => {
-      // the last one gets the rest → the sum is exact
-      i.price = n === paid.length - 1 ? Math.max(0, total - assigned) : Math.floor((i.weight / sum) * total);
-      assigned += i.price;
-    });
-    items.forEach((i) => { i.price ??= 0; });
-    return items;
+    return [
+      ...bodies.map((b) => ({ id: `body:${b.id}`, kind: 'body', part: b })),
+      ...wheels.map((w) => ({ id: `wheels:${w.id}`, kind: 'wheels', part: w })),
+      ...upgrades.map((u) => ({ id: `upgrade:${u.id}`, kind: 'upgrade', part: u })),
+    ].map((it) => ({ ...it, price: it.part.unlock ? 0 : it.part.price || 0, secret: !G.isUnlockedBy(it.part) }));
   };
 
   G.openGarage = () => {
@@ -37,25 +27,41 @@ export function installGarage(G) {
     G.menu = 'garage';
     G.releaseAll();
     index = 0;
-    render();
+    if (G.hasCar()) render(); else renderNoCar();
     ui.garage.hidden = false;
   };
   G.closeGarage = () => { if (G.menu === 'garage') G.menu = null; ui.garage.hidden = true; ui.garage.innerHTML = ''; };
+
+  /** no car yet: an empty garage with a black silhouette */
+  function renderNoCar() {
+    const tx = G.T();
+    ui.garage.innerHTML = `<div class="game-garage-box" role="dialog" aria-label="${escapeHTML(tx.garage)}">
+      <h2>${escapeHTML(tx.garage)}</h2>
+      <div class="game-garage-empty"><canvas class="silhouette"></canvas><p>${escapeHTML(tx.garageNoCar)}</p></div>
+      <small class="hint">G / ESC</small></div>`;
+    const cv = ui.garage.querySelector('canvas');
+    const { body, wheels } = G.carEquip();
+    G.paintCarPreview(cv, body, wheels);
+    const c = cv.getContext('2d');
+    c.globalCompositeOperation = 'source-in'; c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
+  }
 
   const isEquipped = (it, eq) => (it.kind === 'body' && eq.body?.id === it.part.id) || (it.kind === 'wheels' && eq.wheels?.id === it.part.id);
 
   function render() {
     const tx = G.T(), p = G.progress(), items = G.shopItems(), eq = G.carEquip();
+    const total = items.filter((i) => !i.part.unlock).reduce((a, i) => a + i.price, 0);
     const row = (it, i) => {
-      const own = p.owned.includes(it.id) || it.price === 0;
+      const own = !it.secret && G.partOwned(it.kind, it.part, p);
       const equipped = isEquipped(it, eq);
-      const label = equipped ? tx.equipped : own ? (it.kind === 'upgrade' ? tx.owned : tx.equip) : `${it.price}`;
+      const label = it.secret ? tx.lockedItem : equipped ? tx.equipped : own ? (it.kind === 'upgrade' ? tx.owned : tx.equip) : `${it.price}`;
       const preview = it.kind === 'upgrade'
         ? `<img class="up-icon" src="${escapeHTML(it.part.icon)}" alt="" width="16" height="16">`
-        : `<canvas width="32" height="16" data-kind="${it.kind}" data-id="${escapeHTML(it.part.id)}"></canvas>`;
-      return `<button type="button" class="game-garage-item${own ? ' owned' : ''}${equipped ? ' equipped' : ''}${!own && p.wallet < it.price ? ' cant' : ''}" data-i="${i}" aria-pressed="${i === index}">
+        : `<canvas data-kind="${it.kind}" data-id="${escapeHTML(it.part.id)}"></canvas>`;
+      const name = it.secret ? tx.lockedChar : G.tr(it.part.name) || it.part.id;
+      return `<button type="button" class="game-garage-item${own ? ' owned' : ''}${equipped ? ' equipped' : ''}${it.secret ? ' secret' : ''}${!own && !it.secret && p.wallet < it.price ? ' cant' : ''}" data-i="${i}" aria-pressed="${i === index}">
         ${preview}
-        <span>${escapeHTML(G.tr(it.part.name) || it.part.id)}${it.part.description ? `<small>${escapeHTML(G.tr(it.part.description))}</small>` : ''}</span>
+        <span>${escapeHTML(name)}${!it.secret && it.part.description ? `<small>${escapeHTML(G.tr(it.part.description))}</small>` : ''}</span>
         <span class="price">${escapeHTML(label)}</span></button>`;
     };
     const section = (kind, title) => {
@@ -64,17 +70,15 @@ export function installGarage(G) {
     };
     ui.garage.innerHTML = `<div class="game-garage-box" role="dialog" aria-label="${escapeHTML(tx.garage)}">
       <h2>${escapeHTML(tx.garage)}</h2>
-      <div class="wallet"><i></i>${escapeHTML(fill(tx.wallet, { coins: p.wallet, total: G.totalCoins() }))}</div>
+      <div class="wallet"><i></i>${escapeHTML(fill(tx.wallet, { coins: p.wallet, total }))}</div>
       ${section('body', tx.garageBodies)}${section('wheels', tx.garageWheels)}${section('upgrade', tx.garageUpgrades)}
       <small class="hint">${escapeHTML(tx.garageHint)}</small></div>`;
 
     // previews: a body with your wheels / your body with these wheels
     ui.garage.querySelectorAll('canvas[data-kind]').forEach((cv) => {
-      const c = cv.getContext('2d');
-      c.imageSmoothingEnabled = false;
       const body = cv.dataset.kind === 'body' ? G.carParts.bodies.find((b) => b.id === cv.dataset.id) : eq.body;
       const wheels = cv.dataset.kind === 'wheels' ? G.carParts.wheels.find((w) => w.id === cv.dataset.id) : eq.wheels;
-      G.drawCar(c, 0, 0, { body, wheels, scale: 1 });
+      G.paintCarPreview(cv, body, wheels);
     });
     ui.garage.querySelectorAll('.game-garage-item').forEach((b) => b.addEventListener('click', () => { index = +b.dataset.i; buyOrEquip(); }));
   }
@@ -82,8 +86,8 @@ export function installGarage(G) {
   function buyOrEquip() {
     const tx = G.T(), p = G.progress(), it = G.shopItems()[index];
     if (!it) return;
-    const own = p.owned.includes(it.id) || it.price === 0;
-    if (!own) {
+    if (it.secret) { G.errorSound(); G.showToast(`${tx.lockedChar} — ${tx.lockedCharHint}`, 2.5); return; }
+    if (!G.partOwned(it.kind, it.part, p)) {
       if (p.wallet < it.price) { G.errorSound(); G.showToast(fill(tx.notEnough, { coins: it.price - p.wallet }), 2.5); return; }
       p.wallet -= it.price; p.owned.push(it.id);
       G.coinSound();
@@ -96,11 +100,12 @@ export function installGarage(G) {
   }
 
   G.garageKey = (k) => {
+    if (k === 'garage' || k === 'quit') { G.closeGarage(); return; }
+    if (!G.hasCar()) return;
     const n = G.shopItems().length;
     if (k === 'up' || k === 'left') index = (index - 1 + n) % n;
     if (k === 'down' || k === 'right') index = (index + 1) % n;
     if (k === 'act' || k === 'jump') { buyOrEquip(); return; }
-    if (k === 'garage' || k === 'quit') { G.closeGarage(); return; }
     ui.garage.querySelectorAll('.game-garage-item').forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
     ui.garage.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
   };

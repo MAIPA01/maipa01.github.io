@@ -1,52 +1,52 @@
 /* =========================================================
    SECRET CAR GAME — an endless runner inside the band with the car
-   render (car.secretAt). Obstacles come from the right:
+   render (the easter egg with "action": "car-game"). Obstacles come from the right:
      ground  – jump over them (SPACE / ↑)
      air     – drones flying right after a ground obstacle: if you are
                still in the air, slam down with ↓
-     ramp    – drive over it for a big jump (the car tilts back)
+     ramp    – drive over it for a big jump (the car tilts back);
+               bonus stars hang along the jump → extra points
    R = restart, E = get out, ESC = quit the play mode.
    ========================================================= */
 import { clamp, fill, pickWeighted, store } from '../util.js';
 
 export function installCarRunner(G) {
-  const { CAR, S, input, player, ui } = G;
+  const { CAR, input, player, ui } = G;
   const ctx = ui.ctx;
-  const hb = CAR.hitbox || { x: 1, y: 3, w: 30, h: 13 };
-  const EXHAUST = [1, 11.5];                  // exhaust pipe in body pixels
   const MAX_TILT = 0.42;                      // radians (~24°)
 
   const cg = G.car = {
-    x: 0, y: 0, w: hb.w * S, h: hb.h * S,     // hitbox in page px
+    ox: 0, oy: 0,                             // top-left corner of the body sprite (page px)
     left: 0, right: 0, top: 0, bottom: 0, road: 0,
-    vy: 0, ground: true, jumps: 0, speed: 0, dist: 0, scroll: 0, wheel: 0,
-    obstacles: [], nextIn: 0, over: false, shield: false, inv: 0,
-    tilt: 0, bounce: 0, ramp: null,
+    vy: 0, ground: true, jumps: 0, speed: 0, dist: 0, bonus: 0, scroll: 0, wheel: 0,
+    obstacles: [], stars: [], texts: [], nextIn: 0, over: false, shields: 0, inv: 0,
+    tilt: 0, bounce: 0, ramp: null, fx: null, L: null,
   };
-  G.carScore = () => Math.floor(cg.dist / 40);
-  const spriteX = () => cg.x - hb.x * S;
-  const spriteY = () => cg.y - hb.y * S;
-  const jumpPower = () => CAR.jumpVelocity * (G.owns('upgrade:springs') ? 1.22 : 1);
+  G.carScore = () => Math.floor(cg.dist / 40) + cg.bonus;
+  /** hitbox of the car in page px */
+  const box = () => ({ x: cg.ox + cg.L.hitbox.x, y: cg.oy + cg.L.hitbox.y, w: cg.L.hitbox.w, h: cg.L.hitbox.h });
+  const groundY = () => cg.road - cg.L.contactY;   // origin y when the wheels touch the road
+  const jumpPower = () => CAR.jumpVelocity * cg.fx.jumpMultiplier;
+  const carSpot = () => {
+    const egg = G.eggs().find((e) => e.action === 'car-game');
+    return egg && document.querySelector(egg.at);
+  };
 
   /** the game area = the band element on the page */
   G.layoutCarGame = () => {
-    const spot = document.querySelector(CAR.secretAt);
-    const r = spot && G.rectOf(spot);
-    if (!r) return;
+    const r = carSpot() && G.rectOf(carSpot());
+    if (!r || !cg.L) return;
     cg.left = r.x; cg.right = r.x + r.w; cg.top = r.y; cg.bottom = r.y + r.h;
     cg.road = r.y + r.h - 34;
-    cg.x = r.x + Math.max(40, r.w * 0.14);
-    if (cg.ground && !cg.ramp) cg.y = cg.road - cg.h;
+    cg.ox = r.x + Math.max(40, r.w * 0.14);
+    if (cg.ground && !cg.ramp) cg.oy = groundY();
   };
 
-  G.startCarGame = () => {
+  G.startCarGame = ({ first = false } = {}) => {
     if (G.mode !== 'free' || !G.carReady()) return;
     G.mode = 'car';
     document.body.classList.add('game-car');
     G.setBubble('');
-    const secrets = store.get('maipa-secrets', {});
-    const first = !secrets.car;
-    if (first) { secrets.car = true; store.set('maipa-secrets', secrets); }
     resetCarGame();
     G.showToast(first ? G.T().carFound : G.T().carStart, first ? 7 : 4);
     G.blip(220, 0.15, 'sawtooth', 2);
@@ -54,12 +54,16 @@ export function installCarRunner(G) {
 
   function resetCarGame() {
     G.hideToast();                              // e.g. the CRASH message
-    G.layoutCarGame();
+    const { body, wheels } = G.carEquip();
+    cg.parts = { body, wheels };
+    cg.L = G.carLayout(body, wheels);
+    cg.fx = G.carEffects();
     Object.assign(cg, {
-      vy: 0, ground: true, jumps: 0, speed: CAR.speed, dist: 0, obstacles: [], nextIn: 1.2,
-      over: false, inv: 0, shield: G.owns('upgrade:shield'), tilt: 0, bounce: 0, ramp: null,
+      vy: 0, ground: true, jumps: 0, speed: CAR.speed, dist: 0, bonus: 0, obstacles: [], stars: [], texts: [], nextIn: 1.2,
+      over: false, inv: 0, shields: cg.fx.shields, tilt: 0, bounce: 0, ramp: null,
     });
-    cg.y = cg.road - cg.h;
+    G.layoutCarGame();
+    cg.oy = groundY();
     G.updateHud(true);
   }
 
@@ -69,7 +73,8 @@ export function installCarRunner(G) {
     G.hideToast();
     document.body.classList.remove('game-car');
     G.particles = G.particles.filter((q) => !q.car);
-    Object.assign(player, { x: clamp(cg.x, 0, G.docWidth() - player.w), y: cg.y - player.h, vy: -380, ground: null, wall: null });
+    const b = box();
+    Object.assign(player, { x: clamp(b.x, 0, G.docWidth() - player.w), y: b.y - player.h, vy: -380, ground: null, wall: null });
     G.updateHud(true);
   };
 
@@ -81,19 +86,20 @@ export function installCarRunner(G) {
     if (cg.ground) {
       cg.vy = -jumpPower(); cg.ground = false; cg.ramp = null; cg.jumps = 1; cg.tilt += 0.12;
       G.blip(330, 0.1, 'square', 1.6);
-    } else if (G.owns('upgrade:doubleJump') && cg.jumps < 2) {
-      cg.vy = -jumpPower() * 0.85; cg.jumps = 2; cg.tilt += 0.1;
-      G.blip(440, 0.08, 'square', 1.5); G.burst(cg.x + cg.w / 2, cg.y + cg.h, 6, '#aaaaaa');
+    } else if (cg.jumps < 1 + cg.fx.airJumps) {
+      cg.vy = -jumpPower() * 0.85; cg.jumps += 1; cg.tilt += 0.1;
+      G.blip(440, 0.08, 'square', 1.5); G.burst(cg.ox + cg.L.pivot[0], cg.oy + cg.L.contactY, 6, '#aaaaaa');
     }
   };
 
   /* ---------- obstacles ---------- */
   function addObstacle(def, x) {
+    const s = def.pixelScale || CAR.pixelScale || G.S;
     const frames = def.frames || 1;
-    const pw = (def.img.width / frames) * S, ph = def.img.height * S;
-    const o = { def, kind: def.kind || 'ground', x, pw, ph, frames, phase: Math.random() * 6 };
-    // drones fly just above the roof of a car on the road: harmless on the road, dangerous in the air
-    o.baseY = o.kind === 'air' ? cg.road - cg.h - (hb.y + 3) * S - ph : cg.road - ph;
+    const pw = (def.img.width / frames) * s, ph = def.img.height * s;
+    const o = { def, kind: def.kind || 'ground', x, pw, ph, s, frames, phase: Math.random() * 6 };
+    // drones fly just above the roof of YOUR car on the road: harmless on the road, dangerous in the air
+    o.baseY = o.kind === 'air' ? groundY() + cg.L.bounds.minY - 3 * cg.L.bs - ph : cg.road - ph;
     o.y = o.baseY;
     cg.obstacles.push(o);
     return o;
@@ -117,33 +123,46 @@ export function installCarRunner(G) {
     cg.nextIn = gap * (CAR.speed / cg.speed) + 0.25 + extra;
   }
 
+  /** bonus stars along the flight path of a ramp jump */
+  function placeStars(vy0) {
+    const B = G.carParts.bonus;
+    if (!B) return;
+    const n = B.perRamp || 5, g = CAR.gravity, air = (2 * -vy0) / g;
+    const s = B.pixelScale || CAR.pixelScale || G.S;
+    const fw = B.img.width / (B.frames || 1), size = fw * s;
+    const cx = cg.ox + (cg.L.bounds.minX + cg.L.bounds.maxX) / 2, cy = cg.oy + cg.L.hitbox.y + cg.L.hitbox.h / 2;
+    for (let i = 1; i <= n; i++) {
+      const t = (air * i) / (n + 1);
+      cg.stars.push({ x: cx + cg.speed * t - size / 2, y: cy + vy0 * t + 0.5 * g * t * t - size / 2, size, s, phase: i * 0.4 });
+    }
+  }
+
   /** while on a ramp the car follows its slope (rear and front wheel heights) */
   function rideRamps() {
     if (!cg.ground) return;
-    const ws = CAR.wheelSize || 8, anchors = CAR.wheelAnchors || [[4, 8], [22, 8]];
-    const rearX = spriteX() + (anchors[0][0] + ws / 2) * S;
-    const frontX = spriteX() + (anchors[anchors.length - 1][0] + ws / 2) * S;
+    const rearX = cg.ox + cg.L.wheelX[0];
+    const frontX = cg.ox + cg.L.wheelX[cg.L.wheelX.length - 1];
     const lift = (o, px) => clamp((px - o.x) / o.pw, 0, 1) * o.ph;
     const ramp = cg.obstacles.find((o) => o.kind === 'ramp' && frontX >= o.x && rearX <= o.x + o.pw);
-    if (!ramp) {
-      if (cg.ramp) cg.ramp = null;
-      return;
-    }
+    if (!ramp) { cg.ramp = null; return; }
     if (frontX > ramp.x + ramp.pw) {         // front wheel left the ramp → launch!
       cg.ramp = null; cg.ground = false; cg.jumps = 1;
-      cg.vy = -CAR.rampVelocity * (G.owns('upgrade:springs') ? 1.1 : 1);
+      cg.vy = -CAR.rampVelocity * Math.sqrt(cg.fx.jumpMultiplier);
       cg.tilt = Math.min(MAX_TILT, cg.tilt + 0.08);
+      placeStars(cg.vy);
       G.blip(260, 0.25, 'sawtooth', 2.2);
       G.burst(frontX, cg.road - ramp.ph, 8, '#cfcfcf');
       return;
     }
     cg.ramp = ramp;
     const rear = lift(ramp, rearX), front = lift(ramp, frontX);
-    cg.y = cg.road - cg.h - rear;
-    cg.tilt = Math.min(MAX_TILT, Math.atan2(front - rear, G.carWheelbase()));
+    cg.oy = groundY() - rear;
+    cg.tilt = Math.min(MAX_TILT, Math.atan2(front - rear, cg.L.wheelbase || 1));
   }
 
   G.updateCarGame = (dt) => {
+    cg.texts = cg.texts.filter((q) => (q.life -= dt) > 0);
+    cg.texts.forEach((q) => { q.y -= 40 * dt; });
     if (cg.over) return;
     cg.speed = Math.min(CAR.maxSpeed, cg.speed + CAR.speedUp * dt);
     const step = cg.speed * dt;
@@ -154,51 +173,67 @@ export function installCarRunner(G) {
     if (!cg.ground) {
       const slam = input.down && cg.vy < CAR.slamSpeed;
       cg.vy = slam ? CAR.slamSpeed : cg.vy + CAR.gravity * dt;
-      cg.y += cg.vy * dt;
+      cg.oy += cg.vy * dt;
       // the car tilts back while going up and dips the nose when falling
       const want = cg.vy < 0 ? Math.min(MAX_TILT * 0.8, (-cg.vy / CAR.jumpVelocity) * 0.3) : -Math.min(0.2, (cg.vy / CAR.slamSpeed) * 0.25);
       cg.tilt += (want - cg.tilt) * Math.min(1, dt * 6);
-      if (cg.y + cg.h >= cg.road) {
+      if (cg.oy >= groundY()) {
         const hard = cg.vy > 1000;
-        cg.y = cg.road - cg.h; cg.vy = 0; cg.ground = true; cg.jumps = 0; cg.bounce = hard ? 0.16 : 0.1;
-        G.burst(cg.x + cg.w / 2, cg.road, slam ? 10 : 4, '#9a9a9a');
+        cg.oy = groundY(); cg.vy = 0; cg.ground = true; cg.jumps = 0; cg.bounce = hard ? 0.16 : 0.1;
+        G.burst(cg.ox + cg.L.pivot[0], cg.road, slam ? 10 : 4, '#9a9a9a');
         if (hard) G.blip(90, 0.12, 'square');
       }
     }
 
-    // obstacles move left
+    // the world moves left
     cg.nextIn -= dt;
     if (cg.nextIn <= 0 && G.carParts.obstacles.length) spawnObstacles();
     cg.obstacles.forEach((o) => {
       o.x -= step;
-      if (o.kind === 'air') o.y = o.baseY + Math.sin(G.t * 6 + o.phase) * S;
+      if (o.kind === 'air') o.y = o.baseY + Math.sin(G.t * 6 + o.phase) * o.s;
     });
     cg.obstacles = cg.obstacles.filter((o) => o.x + o.pw > cg.left - 20);
+    cg.stars.forEach((q) => { q.x -= step; });
+    cg.stars = cg.stars.filter((q) => !q.taken && q.x + q.size > cg.left - 20);
 
     rideRamps();
     if (cg.ground && !cg.ramp) cg.tilt += (0 - cg.tilt) * Math.min(1, dt * 14);
 
     // exhaust: leaves the pipe and stays behind (does not follow the car)
     if (G.frame % 2 === 0) {
-      const [ex, ey] = G.carPoint(spriteX(), spriteY(), EXHAUST[0], EXHAUST[1], cg.tilt);
-      const life = 0.35 + Math.random() * 0.25;
+      const [ex, ey] = G.carPoint(cg.L, cg.ox, cg.oy, cg.L.exhaust[0], cg.L.exhaust[1], cg.tilt);
+      const life = 0.35 + Math.random() * 0.25, s = cg.L.bs;
       G.particles.push({
-        car: true, x: ex - S, y: ey - S / 2, vx: -cg.speed * 0.55 - 30 - Math.random() * 50, vy: -20 - Math.random() * 40,
-        g: -60, life, max: life, fade: true, s: Math.random() < 0.4 ? S * 2 : S, c: 'rgba(175,175,175,.8)',
+        car: true, x: ex - s, y: ey - s / 2, vx: -cg.speed * 0.55 - 30 - Math.random() * 50, vy: -20 - Math.random() * 40,
+        g: -60, life, max: life, fade: true, s: Math.random() < 0.4 ? s * 2 : s, c: 'rgba(175,175,175,.8)',
       });
     }
+    collectStars();
     collide();
   };
 
+  function collectStars() {
+    const b = box(), B = G.carParts.bonus;
+    for (const q of cg.stars) {
+      if (q.taken || b.x >= q.x + q.size || b.x + b.w <= q.x || b.y >= q.y + q.size || b.y + b.h <= q.y) continue;
+      q.taken = true;
+      const pts = B?.points || 25;
+      cg.bonus += pts;
+      cg.texts.push({ x: q.x + q.size / 2, y: q.y, text: fill(G.T().bonus || '+{points}', { points: pts }), life: 0.8 });
+      G.burst(q.x + q.size / 2, q.y + q.size / 2, 8, '#ffd34d');
+      G.blip(1175, 0.05); setTimeout(() => G.blip(1568, 0.08), 50);
+    }
+  }
+
   function collide() {
-    const pad = 6;
+    const b = box(), pad = 6;
     for (const o of cg.obstacles) {
       if (o.kind === 'ramp') continue;
-      const hit = cg.x + pad < o.x + o.pw - pad && cg.x + cg.w - pad > o.x + pad && cg.y + pad < o.y + o.ph && cg.y + cg.h - pad > o.y + pad;
+      const hit = b.x + pad < o.x + o.pw - pad && b.x + b.w - pad > o.x + pad && b.y + pad < o.y + o.ph && b.y + b.h - pad > o.y + pad;
       if (!hit || cg.inv > 0) continue;
-      if (cg.shield) {
-        cg.shield = false; cg.inv = 1.2; o.x = -9999;
-        G.burst(cg.x + cg.w, cg.y + cg.h / 2, 16, '#6fc3ff'); G.blip(200, 0.2, 'square', 0.5);
+      if (cg.shields > 0) {
+        cg.shields -= 1; cg.inv = 1.2; o.x = -9999;
+        G.burst(b.x + b.w, b.y + b.h / 2, 16, '#6fc3ff'); G.blip(200, 0.2, 'square', 0.5);
         continue;
       }
       crash();
@@ -212,7 +247,8 @@ export function installCarRunner(G) {
     const best = store.get('maipa-car-best', 0);
     const record = score > best;
     if (record) store.set('maipa-car-best', score);
-    G.burst(cg.x + cg.w, cg.y + cg.h / 2, 24, '#ffb347');
+    const b = box();
+    G.burst(b.x + b.w, b.y + b.h / 2, 24, '#ffb347');
     G.blip(110, 0.35, 'sawtooth', 0.4);
     // stays until restart / getting out (hideToast in resetCarGame / exitCarGame)
     G.showToast(`${fill(G.T().carOver, { score })}${record ? `  ${G.T().newRecord}` : ''}`, Infinity);
@@ -227,26 +263,37 @@ export function installCarRunner(G) {
     const top = cg.top - oy, road = cg.road - oy;
     // road + shade for contrast
     ctx.fillStyle = 'rgba(10,10,10,.78)'; ctx.fillRect(0, road, W, cg.bottom - cg.road);
-    ctx.fillStyle = '#d11717'; ctx.fillRect(0, road, W, S);
+    ctx.fillStyle = '#d11717'; ctx.fillRect(0, road, W, 4);
     ctx.fillStyle = 'rgba(255,255,255,.7)';
-    for (let x = -cg.scroll; x < W; x += 64) ctx.fillRect(Math.round(x), road + 14, 32, S);
+    for (let x = -cg.scroll; x < W; x += 64) ctx.fillRect(Math.round(x), road + 14, 32, 4);
     ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(0, top, W, road - top);
 
     for (const o of cg.obstacles) {
       const fr = o.frames > 1 ? Math.floor(G.t * (o.def.fps || 8)) % o.frames : 0;
-      G.drawSpriteFrame(o.def.img, fr, o.def.img.width / o.frames, o.def.img.height, Math.round(o.x - ox), Math.round(o.y - oy));
+      G.drawSpriteFrame(o.def.img, fr, o.def.img.width / o.frames, o.def.img.height, Math.round(o.x - ox), Math.round(o.y - oy), false, o.s);
+    }
+    const B = G.carParts.bonus;
+    if (B) {
+      const frames = B.frames || 1, fw = B.img.width / frames;
+      for (const q of cg.stars) {
+        const fr = Math.floor(G.t * (B.fps || 10) + q.phase * 3) % frames;
+        G.drawSpriteFrame(B.img, fr, fw, B.img.height, Math.round(q.x - ox), Math.round(q.y - oy + Math.sin(G.t * 5 + q.phase) * 3), false, q.s);
+      }
     }
 
-    const { body, wheels } = G.carEquip();
     const blink = cg.inv > 0 && Math.floor(G.t * 12) % 2 === 0;
     ctx.globalAlpha = blink ? 0.4 : 1;
-    G.drawCar(ctx, Math.round(spriteX() - ox), Math.round(spriteY() - oy), {
-      body, wheels, wheelPos: cg.wheel, tilt: cg.tilt, bodyDy: cg.bounce > 0 ? S : 0,
+    G.drawCar(ctx, Math.round(cg.ox - ox), Math.round(cg.oy - oy), {
+      ...cg.parts, wheelPos: cg.wheel, tilt: cg.tilt, bodyDy: cg.bounce > 0 ? cg.L.bs : 0,
     });
     ctx.globalAlpha = 1;
-    if (cg.shield) {
+    if (cg.shields > 0) {
+      const b = box();
       ctx.strokeStyle = 'rgba(111,195,255,.8)'; ctx.lineWidth = 2;
-      ctx.strokeRect(Math.round(cg.x - ox) - 6, Math.round(cg.y - oy) - 6, cg.w + 12, cg.h + 12);
+      ctx.strokeRect(Math.round(b.x - ox) - 6, Math.round(b.y - oy) - 6, b.w + 12, b.h + 12);
     }
+    ctx.font = '12px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd34d';
+    for (const q of cg.texts) { ctx.globalAlpha = Math.min(1, q.life * 2); ctx.fillText(q.text, Math.round(q.x - ox), Math.round(q.y - oy)); }
+    ctx.globalAlpha = 1; ctx.textAlign = 'start';
   };
 }

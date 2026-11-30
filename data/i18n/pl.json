@@ -19,7 +19,9 @@
     "home": "Start",
     "theme": "Przełącz tryb dzienny / nocny",
     "themeDay": "Dzień",
-    "themeNight": "Noc"
+    "themeNight": "Noc",
+    "journey": "Droga",
+    "toolbox": "Narzędzia"
   },
   "hero": {
     "greeting": "> witaj świecie_",
@@ -61,6 +63,26 @@
       "title": "Kontakt",
       "subtitle": "porozmawiajmy",
       "text": "Chcesz współpracować, masz pytanie o któryś z moich projektów albo znalazłeś błąd w grze? Napisz — chętnie porozmawiam."
+    },
+    "toolbox": {
+      "title": "Narzędzia",
+      "subtitle": "języki, silniki i programy, których używam"
+    },
+    "journey": {
+      "title": "Droga",
+      "subtitle": "edukacja i doświadczenie",
+      "education": "Edukacja",
+      "work": "Doświadczenie",
+      "present": "obecnie",
+      "grade": "Ocena końcowa",
+      "draft": "SZKIC — widoczny tylko lokalnie"
+    },
+    "beyond": {
+      "title": "Poza kodem",
+      "subtitle": "języki i hobby",
+      "languages": "Języki",
+      "hobbies": "Hobby",
+      "native": "ojczysty"
     }
   },
   "projects": {
@@ -97,10 +119,11 @@
   },
   "footer": {
     "note": "Ta strona jest grywalna — wciśnij P albo przycisk GRAJ.",
-    "madeBy": "Wykonał"
+    "madeBy": "Wykonał",
+    "pixelArtShort": "Pixel art: ja"
   },
   "game": {
-    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · G garaż · C postać · R na górę · ESC wyjście",
+    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · ESC wyjście",
     "startTouch": "TRYB GRY — przyciski na dole · T wyzwanie · G garaż · X wychodzi",
     "open": "E: otwórz",
     "collected": "monet",
@@ -136,7 +159,7 @@
     "carOver": "KRAKSA! Wynik: {score} · SPACJA jeszcze raz · E wysiądź",
     "score": "wynik",
     "garage": "GARAŻ",
-    "wallet": "Monety: {coins} (wszystkie poziomy: {total})",
+    "wallet": "Monety: {coins} (wszystko kosztuje {total})",
     "garageUpgrades": "Tuning",
     "garageHint": "↑ ↓ wybór · ENTER kup / użyj · G lub ESC zamknij. Monety zdobywasz, kończąc wyzwania na poziomach.",
     "equipped": "W UŻYCIU",
@@ -146,7 +169,18 @@
     "garageBusy": "Garaż jest zamknięty w trakcie wyzwania.",
     "garageBodies": "Karoseria",
     "garageWheels": "Koła",
-    "allDone": "PORTFOLIO UKOŃCZONE! Zabieram cię na finał…"
+    "allDone": "PORTFOLIO UKOŃCZONE! Zabieram cię na finał…",
+    "eggFound": "EASTER EGG {count}/{total}: {name}!",
+    "eggAgain": "Ten easter egg już masz ({count}/{total}).",
+    "eggs": "jajka",
+    "garageNoCar": "Nie masz jeszcze auta. Podobno ktoś zaparkował je gdzieś na stronie głównej…",
+    "lockedChar": "???",
+    "lockedCharHint": "zablokowana — znajdź easter egga",
+    "lockedItem": "sekret",
+    "next": "N: następny poziom → {level}",
+    "nextNone": "To ostatni poziom — czeka finał!",
+    "nextLocked": "Najpierw ukończ tu wyzwanie (T).",
+    "bonus": "+{points}"
   },
   "errors": {
     "load": "Nie udało się wczytać plików z danymi. Jeśli otworzyłeś index.html bezpośrednio z dysku, uruchom lokalny serwer: python -m http.server i wejdź na http://localhost:8000"
@@ -218,6 +252,7 @@
     "home": "Wróć na stronę główną",
     "projects": "Przeglądaj projekty",
     "preview": "PODGLĄD — prawdziwa strona wymaga ukończenia wszystkich poziomów",
-    "pageTitle": "Portfolio ukończone! · MAIPA"
+    "pageTitle": "Portfolio ukończone! · MAIPA",
+    "eggs": "Easter eggi"
   }
 }

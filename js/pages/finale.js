@@ -3,12 +3,13 @@
    Unlocked after completing the challenge on every level of the play mode
    (then a link appears in the footer of every page). Without that → 404.
 
+   Locked characters (easter egg not found yet) wave as black silhouettes "???".
    Preview without playing everything:
      - http://localhost:8000/finale.html?preview   (works only on localhost)
      - or in the console (F12): maipa.completeAll()  → open finale.html
        and maipa.resetProgress() to start over.
    ========================================================= */
-import { bootPage, $, esc, t, store, icon, isPortfolioComplete, levelList, playableCharacters } from '../core/index.js';
+import { bootPage, $, esc, t, store, icon, isPortfolioComplete, levelList, playableCharacters, eggCount } from '../core/index.js';
 import { startFireworks } from './finale/fireworks.js';
 import { startWaving } from './finale/wave.js';
 
@@ -33,12 +34,18 @@ function stats(data) {
     { value: times.length ? fmtTime(times.reduce((a, b) => a + b, 0)) : '—', label: t('finale.time') },
     { value: coins, label: t('finale.coins') },
     { value: store.get('maipa-car-best', 0) || '—', label: t('finale.car') },
+    { value: `${eggCount(data).found}/${eggCount(data).total}`, label: t('finale.eggs'), cls: 'finale-stat-eggs' },
   ];
 }
 
-let stopFireworks = null, stopWaving = null;
+let stopFireworks = null, stopWaving = null, lastData = null;
+// easter eggs found later (also in another tab) update the counter right away
+const rerender = () => { if (lastData) render(lastData); };
+document.addEventListener('portfolio:egg', rerender);
+addEventListener('storage', (e) => { if (e.key === 'maipa-secrets') rerender(); });
 
 function render(data) {
+  lastData = data;
   const complete = isPortfolioComplete(data);
   const preview = !complete && previewAllowed();
   if (!complete && !preview) { location.replace('404.html'); return; }
@@ -52,12 +59,12 @@ function render(data) {
       <h1 class="finale-title" aria-label="${esc(t('finale.title'))}"><span aria-hidden="true">${animatedTitle(t('finale.title'))}</span></h1>
       <p class="finale-subtitle">${esc(t('finale.subtitle'))}</p>
       <div class="finale-chars">
-        ${chars.map((c, i) => `<figure class="finale-char" style="--i:${i}">
-          <canvas data-char-index="${i}" width="16" height="16" role="img" aria-label="${esc(c.name)}"></canvas>
-          <figcaption>${esc(c.name)}</figcaption></figure>`).join('')}
+        ${chars.map((c, i) => `<figure class="finale-char${c.locked ? ' locked' : ''}" style="--i:${i}">
+          <canvas data-char-index="${i}" width="16" height="16" role="img" aria-label="${esc(c.locked ? t('game.lockedChar') : c.name)}"></canvas>
+          <figcaption>${esc(c.locked ? t('game.lockedChar') : c.name)}</figcaption></figure>`).join('')}
       </div>
       <dl class="finale-stats">
-        ${stats(data).map((s) => `<div class="finale-stat"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}
+        ${stats(data).map((s) => `<div class="finale-stat ${s.cls || ''}"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}
       </dl>
       <p class="finale-thanks">${esc(t('finale.thanks'))}</p>
       <div class="finale-actions">
@@ -69,6 +76,19 @@ function render(data) {
   stopWaving?.();
   stopWaving = startWaving($('#main'), chars, data.game?.player);
   stopFireworks ??= startFireworks($('.fireworks'));
+  fitTitle();
 }
+
+/** the title is one line: shrink it until it fits (every language has a different length) */
+function fitTitle() {
+  const h1 = $('.finale-title');
+  if (!h1) return;
+  h1.style.fontSize = '';
+  const max = parseFloat(getComputedStyle(h1).fontSize);
+  const inner = h1.firstElementChild;
+  const width = inner.scrollWidth, room = h1.clientWidth;
+  if (width > room) h1.style.fontSize = `${Math.floor(max * (room / width) * 0.98)}px`;
+}
+addEventListener('resize', fitTitle);
 
 bootPage({ page: 'finale', render });

@@ -2,14 +2,22 @@
    Lightbox (images) and video modal (YouTube / Vimeo).
    ========================================================= */
 /* ---------- Dialogs ---------- */
-.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; overflow: visible; display: none; }
-.lightbox[open] { display: flex; align-items: center; gap: 10px; }
+/* The lightbox fills the whole screen, so the arrows and the close button stay in the same
+   place for every picture, whatever its size. Click on the dark area closes it. */
+.lightbox {
+  border: 0; padding: 0; background: transparent; margin: 0; overflow: hidden; display: none;
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+}
+.lightbox[open] { display: grid; place-items: center; }
 .lightbox::backdrop, .video-modal::backdrop { background: rgba(0,0,0,.9); }
-.lightbox figure { text-align: center; }
-.lightbox img { max-width: 86vw; max-height: 84vh; border-radius: var(--radius); }
-.lightbox-caption { color: #ddd; margin-top: 10px; font-size: 14px; }
-.lightbox-close { position: absolute; top: -46px; right: 0; color: #fff; font-size: 34px; line-height: 1; width: 40px; height: 40px; }
-.lightbox-nav { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+.lightbox figure { text-align: center; max-width: calc(100vw - 150px); }
+.lightbox img { max-width: calc(100vw - 150px); max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); border-radius: var(--radius); margin: 0 auto; }
+.lightbox-caption { color: #ddd; margin-top: 10px; font-size: 14px; min-height: 1.4em; }
+.lightbox-close { position: fixed; top: 14px; right: 18px; z-index: 2; color: #fff; font-size: 34px; line-height: 1; width: 44px; height: 44px; }
+.lightbox-close:hover { color: var(--red-bright); }
+.lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+.lightbox-nav.prev { left: 18px; }
+.lightbox-nav.next { right: 18px; }
 .lightbox-nav:hover { background: var(--red); }
 .lightbox-nav .icon { width: 26px; height: 26px; fill: #fff; }
 .lightbox.single .lightbox-nav { visibility: hidden; }
@@ -22,7 +30,7 @@
 .video-open:hover { color: #fff; }
 
 @media (max-width: 520px) {
-  .lightbox-nav { position: fixed; bottom: 16px; }
-  .lightbox-nav.prev { left: 16px; } .lightbox-nav.next { right: 16px; }
-  .lightbox img { max-width: 94vw; }
+  .lightbox-nav { top: auto; bottom: 16px; transform: none; }
+  .lightbox figure, .lightbox img { max-width: 94vw; }
+  .lightbox img { max-height: calc(100dvh - 170px); }
 }

@@ -19,6 +19,7 @@ export function renderChrome(page) {
     <button class="nav-toggle" type="button" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Menu"><span></span></button>
     <nav class="nav-links" aria-label="Main">
       <a href="${home}#about" data-i18n="nav.about">About</a>
+      <a href="${home}#journey" data-i18n="nav.journey">Journey</a>
       <a href="${home}#projects" data-i18n="nav.projects">Projects</a>
       <a href="${home}#models" data-i18n="nav.models">3D</a>
       <a href="${home}#characters" data-i18n="nav.characters">Characters</a>
@@ -46,7 +47,8 @@ export function renderChrome(page) {
   footer.innerHTML = `
     <div class="footer-socials"></div>
     <p class="footer-note" data-i18n="footer.note"></p>
-    <p class="footer-copy">&copy; <span class="year"></span> <span data-i18n="footer.madeBy">Made by</span> <span data-bind="name">Patryk Antosik</span></p>`;
+    <p class="footer-copy">&copy; <span class="year"></span> <span data-i18n="footer.madeBy">Made by</span> <span data-bind="name">Patryk Antosik</span></p>
+    <p class="footer-rights"></p>`;
   document.body.append(footer);
 
   document.body.insertAdjacentHTML('beforeend', `
@@ -65,6 +67,13 @@ export function renderFooter(cfg) {
   const note = $('.footer-note');
   $('.footer-finale')?.remove();
   if (isPortfolioComplete()) note.insertAdjacentHTML('afterend', `<p class="footer-finale"><a class="btn-pixel" href="finale.html">${icon('trophy')}${esc(t('finale.link'))}</a></p>`);
+  // copyright (data/profile.json → copyright)
+  const c = site.data?.profile?.copyright;
+  if (c) {
+    const year = new Date().getFullYear();
+    $('.footer-copy .year').textContent = c.since && c.since < year ? `${c.since}–${year}` : year;
+    $('.footer-rights').innerHTML = [c.notice, c.pixelArt].filter(Boolean).map((x) => `<span>${txt(x)}</span>`).join(' ');
+  }
 }
 
 /* =========================================================

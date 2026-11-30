@@ -9,6 +9,7 @@ const KEY = {
   ' ': 'jump', z: 'jump', Z: 'jump', k: 'jump', K: 'jump',
   e: 'act', E: 'act', Enter: 'act', f: 'wave', F: 'wave', c: 'pick', C: 'pick',
   r: 'restart', R: 'restart', t: 'challenge', T: 'challenge', g: 'garage', G: 'garage', Escape: 'quit',
+  n: 'next', N: 'next',
 };
 
 export function installInput(G) {
@@ -30,10 +31,12 @@ export function installInput(G) {
       case 'wave': player.emote = 1.6; G.blip(880, 0.05); break;
       case 'pick': G.openPicker(); break;
       case 'restart':
-        if (G.mode === 'challenge') G.startChallenge(true);
+        if (G.challengeWon()) { G.finishWonChallenge(); G.spawn({ top: true }); G.showToast(G.T().toTop, 1.5); }
+        else if (G.mode === 'challenge') G.startChallenge(true);
         else { G.spawn({ top: true }); G.showToast(G.T().toTop, 1.5); }
         break;
-      case 'challenge': G.startChallenge(G.mode === 'challenge'); break;
+      case 'next': G.nextLevel(); break;
+      case 'challenge': G.finishWonChallenge(); G.startChallenge(G.mode === 'challenge'); break;
       case 'garage': G.openGarage(); break;
       default:
     }

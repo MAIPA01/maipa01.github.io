@@ -14,12 +14,12 @@
      media.js      lightbox, video player, video covers
      viewer3d.js   3D viewer (.glb/.gltf, .vrm, obfuscated .obf)
      vrm.js        VRM characters (three-vrm) — loaded on demand
-     levels.js     project page layouts, game levels, progress, console dev tools
+     levels.js     project page layouts, game levels, progress, easter eggs, console dev tools
      play.js       play mode bootstrap (loads js/game/ on demand)
    ========================================================= */
 export { icon } from './icons.js';
 export { t, tf, tObj, tr, onLanguageChange, currentLanguage } from './i18n.js';
-export { $, $$, esc, txt, visible, isExternal, projectUrl, teamUrl } from './dom.js';
+export { $, $$, esc, txt, visible, isLocalPreview, draftCls, isExternal, projectUrl, teamUrl } from './dom.js';
 export { store, session } from './storage.js';
 export { site, loadJSON } from './site.js';
 export { bootPage } from './boot.js';
@@ -28,8 +28,11 @@ export {
   LINK_ICONS, CATEGORY_ICONS, tagsHTML, linksHTML, personById, teamById, projectMembers, projectsOfTeam,
   personLink, teamLogoHTML, categoryOf, projectCardHTML, homeProjectOrder,
 } from './content.js';
-export { markdown, loadMarkdownFiles } from './markdown.js';
+export { markdown, inlineMD, loadMarkdownFiles } from './markdown.js';
 export { openLightbox, parseVideo, openVideo, hydrateVideoCovers } from './media.js';
 export { loadModelViewer, resolveModelUrl, mountModel } from './viewer3d.js';
-export { PROJECT_LAYOUTS, projectVideos, projectBlocks, levelList, readProgress, isPortfolioComplete } from './levels.js';
+export {
+  PROJECT_LAYOUTS, projectVideos, projectBlocks, levelList, readProgress, isPortfolioComplete,
+  SECRETS_KEY, eggList, foundEggs, isEggFound, markEggFound, eggCount,
+} from './levels.js';
 export { playableCharacters, togglePlay, currentPageKey } from './play.js';

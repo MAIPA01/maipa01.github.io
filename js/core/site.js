@@ -13,6 +13,7 @@ export const DATA = {
   teams: 'data/teams.json',
   people: 'data/people.json',
   characters: 'data/characters.json',
+  timeline: 'data/timeline.json',
   game: 'data/game.json',
 };
 

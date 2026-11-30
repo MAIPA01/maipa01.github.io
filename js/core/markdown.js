@@ -66,3 +66,6 @@ export function markdown(src) {
   return out.join('\n').replace(/\u0000(\d+)\u0000/g, (_, i) => codeBlocks[i]);
 }
 
+
+/** one line of Markdown (bold, italic, links, `code`) without the surrounding <p> */
+export const inlineMD = (src) => markdown(src).replace(/^<p>([\s\S]*)<\/p>$/, '$1');

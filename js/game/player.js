@@ -28,7 +28,7 @@ export function installPlayer(G) {
     G.burst(p.x + p.w / 2, p.y + p.h / 2, 14);
   };
 
-  /** ↓ on a platform: fall through it */
+  /** ↓ on a platform: fall through it (hold ↓ to keep falling through the next ones) */
   G.dropDown = () => {
     if (!p.ground || p.ground === document.documentElement) return;
     G.dropEl = p.ground; G.dropTimer = 0.25; p.ground = null; p.vy = 60;
@@ -61,6 +61,8 @@ export function installPlayer(G) {
     if (p.wall) { animate(dt); return; }
 
     if (p.ground && !G.stick(p)) G.coyote = 0.1;
+    // holding ↓ keeps dropping through every platform you land on
+    if (input.down && p.ground && G.dropTimer <= 0 && G.jumpBuffer <= 0) G.dropDown();
 
     if (G.jumpBuffer > 0) {
       if (p.ground || G.coyote > 0) {

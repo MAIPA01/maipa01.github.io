@@ -16,7 +16,8 @@ export function installProgress(G) {
   G.progress = () => {
     const p = { done: {}, wallet: 0, owned: [], equip: {}, ...(store.get(PROGRESS_KEY, {}) || {}) };
     // saves from older versions had car colours ("color:…") — they no longer exist
-    p.owned = (p.owned || []).filter((id) => !id.startsWith('color:'));
+    p.owned = (p.owned || []).filter((id) => !id.startsWith('color:'))
+      .map((id) => (id === 'upgrade:doubleJump' ? 'upgrade:double-jump' : id));   // renamed in data/game.json
     p.equip = { ...(p.equip || {}) };
     delete p.equip.color;
     return p;
