@@ -4,6 +4,8 @@
 import json, pathlib, sys
 from jsonschema import Draft7Validator
 from referencing import Registry, Resource
+sys.dont_write_bytecode = True  # no __pycache__ in tools/
+import checksums  # tools/checksums.py
 
 root = pathlib.Path(__file__).resolve().parent.parent
 read = lambda p: json.loads(p.read_text(encoding='utf-8'))
@@ -44,6 +46,13 @@ for p in data['projects']['projects']:
     gallery = p.get('gallery', [])
     for img in [p.get('icon'), p.get('banner')] + [g.get('src') for g in gallery] + [v['src'] for g in gallery for v in g.get('variants', [])]:
         missing(img, f'projects: {p["id"]}')
+    # downloads in the repo: the file must exist and its checksums (tools/checksums.py) must be up to date
+    for l in p.get('links', []):
+        if l.get('type') != 'download' or l['url'].startswith(('http://', 'https://', '//')): continue
+        if not (root / l['url']).is_file(): err(f'projects: {p["id"]} → missing download {l["url"]}'); continue
+        if not l.get('sha256'): print(f'warn: projects: {p["id"]} → {l["url"]} has no checksums (python tools/checksums.py)'); continue
+        if checksums.sums_of_file(root / l['url']) != {k: l.get(k) for k in checksums.FIELDS}:
+            err(f'projects: {p["id"]} → checksums of {l["url"]} are outdated (python tools/checksums.py)')
 for e in data['timeline'].get('education', []):
     if (th := e.get('thesis') or {}).get('project') and th['project'] not in projects:
         err(f'timeline: thesis → unknown project "{th["project"]}" in projects.json')

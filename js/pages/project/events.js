@@ -1,13 +1,20 @@
 /* =========================================================
    Project page — clicks: start web build, fullscreen, inline videos, gallery variants, lightbox.
    ========================================================= */
-import { $, $$, esc, tr, visible, openLightbox } from '../../core/index.js';
+import { $, $$, esc, t, tr, visible, openLightbox } from '../../core/index.js';
 import { galleryState } from './blocks.js';
 import { startWebBuild } from './web-build.js';
 
 export function initEvents(getProject) {
   const main = $('#main');
   main.addEventListener('click', (e) => {
+    // checksums: copy a hash
+    const copy = e.target.closest('.pp-copy');
+    if (copy) {
+      const done = () => { copy.textContent = t('project.copied'); copy.classList.add('done'); setTimeout(() => { copy.textContent = t('project.copy'); copy.classList.remove('done'); }, 1500); };
+      navigator.clipboard?.writeText(copy.dataset.copy).then(done, () => window.getSelection()?.selectAllChildren(copy.previousElementSibling));
+      return;
+    }
     // web build: load only on click
     const start = e.target.closest('.pp-play-start');
     if (start) {

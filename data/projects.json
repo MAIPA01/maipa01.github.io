@@ -300,7 +300,10 @@
         {
           "type": "download",
           "label": "Windows",
-          "url": "https://github.com/Muppetsg2/Twin-2-Engine/releases/download/v1.2.2-After-Finals/build.zip"
+          "url": "https://github.com/Muppetsg2/Twin-2-Engine/releases/download/v1.2.2-After-Finals/build.zip",
+          "sha256": "bb108927c23a9c961cda93d6da376486a9e73cfcd77112be325a6383eef0ce21",
+          "md5": "7ea825e5ef8592ec5b46c705dceb0ebc",
+          "size": 129319797
         }
       ],
       "team": {
@@ -2017,7 +2020,10 @@
         {
           "type": "download",
           "label": "Windows",
-          "url": "Instalatory/The Wizards/The Wizards.exe"
+          "url": "Instalatory/The Wizards/The Wizards.exe",
+          "sha256": "38bb54b302a8e48964a145d314a30613442dd9d5e35f1c82417ee9dfcc3ffc30",
+          "md5": "5dad7e34ce494761af8ecff52d6a3927",
+          "size": 20331086
         },
         {
           "type": "playstore",
@@ -2026,7 +2032,10 @@
         {
           "type": "download",
           "label": "macOS",
-          "url": "Instalatory/The Wizards/TheWizards.app.zip"
+          "url": "Instalatory/The Wizards/TheWizards.app.zip",
+          "sha256": "c35c6963730857451a15e6b0dc673eeaf9f21f1e8441d84e99704d6e962690e4",
+          "md5": "0414832691469c968c17c8e97ef1573c",
+          "size": 39243441
         },
         {
           "type": "web",
@@ -2194,17 +2203,26 @@
         {
           "type": "download",
           "label": "Windows",
-          "url": "Instalatory/MoneyClick/MoneyClick.exe"
+          "url": "Instalatory/MoneyClick/MoneyClick.exe",
+          "sha256": "b300810bfadd19f612f0facb1a27c6c116582048e4b6c6b06e5f55d85f905eca",
+          "md5": "287fe57b4f99bc9f7c9fc49399220c9a",
+          "size": 19864174
         },
         {
           "type": "download",
           "label": "Android",
-          "url": "Instalatory/MoneyClick/MoneyClick.apk"
+          "url": "Instalatory/MoneyClick/MoneyClick.apk",
+          "sha256": "95a472f7d69e6f6979a18421fe7e0e2f1977901d8d03aefceb3dedf6848c35c0",
+          "md5": "c912241b7735d1ae586e4daf72c888c6",
+          "size": 30467677
         },
         {
           "type": "download",
           "label": "macOS",
-          "url": "Instalatory/MoneyClick/MoneyClick.app.zip"
+          "url": "Instalatory/MoneyClick/MoneyClick.app.zip",
+          "sha256": "57297b571d666828b60629c6e2e10d415a4edbbd145ef21c0e6713a4b9f7ea77",
+          "md5": "cefc9cf326ad9d911445ff3694939254",
+          "size": 39686297
         }
       ]
     },
@@ -2294,7 +2312,10 @@
         {
           "type": "download",
           "label": "Windows",
-          "url": "https://github.com/MAIPA01/Vertex-Map-Editor/releases/download/v1.0.0/VertexMapEditor-v1.0.0.zip"
+          "url": "https://github.com/MAIPA01/Vertex-Map-Editor/releases/download/v1.0.0/VertexMapEditor-v1.0.0.zip",
+          "sha256": "8c4636fddd35d15f4621b1b02cae54e2c948ee8773e80694cc2d5c9511b2cf2f",
+          "md5": "d8f077cc717119a9ce86d475226c2112",
+          "size": 30280980
         },
         {
           "type": "github",
@@ -2803,7 +2824,7 @@
           }
         },
         {
-          "title":{
+          "title": {
             "en": "Keywords",
             "pl": "Słowa kluczowe"
           },
@@ -2855,7 +2876,7 @@
               "This work investigates the impact of adaptive mutation parameter control on the efficiency",
               "of the Primary Sample Space Metropolis Light Transport (PSSMLT) algorithm, addressing",
               "its extreme sensitivity to the optimal selection of step size.",
-              "Two strategies were developed: an \"Acceptance-driven\" approach, which utilizes the history of local", 
+              "Two strategies were developed: an \"Acceptance-driven\" approach, which utilizes the history of local",
               "proposal acceptance, and a \"Convergence-driven\" approach, which employs a signal",
               "derived from the contribution variance to detect stagnation.",
               "These strategies were compared against a baseline version of PSSMLT—using a fixed mutation",
@@ -2905,7 +2926,7 @@
           }
         },
         {
-          "title":{
+          "title": {
             "en": "Keywords",
             "pl": "Słowa kluczowe"
           },

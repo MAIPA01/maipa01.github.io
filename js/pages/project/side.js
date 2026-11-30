@@ -1,7 +1,7 @@
 /* =========================================================
    Project page — right column (details, team with roles, what I did) + related projects.
    ========================================================= */
-import { esc, txt, tr, t, icon, tagsHTML, inlineMD, projectUrl, teamUrl, CATEGORY_ICONS, teamById, projectMembers, personLink, teamLogoHTML } from '../../core/index.js';
+import { esc, txt, tr, t, icon, tagsHTML, inlineMD, projectUrl, teamUrl, CATEGORY_ICONS, teamById, projectMembers, personLink, teamLogoHTML, LINK_ICONS } from '../../core/index.js';
 
 export function sideHTML(p, cat) {
   const rows = [
@@ -36,7 +36,37 @@ export function sideHTML(p, cat) {
       <ul class="pp-role-list">${did.map((it) => `<li>${inlineMD(tr(it))}</li>`).join('')}</ul>
     </div>`;
   }
-  return html;
+  return html + checksumsHTML(p);
+}
+
+/** downloads with checksums (filled in by tools/checksums.py) — so a visitor can verify the file */
+const fmtSize = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+function checksumsHTML(p) {
+  const files = (p.links || []).filter((l) => l && l.type === 'download' && l.url && !l.hidden && (l.sha256 || l.md5));
+  if (!files.length) return '';
+  const hash = (name, value) => (value ? `
+        <div class="pp-hash"><span class="pp-hash-name">${name}</span><code>${esc(value)}</code>
+          <button type="button" class="pp-copy" data-copy="${esc(value)}" aria-label="${esc(t('project.copy'))} ${name}" title="${esc(t('project.copy'))}">${esc(t('project.copy'))}</button></div>` : '');
+  return `
+    <div class="pp-side-card pp-checksums reveal">
+      <h3>${icon('download')}${esc(t('project.checksums'))}</h3>
+      <p class="pp-checksums-intro">${esc(t('project.checksumsIntro'))}</p>
+      ${files.map((l) => `
+      <div class="pp-file">
+        <div class="pp-file-head">${icon(l.icon || LINK_ICONS[l.type])}<strong>${txt(tr(l.label) || t('links.download'))}</strong>
+          <small>${esc(decodeURIComponent(l.url.split('/').pop()))}${l.size ? ` · ${fmtSize(l.size)}` : ''}</small></div>
+        ${hash('SHA-256', l.sha256)}${hash('MD5', l.md5)}
+      </div>`).join('')}
+      <details class="pp-checksums-how">
+        <summary>${esc(t('project.checksumsHow'))}</summary>
+        <dl>
+          <dt>Windows (PowerShell)</dt><dd><code>Get-FileHash .\\${esc(t('project.checksumsFile'))} -Algorithm SHA256</code></dd>
+          <dt>macOS</dt><dd><code>shasum -a 256 ${esc(t('project.checksumsFile'))}</code></dd>
+          <dt>Linux</dt><dd><code>sha256sum ${esc(t('project.checksumsFile'))}</code></dd>
+        </dl>
+        <p>${esc(t('project.checksumsMatch'))}</p>
+      </details>
+    </div>`;
 }
 
 export function relatedHTML(p, cfg) {

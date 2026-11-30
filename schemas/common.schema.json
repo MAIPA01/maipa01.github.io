@@ -99,7 +99,10 @@
           "type": "string",
           "description": "Tylko youtube/vimeo: własna okładka filmu (obrazek). Bez tego okładka pobiera się sama z YouTube/Vimeo."
         },
-        "hidden": {"type": "boolean", "description": "Ukryj link bez kasowania."}
+        "hidden": {"type": "boolean", "description": "Ukryj link bez kasowania."},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Tylko download: suma SHA-256 pliku (pokazywana na stronie projektu). Uzupełnia ją tools/checksums.py."},
+        "md5": {"type": "string", "pattern": "^[a-f0-9]{32}$", "description": "Tylko download: suma MD5 pliku. Uzupełnia ją tools/checksums.py."},
+        "size": {"type": "integer", "minimum": 0, "description": "Tylko download: rozmiar pliku w bajtach. Uzupełnia go tools/checksums.py."}
       },
       "defaultSnippets": [{"label": "link", "body": {"type": "${1|github,itch,playstore,youtube,vimeo,web,download,docs,vroid,play|}", "url": "$2"}}]
     },

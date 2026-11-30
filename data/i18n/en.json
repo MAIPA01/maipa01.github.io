@@ -231,7 +231,14 @@
     "modelMissing": "This 3D model isn't available right now.",
     "related": "Related projects",
     "playFocused": "Game has the keyboard — click outside to scroll the page",
-    "backJourney": "Back to the journey"
+    "backJourney": "Back to the journey",
+    "checksums": "Checksums",
+    "checksumsIntro": "Compare these with the file you downloaded — if they match, the file is complete and unchanged.",
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "checksumsHow": "How to check?",
+    "checksumsFile": "file-name",
+    "checksumsMatch": "The result must be exactly the same as SHA-256 above (letter case does not matter)."
   },
   "notFound": {
     "title": "Page not found",

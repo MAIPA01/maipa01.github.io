@@ -27,7 +27,8 @@ export function linksHTML(links, { cls = 'project-links', primaryFirst = true } 
     const attrs = ext ? newTab(l.url) : (l.type === 'download' ? 'download' : '');
     const label = tr(l.label) || t(`links.${l.type}`, t('links.link'));
     const href = ext ? l.url : encodeURI(l.url);
-    return `<a class="project-link${primaryFirst && i === 0 ? ' primary' : ''}" href="${esc(href)}" ${attrs}${video ? ` data-video="${esc(l.url)}" data-video-title="${esc(label)}"` : ''}${l.cover ? ` data-video-cover="${esc(l.cover)}"` : ''}>${icon(l.icon || LINK_ICONS[l.type] || 'link')}${esc(label)}</a>`;
+    const sum = l.type === 'download' && l.sha256 ? ` title="SHA-256: ${esc(l.sha256)}"` : '';
+    return `<a class="project-link${primaryFirst && i === 0 ? ' primary' : ''}" href="${esc(href)}" ${attrs}${sum}${video ? ` data-video="${esc(l.url)}" data-video-title="${esc(label)}"` : ''}${l.cover ? ` data-video-cover="${esc(l.cover)}"` : ''}>${icon(l.icon || LINK_ICONS[l.type] || 'link')}${esc(label)}</a>`;
   }).join('')}</div>`;
 }
 

@@ -231,7 +231,14 @@
     "modelMissing": "Ten model 3D jest teraz niedostępny.",
     "related": "Powiązane projekty",
     "playFocused": "Gra ma klawiaturę — kliknij poza grą, aby przewijać stronę",
-    "backJourney": "Wróć do drogi"
+    "backJourney": "Wróć do drogi",
+    "checksums": "Sumy kontrolne",
+    "checksumsIntro": "Porównaj je z pobranym plikiem — jeśli się zgadzają, plik jest kompletny i niezmieniony.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano ✓",
+    "checksumsHow": "Jak sprawdzić?",
+    "checksumsFile": "nazwa-pliku",
+    "checksumsMatch": "Wynik musi być dokładnie taki sam jak SHA-256 powyżej (wielkość liter nie ma znaczenia)."
   },
   "notFound": {
     "title": "Nie znaleziono strony",

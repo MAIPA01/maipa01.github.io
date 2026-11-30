@@ -155,6 +155,22 @@ cytat `> `, bloki kodu ```` ```cpp ... ``` ````. Link do innego projektu: `[Wind
 **Kategorie:** w `categories`. `"showInProjects": false` (tak ma `model`) = nie pokazuj w siatce „Projekty”
 (modele 3D mają własną sekcję „Modele 3D”).
 
+### Pliki do pobrania i sumy kontrolne
+Instalatory trzymaj w `Instalatory/` i dawaj do nich link `"type": "download"`. Na stronie projektu w prawej kolumnie
+pojawia się wtedy karta **„Sumy kontrolne”**: SHA-256 i MD5 każdego pliku (z przyciskiem *Kopiuj*), rozmiar i krótka
+instrukcja, jak sprawdzić pobrany plik (Windows / macOS / Linux). Po najechaniu na przycisk pobierania widać SHA-256.
+
+Sum nie wpisujesz ręcznie — robi to skrypt (bez dodatkowych pakietów):
+```
+python tools/checksums.py              # uzupełnia/odświeża "sha256", "md5", "size" w linkach download (pliki z repo)
+python tools/checksums.py --remote     # to samo + linki zewnętrzne (np. GitHub Releases — pobiera je, żeby policzyć)
+python tools/checksums.py --check      # tylko sprawdza (nic nie zapisuje); kod błędu 1, gdy czegoś brakuje lub jest nieaktualne
+python tools/checksums.py plik.exe     # wypisuje sumy dowolnych plików
+```
+**Po każdej podmianie instalatora uruchom `python tools/checksums.py`** — `tools/validate-data.py` zgłasza błąd,
+gdy suma w JSON nie pasuje do pliku w `Instalatory/`, i ostrzeżenie, gdy jej brakuje.
+Dla linków zewnętrznych suma jest prawdziwa tylko, dopóki ktoś nie podmieni pliku w wydaniu — wtedy `--remote` jeszcze raz.
+
 ## Obrazki
 Wrzucaj duże PNG gdzie chcesz, a potem zrób z nich lekkie WebP:
 ```
@@ -367,7 +383,7 @@ js/vendor/              model-viewer, three.js + three-vrm (bez CDN)
 data/                   TREŚĆ
 assets/game/            sprite'y gry (postacie, moneta, auto: car/bodies, wheels, obstacles, upgrades)
 schemas/                schematy JSON (podpowiedzi w VS Code)
-tools/                  optimize-images.py, obfuscate-model.py, validate-data.py
+tools/                  optimize-images.py, obfuscate-model.py, validate-data.py, checksums.py
 ```
 
 **Nowa strona:** skopiuj np. `team.html`, podmień `css/pages/…css` i `js/pages/…js`; w JS:
