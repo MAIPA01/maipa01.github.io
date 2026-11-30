@@ -105,10 +105,10 @@ body.play-mode .game-locked .card-link { cursor: not-allowed; }
 .game-menu-close:hover { background: var(--red-bright); }
 .game-picker-box { position: relative; }
 
-/* car game on a touch screen: only the car buttons — ▼ on the left, E + A on the right, ✕ / ? at the top */
-body.game-car .game-touch .pad button:not([data-k="down"], [data-k="act"], [data-k="jump"]) { display: none; }
+/* car game on a touch screen: only the car buttons — ▼ on the left, E + ▲ (jump, white on red) on the right, ✕ / ? at the top */
+body.game-car .game-touch .pad button:not([data-k="down"], [data-k="act"], [data-k="up"]) { display: none; }
 body.game-car .game-touch .pad { display: flex; align-items: flex-end; gap: 12px; }
-body.game-car .game-touch [data-k="down"], body.game-car .game-touch [data-k="jump"] { width: 84px; height: 84px; font-size: 22px; opacity: .9; }
+body.game-car .game-touch [data-k="down"], body.game-car .game-touch [data-k="up"] { width: 84px; height: 84px; font-size: 22px; opacity: .9; }
 body.game-car .game-touch [data-k="act"] { width: 56px; height: 56px; }
 body.game-car .game-touch [data-k="down"] { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); }
 body.game-car .game-touch { bottom: max(14px, env(safe-area-inset-bottom)); padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }

@@ -377,6 +377,6 @@ i jedno wywołanie w `js/game/index.js`.
 
 **Na telefonie:** przyciski na dole ekranu, menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
 Gra autem włącza się na **cały ekran**: znika pasek strony, widok jest przeskalowany tak, by zmieściły się skoki z rampy,
-droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **A** (skok) po prawej,
+droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **▲** (skok) po prawej,
 **✕** i **?** u góry. Telefon obraca się poziomo, jeśli przeglądarka na to pozwala (Android/Chrome — pełny ekran);
 na iPhonie pojawia się prośba „Obróć telefon poziomo” z przyciskiem pełnego ekranu.
