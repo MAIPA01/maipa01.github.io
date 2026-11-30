@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "timeline.schema.json",
+  "title": "MAIPA portfolio — edukacja i doświadczenie (data/timeline.json)",
+  "type": "object",
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "required": ["start", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "start": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$", "description": "Początek: RRRR-MM."},
+        "end": {"type": "string", "pattern": "^(\\d{4}-(0[1-9]|1[0-2]))?$", "description": "Koniec: RRRR-MM; puste/brak = obecnie."},
+        "title": {"$ref": "common.schema.json#/definitions/text", "description": "Kierunek / stanowisko."},
+        "place": {"$ref": "common.schema.json#/definitions/text", "description": "Uczelnia / szkoła / firma."},
+        "location": {"$ref": "common.schema.json#/definitions/text"},
+        "specialization": {
+          "$ref": "common.schema.json#/definitions/text",
+          "description": "Specjalizacja (tylko edukacja) — osobna linia pod tytułem."
+        },
+        "description": {"$ref": "common.schema.json#/definitions/text", "description": "Krótki opis (Markdown w linii)."},
+        "thesis": {
+          "type": "object",
+          "description": "Praca dyplomowa (opcjonalnie).",
+          "additionalProperties": false,
+          "required": ["title"],
+          "properties": {
+            "title": {"$ref": "common.schema.json#/definitions/text", "description": "Temat pracy."},
+            "project": {
+              "type": "string",
+              "description": "Id projektu w data/projects.json ze stroną o pracy (opis, zdjęcia, linki). Zwykle z \"listed\": false."
+            },
+            "url": {"type": "string", "description": "Albo zewnętrzny link (PDF, repozytorium)."},
+            "draft": {"type": "boolean", "description": "true = widoczne tylko lokalnie."}
+          }
+        },
+        "grade": {"$ref": "common.schema.json#/definitions/text", "description": "Ocena końcowa (dla stopni naukowych)."},
+        "url": {"type": "string", "description": "Link do uczelni / firmy."},
+        "hidden": {"type": "boolean"},
+        "draft": {"$ref": "common.schema.json#/definitions/draft"}
+      }
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "_info": {"type": "string"},
+    "education": {"type": "array", "items": {"$ref": "#/definitions/entry"}, "description": "Edukacja."},
+    "work": {"type": "array", "items": {"$ref": "#/definitions/entry"}, "description": "Doświadczenie zawodowe."}
+  }
+}

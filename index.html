@@ -1,119 +1,167 @@
 <!DOCTYPE html>
-<html lang="pl">
-  <head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAIPA — Patryk Antosik · Game & Graphics Programmer</title>
+  <meta name="description" content="Portfolio of Patryk Antosik (MAIPA): games, custom game engines and renderers, Unity, Unreal Engine and 3D modeling.">
+  <meta property="og:title" content="MAIPA — Patryk Antosik">
+  <meta property="og:description" content="Games, game engines, rendering and 3D models. This portfolio is playable.">
+  <meta property="og:image" content="images/renders/challenger/front.webp">
+  <meta name="theme-color" content="#d11717">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="images/icon.webp">
+  <script>try{var m=JSON.parse(localStorage.getItem('maipa-theme'));document.documentElement.dataset.theme=m||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="page-home">
+  <!--
+    Header, footer and dialogs are added by js/core/ (chrome.js, media.js) — same on every page.
+    TRANSLATIONS: data-i18n="key" → text from data/i18n/<language>.json;
+    data-i18n-attr="attribute:key; attribute2:key2" translates attributes.
+  -->
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>MAIPA.INC</title>
-    <link rel="stylesheet" href="css/style.css">
-	<link rel="shortcut icon" href="images/icon.ico" type="image/x-icon">
-
-  </head>
-
-  <body>
-
-    <header id="home">
-      <div class="menu">
-        <span class="bar"></span>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="pixel-label" data-i18n="hero.greeting">&gt; hello world_</p>
+      <h1 class="hero-title" data-bind="brand">MAIPA</h1>
+      <p class="hero-name" data-bind="name">Patryk Antosik</p>
+      <p class="hero-role"><span class="hero-role-box"><span class="role-text"></span><span class="caret">_</span></span></p>
+      <p class="hero-tagline" data-bind="tagline"></p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-outline" data-i18n="hero.seeProjects">See projects</a>
+        <button type="button" class="btn-pixel btn-pixel-lg play-toggle" data-i18n="hero.play">Play this page</button>
       </div>
+    </div>
+    <a href="#about" class="scroll-hint" data-i18n-attr="aria-label:hero.scroll" aria-label="Scroll down"><span></span></a>
+  </section>
 
-      <nav class="nav">
-        <a href="index.html" id="logo">MAIPA.INC</a>
-        <div class="overlay">
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#games">Games</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <div class="main-text">
-        <h1>Welcome</h1>
-        <h2>MAIPA.INC</h2>
-        <a href="#about" class="btn main-btn">Explore</a>
-      </div>
-    </header>
-
-    <section class="about" id="about">
+  <main id="main">
+    <!-- ABOUT -->
+    <section class="section" id="about">
       <div class="container">
-          <div class="center add-padding-right">
-        <h1 class="custom-font">About</h1>
-        <h2 class="custom-font-secondary">Us</h2>
-        <p>We are not any industry but we like to create games and some models 3D. We are making it for fun not for money so you can play every game for free. I wish you a great fun playing them
-        </p>
-        <a href="info.html" class="btn btn-info">Learn More</a>
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.about.title">About</h2>
+          <p class="subtitle" data-i18n="sections.about.subtitle">me</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <div class="about-paragraphs"></div>
+            <div class="stats"></div>
           </div>
-        <div class="store add-flex"></div>
+          <figure class="about-avatar">
+            <img alt="" loading="lazy">
+            <figcaption></figcaption>
+          </figure>
+        </div>
+        <div class="skills"></div>
       </div>
     </section>
 
-    <section class="games-sec between-sec">
-        <h1 class="custom-font">Games</h1>
-        <h2 class="custom-font-secondary between-sec-color">by MAIPA.INC</h2>
-    </section>
-
-    <section class="our-games" id="games">
+    <!-- TOOLBOX (data/profile.json → toolbox) -->
+    <section class="section section-alt" id="toolbox">
       <div class="container">
-          <div class="center second">
-        <h1 class="custom-font">Discover</h1>
-        <h2 class="custom-font-secondary">Our Games</h2>
-        <p>This is just 4 of our games so if you want to show more click a button below 
-            <br>\/
-        </p>
-        <a href="games.html" class="btn btn-info">More</a>
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.toolbox.title">Toolbox</h2>
+          <p class="subtitle" data-i18n="sections.toolbox.subtitle"></p>
         </div>
-        <div class="image-group add-flex add-padding-right first">
-          <img src="images/Ikona.png" alt="">
-          <img src="images/Ikona2.png" alt="">
-          <img src="images/Ikona3.png" alt="">
-          <img src="images/Ikona4.png" alt="">
-        </div>
+        <div class="toolbox"></div>
       </div>
     </section>
 
-    <section class="models-3d between-sec">
-        <h1 class="custom-font">Models 3D</h1>
-        <h2 class="custom-font-secondary between-sec-color">by MAIPA.INC</h2>
-    </section>
-
-    <section class="contact-us" id="contact">
+    <!-- JOURNEY: education + work as one roadmap (data/timeline.json) -->
+    <section class="section section-dark" id="journey">
       <div class="container">
-          <div class="center add-padding-right">
-        <h1 class="custom-font">Contact</h1>
-        <h2 class="custom-font-secondary">Us</h2>
-        <p>If you always wanted to tell us something maybe a some idea or just about a bug in one of ours games so there you can write about it to us :)
-        </p>
-          </div>
-          <div class="form-container add-flex">
-        <form method="post" action="email.php">
-          <input type="text" class="input" placeholder="Full Name" name="name" methode="post" required>
-          <input type="text" class="input" placeholder="Email" name="email" methode="post" required>
-          <textarea name="message" methode="post" class="text-area" placeholder="What can we help you with?" required></textarea>
-          <input name="submit" methode="post" type="submit" class="input btn btn-submit">
-        </form>
-          </div>
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.journey.title">Journey</h2>
+          <p class="subtitle" data-i18n="sections.journey.subtitle"></p>
+        </div>
+        <div class="journey-legend"></div>
+        <ol class="roadmap"></ol>
       </div>
     </section>
 
-    <footer>
-      <div class="socials">
-        <h4>Socials</h4>
-        <div class="social add-flex">
-            <div class="FB"><a href="https://www.facebook.com/maipa.Incgry/"><img src="images/FB.png"><h5>@maipa.Incgry</h5></a></div>
-            <div class="YT"><a href="https://www.youtube.com/channel/UCzwwqeiMhUUtVNV5gM2jiWA"><img src="images/YT.png"><h5>MAiPA</h5></a></div>
+    <section class="band band-1" aria-hidden="true">
+      <h2 class="title" data-i18n="sections.projectsBand.title">Projects</h2>
+      <p class="subtitle" data-i18n="sections.projectsBand.subtitle"></p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.projects.title">Projects</h2>
+          <p class="subtitle" data-i18n="sections.projects.subtitle"></p>
+        </div>
+        <div class="filters" role="toolbar" data-i18n-attr="aria-label:projects.filterLabel"></div>
+        <div class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="band band-2" aria-hidden="true">
+      <h2 class="title" data-i18n="sections.modelsBand.title">3D</h2>
+      <p class="subtitle" data-i18n="sections.modelsBand.subtitle"></p>
+    </section>
+
+    <!-- 3D MODELS -->
+    <section class="section section-dark" id="models">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.models.title">3D Models</h2>
+          <p class="subtitle" data-i18n="sections.models.subtitle"></p>
+        </div>
+        <div class="models-grid"></div>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="section section-alt" id="characters">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.characters.title">Characters</h2>
+          <p class="subtitle" data-i18n="sections.characters.subtitle"></p>
+        </div>
+        <p class="section-text" data-i18n="sections.characters.text"></p>
+        <div class="characters-grid"></div>
+      </div>
+    </section>
+
+    <!-- BEYOND CODE: languages + hobbies (data/profile.json → languages, hobbies) -->
+    <section class="section section-dark" id="beyond">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.beyond.title">Beyond code</h2>
+          <p class="subtitle" data-i18n="sections.beyond.subtitle"></p>
+        </div>
+        <div class="beyond-grid">
+          <div class="beyond-col">
+            <h3 class="beyond-title" data-i18n="sections.beyond.languages">Languages</h3>
+            <div class="langs"></div>
+          </div>
+          <div class="beyond-col beyond-col-wide">
+            <h3 class="beyond-title" data-i18n="sections.beyond.hobbies">Hobbies</h3>
+            <div class="hobbies"></div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="hours">
-        <h4>Made By</h4>
-        <div class="days">
-          <h5>&copy; Patryk Antosik</h5>
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="title" data-i18n="sections.contact.title">Contact</h2>
+          <p class="subtitle" data-i18n="sections.contact.subtitle"></p>
         </div>
+        <p class="section-text contact-text" data-i18n="sections.contact.text"></p>
+        <div class="socials"></div>
       </div>
-    </footer>
+    </section>
+  </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
-    <script type="text/javascript" src="scripts/scripts.js"></script>
-  </body>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
 </html>

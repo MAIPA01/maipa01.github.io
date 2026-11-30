@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "title": "MAIPA — Patryk Antosik · Programista gier i grafiki",
+    "description": "Portfolio Patryka Antosika (MAIPA): gry, własne silniki gier i renderery, Unity, Unreal Engine i modelowanie 3D.",
+    "projectTitle": "{title} — MAIPA",
+    "notFoundTitle": "404 — Nie znaleziono strony · MAIPA"
+  },
+  "nav": {
+    "skip": "Przejdź do treści",
+    "menu": "Menu",
+    "about": "O mnie",
+    "projects": "Projekty",
+    "models": "3D",
+    "characters": "Postacie",
+    "contact": "Kontakt",
+    "play": "Graj",
+    "playTitle": "Zagraj w tę stronę (P)",
+    "language": "Język",
+    "home": "Start",
+    "theme": "Przełącz tryb dzienny / nocny",
+    "themeDay": "Dzień",
+    "themeNight": "Noc",
+    "journey": "Droga",
+    "toolbox": "Narzędzia",
+    "beyond": "Poza kodem"
+  },
+  "hero": {
+    "greeting": "> witaj świecie_",
+    "seeProjects": "Zobacz projekty",
+    "play": "Zagraj w stronę",
+    "scroll": "Przewiń w dół",
+    "playShort": "Graj"
+  },
+  "sections": {
+    "about": {
+      "title": "O mnie",
+      "subtitle": "kim jestem"
+    },
+    "projectsBand": {
+      "title": "Projekty",
+      "subtitle": "gry · silniki · biblioteki"
+    },
+    "projects": {
+      "title": "Projekty",
+      "subtitle": "co zbudowałem"
+    },
+    "modelsBand": {
+      "title": "3D",
+      "subtitle": "modele i rendery"
+    },
+    "models": {
+      "title": "Modele 3D",
+      "subtitle": "modele i rendery",
+      "viewer": "Modele interaktywne",
+      "renders": "Rendery",
+      "open": "Otwórz projekt"
+    },
+    "characters": {
+      "title": "Postacie",
+      "subtitle": "moje autorskie postacie",
+      "text": "Postacie, które zaprojektowałem i stworzyłem — kliknij obrazek, aby go powiększyć."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "subtitle": "porozmawiajmy",
+      "text": "Chcesz współpracować, masz pytanie o któryś z moich projektów albo znalazłeś błąd w grze? Napisz — chętnie porozmawiam."
+    },
+    "toolbox": {
+      "title": "Narzędzia",
+      "subtitle": "języki, silniki i programy, których używam"
+    },
+    "journey": {
+      "title": "Droga",
+      "subtitle": "edukacja i doświadczenie",
+      "education": "Edukacja",
+      "work": "Doświadczenie",
+      "present": "obecnie",
+      "grade": "Ocena końcowa",
+      "draft": "SZKIC — widoczny tylko lokalnie",
+      "specialization": "Specjalizacja",
+      "thesis": "Praca dyplomowa",
+      "thesisMore": "Więcej o pracy"
+    },
+    "beyond": {
+      "title": "Poza kodem",
+      "subtitle": "języki i hobby",
+      "languages": "Języki",
+      "hobbies": "Hobby",
+      "native": "ojczysty"
+    }
+  },
+  "projects": {
+    "all": "Wszystkie",
+    "googlePlay": "Google Play",
+    "featured": "Wyróżnione",
+    "empty": "Brak projektów — dodaj je w data/projects.json",
+    "filterLabel": "Filtruj projekty",
+    "open": "Szczegóły",
+    "more": "Czytaj więcej"
+  },
+  "links": {
+    "github": "GitHub",
+    "itch": "itch.io",
+    "playstore": "Google Play",
+    "youtube": "Wideo",
+    "web": "Strona",
+    "download": "Pobierz",
+    "docs": "Dokumentacja",
+    "vroid": "VRoid Hub",
+    "link": "Link",
+    "vimeo": "Wideo",
+    "play": "Graj"
+  },
+  "models": {
+    "loadError": "Nie udało się wczytać modelu",
+    "openImage": "Otwórz obraz",
+    "close": "Zamknij"
+  },
+  "characters": {
+    "view3d": "Zobacz w 3D",
+    "view2d": "Pokaż obrazek",
+    "pose": "Poza"
+  },
+  "footer": {
+    "note": "Ta strona jest grywalna — wciśnij P albo przycisk GRAJ.",
+    "madeBy": "Wykonał",
+    "pixelArtShort": "Pixel art: ja"
+  },
+  "game": {
+    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · H pomoc · ESC wyjście",
+    "startTouch": "TRYB GRY — przyciski na dole · T wyzwanie · G garaż · ? pomoc · X wychodzi",
+    "open": "E: otwórz",
+    "collected": "monet",
+    "won": "GG! Wszystkie monety zebrane w {time}.",
+    "pick": "WYBIERZ POSTAĆ",
+    "pickHint": "← → wybór · ENTER zatwierdź",
+    "time": "czas",
+    "best": "rekord",
+    "newRecord": "NOWY REKORD!",
+    "car": "E: wsiądź",
+    "carExit": "E: wysiądź",
+    "carFound": "SEKRET ZNALEZIONY! Wyścig Challengerem: SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki · R od nowa · E wysiądź",
+    "openProject": "E: otwórz projekt",
+    "back": "E: wróć",
+    "pickHere": "E: graj jako {name}",
+    "toTop": "Z powrotem na górę!",
+    "hintFree": "T: wyzwanie · G: garaż · H: pomoc",
+    "hintFreeNoLevel": "G: garaż · tu nie ma wyzwania · H: pomoc",
+    "levelOpen": "poziom otwarty",
+    "levelDone": "poziom ukończony",
+    "levelLocked": "poziom zablokowany",
+    "challengeStart": "WYZWANIE! Zbierz wszystkie monety. Czas rusza, gdy się poruszysz. R od nowa, ESC wyjście.",
+    "challengeRestart": "Wyzwanie od nowa.",
+    "challengeAborted": "Wyzwanie przerwane — strona się zmieniła.",
+    "challengeBlock": "Najpierw ukończ wyzwanie (R od nowa, ESC wyjście).",
+    "noChallenge": "Na tej stronie nie ma wyzwania — poziomy to strona główna i strony projektów.",
+    "locked": "ZABLOKOWANE — najpierw ukończ wyzwanie na: {level}",
+    "lockedShort": "ZABLOKOWANE",
+    "reward": "+{coins} monet do garażu.",
+    "unlocked": "Odblokowano: {level}.",
+    "carHint": "E: wsiądź",
+    "carStart": "SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki + gwiazdki · R od nowa · E wysiądź · H pomoc",
+    "carOver": "KRAKSA! Wynik: {score} · SPACJA jeszcze raz · E wysiądź",
+    "score": "wynik",
+    "garage": "GARAŻ",
+    "wallet": "Monety: {coins} (wszystko kosztuje {total})",
+    "garageUpgrades": "Tuning",
+    "garageHint": "↑ ↓ wybór · ENTER kup / użyj · G lub ESC zamknij. Monety zdobywasz, kończąc wyzwania na poziomach.",
+    "equipped": "W UŻYCIU",
+    "equip": "UŻYJ",
+    "owned": "KUPIONE",
+    "notEnough": "Za mało monet — brakuje {coins}.",
+    "garageBusy": "Garaż jest zamknięty w trakcie wyzwania.",
+    "garageBodies": "Karoseria",
+    "garageWheels": "Koła",
+    "allDone": "PORTFOLIO UKOŃCZONE! Zabieram cię na finał…",
+    "eggFound": "EASTER EGG {count}/{total}: {name}!",
+    "eggAgain": "Ten easter egg już masz ({count}/{total}).",
+    "eggs": "jajka",
+    "garageNoCar": "Nie masz jeszcze auta. Podobno ktoś zaparkował je gdzieś na stronie głównej…",
+    "lockedChar": "???",
+    "lockedCharHint": "zablokowana — znajdź easter egga",
+    "lockedItem": "sekret",
+    "next": "N: następny poziom → {level}",
+    "nextNone": "To ostatni poziom — czeka finał!",
+    "nextLocked": "Najpierw ukończ tu wyzwanie (T).",
+    "bonus": "+{points}",
+    "shieldHit": "TARCZA!",
+    "carFoundTouch": "SEKRET ZNALEZIONY! Wyścig Challengerem: ▲ skok · ▼ docisk pod dronami · rampy = wielkie skoki · E wysiądź · X wyjście",
+    "carStartTouch": "▲ skok · ▼ docisk pod dronami · rampy = wielkie skoki + gwiazdki · E wysiądź · X wyjście",
+    "carOverTouch": "KRAKSA! Wynik: {score} · ▲ jeszcze raz · E wysiądź",
+    "garageHintTouch": "Dotknij, by kupić / użyć · ✕ zamyka. Monety zdobywasz, kończąc wyzwania na poziomach.",
+    "pickHintTouch": "Dotknij postaci · ✕ zamyka",
+    "close": "Zamknij",
+    "rotate": "Obróć telefon poziomo — będzie widać więcej",
+    "fullscreen": "PEŁNY EKRAN"
+  },
+  "errors": {
+    "load": "Nie udało się wczytać plików z danymi. Jeśli otworzyłeś index.html bezpośrednio z dysku, uruchom lokalny serwer: python -m http.server i wejdź na http://localhost:8000"
+  },
+  "video": {
+    "open": "Otwórz w serwisie {site}",
+    "close": "Zamknij wideo",
+    "trailer": "Zwiastun"
+  },
+  "project": {
+    "back": "Wróć do projektów",
+    "backModels": "Wróć do modeli 3D",
+    "notFound": "Nie znaleziono projektu",
+    "notFoundText": "Nie ma projektu o takim identyfikatorze. Sprawdź link albo wróć do listy.",
+    "overview": "Przegląd",
+    "about": "O projekcie",
+    "details": "Szczegóły",
+    "year": "Rok",
+    "category": "Kategoria",
+    "tech": "Technologie",
+    "links": "Linki",
+    "videos": "Filmy",
+    "team": "Zespół",
+    "myRole": "Co zrobiłem",
+    "you": "ja",
+    "play": "Zagraj w przeglądarce",
+    "playStart": "Uruchom grę",
+    "playNote": "Gra wczyta się dopiero po kliknięciu — może to chwilę potrwać.",
+    "fullscreen": "Pełny ekran",
+    "newTab": "Otwórz w nowej karcie",
+    "gallery": "Galeria",
+    "screenshots": "Zrzuty ekranu",
+    "renders": "Rendery",
+    "model": "Model 3D",
+    "variant": "Wersja",
+    "modelMissing": "Ten model 3D jest teraz niedostępny.",
+    "related": "Powiązane projekty",
+    "playFocused": "Gra ma klawiaturę — kliknij poza grą, aby przewijać stronę",
+    "backJourney": "Wróć do drogi",
+    "checksums": "Sumy kontrolne",
+    "checksumsIntro": "Porównaj je z pobranym plikiem — jeśli się zgadzają, plik jest kompletny i niezmieniony.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano ✓",
+    "checksumsHow": "Jak sprawdzić?",
+    "checksumsFile": "nazwa-pliku",
+    "checksumsMatch": "Wynik musi być dokładnie taki sam jak SHA-256 powyżej (wielkość liter nie ma znaczenia)."
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Ta strona nie istnieje — może została przeniesiona albo w linku jest literówka. Ale skoro już tu jesteś: wciśnij P i zagraj.",
+    "home": "Wróć na stronę główną",
+    "projects": "Przeglądaj projekty"
+  },
+  "theme": {
+    "day": "Tryb dzienny",
+    "night": "Tryb nocny"
+  },
+  "team": {
+    "label": "Zespół",
+    "open": "Strona zespołu",
+    "about": "O zespole",
+    "members": "Członkowie",
+    "projects": "Projekty",
+    "counts": "członkowie: {members} · projekty: {projects}",
+    "notFound": "Nie znaleziono zespołu",
+    "notFoundText": "Nie ma zespołu o takim identyfikatorze. Sprawdź link albo wróć do projektów."
+  },
+  "finale": {
+    "link": "Portfolio ukończone!",
+    "title": "Gratulacje!",
+    "subtitle": "Udało się — wszystkie poziomy tego portfolio są ukończone.",
+    "levels": "ukończone poziomy",
+    "time": "suma najlepszych czasów",
+    "coins": "zdobyte monety",
+    "car": "rekord w aucie",
+    "thanks": "Dzięki za grę — i za obejrzenie moich prac!",
+    "home": "Wróć na stronę główną",
+    "projects": "Przeglądaj projekty",
+    "preview": "PODGLĄD — prawdziwa strona wymaga ukończenia wszystkich poziomów",
+    "pageTitle": "Portfolio ukończone! · MAIPA",
+    "eggs": "Easter eggi"
+  }
+}

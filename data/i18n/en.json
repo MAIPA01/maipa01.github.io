@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "title": "MAIPA — Patryk Antosik · Game & Graphics Programmer",
+    "description": "Portfolio of Patryk Antosik (MAIPA): games, custom game engines and renderers, Unity, Unreal Engine and 3D modeling.",
+    "projectTitle": "{title} — MAIPA",
+    "notFoundTitle": "404 — Page not found · MAIPA"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "about": "About",
+    "projects": "Projects",
+    "models": "3D",
+    "characters": "Characters",
+    "contact": "Contact",
+    "play": "Play",
+    "playTitle": "Play this page (P)",
+    "language": "Language",
+    "home": "Home",
+    "theme": "Toggle day / night mode",
+    "themeDay": "Day",
+    "themeNight": "Night",
+    "journey": "Journey",
+    "toolbox": "Tools",
+    "beyond": "Beyond code"
+  },
+  "hero": {
+    "greeting": "> hello world_",
+    "seeProjects": "See projects",
+    "play": "Play this page",
+    "scroll": "Scroll down",
+    "playShort": "Play"
+  },
+  "sections": {
+    "about": {
+      "title": "About",
+      "subtitle": "me"
+    },
+    "projectsBand": {
+      "title": "Projects",
+      "subtitle": "games · engines · libraries"
+    },
+    "projects": {
+      "title": "Projects",
+      "subtitle": "things I've built"
+    },
+    "modelsBand": {
+      "title": "3D",
+      "subtitle": "models & renders"
+    },
+    "models": {
+      "title": "3D Models",
+      "subtitle": "models & renders",
+      "viewer": "Interactive models",
+      "renders": "Renders",
+      "open": "Open project"
+    },
+    "characters": {
+      "title": "Characters",
+      "subtitle": "my original characters",
+      "text": "Characters I designed and built — click an image to enlarge it."
+    },
+    "contact": {
+      "title": "Contact",
+      "subtitle": "let's talk",
+      "text": "Want to work together, have a question about one of my projects or found a bug in a game? Reach out — I'm happy to talk."
+    },
+    "toolbox": {
+      "title": "Toolbox",
+      "subtitle": "languages, engines & tools I use"
+    },
+    "journey": {
+      "title": "Journey",
+      "subtitle": "education & experience",
+      "education": "Education",
+      "work": "Experience",
+      "present": "present",
+      "grade": "Final grade",
+      "draft": "DRAFT — visible only locally",
+      "specialization": "Specialization",
+      "thesis": "Diploma thesis",
+      "thesisMore": "More about the thesis"
+    },
+    "beyond": {
+      "title": "Beyond code",
+      "subtitle": "languages & hobbies",
+      "languages": "Languages",
+      "hobbies": "Hobbies",
+      "native": "native"
+    }
+  },
+  "projects": {
+    "all": "All",
+    "googlePlay": "Google Play",
+    "featured": "Featured",
+    "empty": "No projects yet — add some in data/projects.json",
+    "filterLabel": "Filter projects",
+    "open": "Details",
+    "more": "Read more"
+  },
+  "links": {
+    "github": "GitHub",
+    "itch": "itch.io",
+    "playstore": "Google Play",
+    "youtube": "Video",
+    "web": "Website",
+    "download": "Download",
+    "docs": "Docs",
+    "vroid": "VRoid Hub",
+    "link": "Link",
+    "vimeo": "Video",
+    "play": "Play"
+  },
+  "models": {
+    "loadError": "Couldn't load the model",
+    "openImage": "Open image",
+    "close": "Close"
+  },
+  "characters": {
+    "view3d": "View in 3D",
+    "view2d": "Show image",
+    "pose": "Pose"
+  },
+  "footer": {
+    "note": "This page is playable — press P or the PLAY button.",
+    "madeBy": "Made by",
+    "pixelArtShort": "Pixel art by me"
+  },
+  "game": {
+    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · H help · ESC quit",
+    "startTouch": "PLAY MODE — buttons below · T challenge · G garage · ? help · X quits",
+    "open": "E: open",
+    "collected": "coins",
+    "won": "GG! All coins collected in {time}.",
+    "pick": "CHOOSE YOUR CHARACTER",
+    "pickHint": "← → choose · ENTER confirm",
+    "time": "time",
+    "best": "best",
+    "newRecord": "NEW RECORD!",
+    "car": "E: get in",
+    "carExit": "E: get out",
+    "carFound": "SECRET FOUND! The Challenger runner: SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps · R restart · E get out",
+    "openProject": "E: open project",
+    "back": "E: go back",
+    "pickHere": "E: play as {name}",
+    "toTop": "Back to the top!",
+    "hintFree": "T: challenge · G: garage · H: help",
+    "hintFreeNoLevel": "G: garage · no challenge on this page · H: help",
+    "levelOpen": "level open",
+    "levelDone": "level done",
+    "levelLocked": "level locked",
+    "challengeStart": "CHALLENGE! Collect every coin. The timer starts when you move. R restarts, ESC quits.",
+    "challengeRestart": "Challenge restarted.",
+    "challengeAborted": "Challenge stopped — the page changed.",
+    "challengeBlock": "Finish the challenge first (R restarts, ESC quits).",
+    "noChallenge": "There's no challenge on this page — the levels are the home page and the project pages.",
+    "locked": "LOCKED — first complete the challenge on: {level}",
+    "lockedShort": "LOCKED",
+    "reward": "+{coins} coins for the garage.",
+    "unlocked": "Unlocked: {level}.",
+    "carHint": "E: get in",
+    "carStart": "SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps + stars · R restart · E get out · H help",
+    "carOver": "CRASH! Score: {score} · SPACE again · E get out",
+    "score": "score",
+    "garage": "GARAGE",
+    "wallet": "Coins: {coins} (everything costs {total})",
+    "garageUpgrades": "Tuning",
+    "garageHint": "↑ ↓ choose · ENTER buy / use · G or ESC close. Coins come from completing level challenges.",
+    "equipped": "IN USE",
+    "equip": "USE",
+    "owned": "OWNED",
+    "notEnough": "Not enough coins — you need {coins} more.",
+    "garageBusy": "The garage is closed during a challenge.",
+    "garageBodies": "Body",
+    "garageWheels": "Wheels",
+    "allDone": "PORTFOLIO COMPLETED! Taking you to the finale…",
+    "eggFound": "EASTER EGG {count}/{total}: {name}!",
+    "eggAgain": "Easter egg already found ({count}/{total}).",
+    "eggs": "eggs",
+    "garageNoCar": "You don't have a car yet. Rumour says one is parked somewhere on the home page…",
+    "lockedChar": "???",
+    "lockedCharHint": "locked — find an easter egg",
+    "lockedItem": "secret",
+    "next": "N: next level → {level}",
+    "nextNone": "This is the last level — the finale awaits!",
+    "nextLocked": "Complete the challenge here first (T).",
+    "bonus": "+{points}",
+    "shieldHit": "SHIELD!",
+    "carFoundTouch": "SECRET FOUND! The Challenger runner: ▲ jump · ▼ slam down under drones · ramps = big jumps · E get out · X quit",
+    "carStartTouch": "▲ jump · ▼ slam down under drones · ramps = big jumps + stars · E get out · X quit",
+    "carOverTouch": "CRASH! Score: {score} · ▲ again · E get out",
+    "garageHintTouch": "Tap to buy / use · ✕ closes. Coins come from completing level challenges.",
+    "pickHintTouch": "Tap a character · ✕ closes",
+    "close": "Close",
+    "rotate": "Turn your phone sideways for the best view",
+    "fullscreen": "FULL SCREEN"
+  },
+  "errors": {
+    "load": "Couldn't load the data files. If you opened index.html straight from disk, run a local server instead: python -m http.server and open http://localhost:8000"
+  },
+  "video": {
+    "open": "Open on {site}",
+    "close": "Close video",
+    "trailer": "Trailer"
+  },
+  "project": {
+    "back": "Back to projects",
+    "backModels": "Back to 3D models",
+    "notFound": "Project not found",
+    "notFoundText": "There is no project with this id. Check the link or go back to the list.",
+    "overview": "Overview",
+    "about": "About the project",
+    "details": "Details",
+    "year": "Year",
+    "category": "Category",
+    "tech": "Technologies",
+    "links": "Links",
+    "videos": "Videos",
+    "team": "Team",
+    "myRole": "What I did",
+    "you": "me",
+    "play": "Play in browser",
+    "playStart": "Start the game",
+    "playNote": "The game loads only after you click — it may take a moment.",
+    "fullscreen": "Fullscreen",
+    "newTab": "Open in a new tab",
+    "gallery": "Gallery",
+    "screenshots": "Screenshots",
+    "renders": "Renders",
+    "model": "3D model",
+    "variant": "Version",
+    "modelMissing": "This 3D model isn't available right now.",
+    "related": "Related projects",
+    "playFocused": "Game has the keyboard — click outside to scroll the page",
+    "backJourney": "Back to the journey",
+    "checksums": "Checksums",
+    "checksumsIntro": "Compare these with the file you downloaded — if they match, the file is complete and unchanged.",
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "checksumsHow": "How to check?",
+    "checksumsFile": "file-name",
+    "checksumsMatch": "The result must be exactly the same as SHA-256 above (letter case does not matter)."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist — maybe it was moved, or the link has a typo. But hey, since you're here: press P and play.",
+    "home": "Back to the home page",
+    "projects": "Browse projects"
+  },
+  "theme": {
+    "day": "Day mode",
+    "night": "Night mode"
+  },
+  "team": {
+    "label": "Team",
+    "open": "Team page",
+    "about": "About the team",
+    "members": "Members",
+    "projects": "Projects",
+    "counts": "{members} members · {projects} projects",
+    "notFound": "Team not found",
+    "notFoundText": "There is no team with this id. Check the link or go back to the projects."
+  },
+  "finale": {
+    "link": "Portfolio completed!",
+    "title": "Congratulations!",
+    "subtitle": "You've completed every level of this portfolio.",
+    "levels": "levels completed",
+    "time": "total of best times",
+    "coins": "coins earned",
+    "car": "best car score",
+    "thanks": "Thanks for playing — and for checking out my work!",
+    "home": "Back to the home page",
+    "projects": "Browse projects",
+    "preview": "PREVIEW — the real page needs every level completed",
+    "pageTitle": "Portfolio completed! · MAIPA",
+    "eggs": "Easter eggs"
+  }
+}

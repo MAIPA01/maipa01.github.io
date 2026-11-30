@@ -1,0 +1,2961 @@
+{
+  "$schema": "../schemas/projects.schema.json",
+  "categories": [
+    {
+      "id": "game",
+      "label": {
+        "en": "Games",
+        "pl": "Gry"
+      },
+      "icon": "gamepad"
+    },
+    {
+      "id": "engine",
+      "label": {
+        "en": "Engines & renderers",
+        "pl": "Silniki i renderery"
+      },
+      "icon": "engine"
+    },
+    {
+      "id": "library",
+      "label": {
+        "en": "Libraries",
+        "pl": "Biblioteki"
+      },
+      "icon": "docs"
+    },
+    {
+      "id": "app",
+      "label": {
+        "en": "Apps & tools",
+        "pl": "Aplikacje i narzędzia"
+      },
+      "icon": "app"
+    },
+    {
+      "id": "model",
+      "label": {
+        "en": "3D models",
+        "pl": "Modele 3D"
+      },
+      "icon": "cube",
+      "showInProjects": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "twin2-engine",
+      "title": "Twin^2 Engine",
+      "category": "engine",
+      "featured": true,
+      "year": "2024",
+      "icon": "images/projects/twin2-engine/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/twin2-engine/cover.webp",
+      "summary": {
+        "en": "A C++20 game engine with its own editor, written from scratch in four months by our team at Lodz University of Technology.",
+        "pl": "Silnik gier w C++20 z własnym edytorem, napisany od zera w cztery miesiące przez nasz zespół na Politechnice Łódzkiej."
+      },
+      "description": {
+        "en": [
+          "**Twin^2 Engine** is a game engine written in **C++20** with **OpenGL** rendering,",
+          "created in four months for the *ZTGK 2024 – Game Development* course at Lodz University of Technology.",
+          "Its architecture follows the **object–component model known from Unity**.",
+          "",
+          "We used it to make our game [Echoes of Fame](project.html?id=echoes-of-fame) —",
+          "the game and the engine **advanced to the finals of ZTGK 2024** in the Game Development category."
+        ],
+        "pl": [
+          "**Twin^2 Engine** to silnik gier napisany w **C++20** z renderingiem w **OpenGL**,",
+          "stworzony w cztery miesiące na zajęcia *ZTGK 2024 – Game Development* na Politechnice Łódzkiej.",
+          "Jego architektura opiera się na **modelu obiekt–komponent znanym z Unity**.",
+          "",
+          "Zrobiliśmy na nim grę [Echoes of Fame](project.html?id=echoes-of-fame) —",
+          "gra i silnik **dostały się do finału ZTGK 2024** w kategorii Game Development."
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Engine systems",
+            "pl": "Systemy silnika"
+          },
+          "body": {
+            "en": [
+              "- 3D physics: collision detection and ray intersection",
+              "- Resource managers for sharing models, textures and other assets",
+              "- UI system",
+              "- Input and event systems",
+              "- Procedural map generation"
+            ],
+            "pl": [
+              "- Fizyka 3D: wykrywanie kolizji i przecięcia z promieniem",
+              "- Menedżery zasobów do współdzielenia modeli, tekstur i innych zasobów",
+              "- System UI",
+              "- Systemy wejścia i zdarzeń",
+              "- Proceduralne generowanie mapy"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Editor",
+            "pl": "Edytor"
+          },
+          "body": {
+            "en": [
+              "- Loading scenes and prefabs, saving scenes",
+              "- Adding objects and components, exporting objects to prefabs",
+              "- Custom inspectors for specific components",
+              "- Debug logging"
+            ],
+            "pl": [
+              "- Wczytywanie scen i prefabów, zapisywanie scen",
+              "- Dodawanie obiektów i komponentów, eksport obiektów do prefabów",
+              "- Własne inspektory dla wybranych komponentów",
+              "- Logowanie debugowe"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Rendering",
+            "pl": "Rendering"
+          },
+          "body": {
+            "en": [
+              "Forward rendering with:",
+              "",
+              "- Screen Space Ambient Occlusion (SSAO)",
+              "- Shadow mapping",
+              "- Volumetric clouds",
+              "- Multisample anti-aliasing (MSAA)",
+              "- Particles and particle emitters (CPU)"
+            ],
+            "pl": [
+              "Forward rendering, a w nim:",
+              "",
+              "- Screen Space Ambient Occlusion (SSAO)",
+              "- Mapy cieni (shadow mapping)",
+              "- Wolumetryczne chmury",
+              "- Wygładzanie krawędzi MSAA",
+              "- Cząsteczki i emitery cząsteczek (na CPU)"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Third-party libraries",
+            "pl": "Biblioteki zewnętrzne"
+          },
+          "body": {
+            "en": [
+              "- ImGui (editor UI)",
+              "- SoLoud (audio)",
+              "- FreeType (fonts)",
+              "- GLM (math)",
+              "- yaml-cpp (serialization)",
+              "- GLFW (window)",
+              "- spdlog (logging)",
+              "- Tracy (profiling)",
+              "- stb_image (images)",
+              "- Assimp (3D models)"
+            ],
+            "pl": [
+              "- ImGui (interfejs edytora)",
+              "- SoLoud (dźwięk)",
+              "- FreeType (fonty)",
+              "- GLM (matematyka)",
+              "- yaml-cpp (serializacja)",
+              "- GLFW (okno)",
+              "- spdlog (logi)",
+              "- Tracy (profilowanie)",
+              "- stb_image (obrazy)",
+              "- Assimp (modele 3D)"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "C++20",
+        "OpenGL",
+        "CMake",
+        "ZTGK 2024 - Game Development"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Muppetsg2/Twin-2-Engine"
+        }
+      ],
+      "team": {
+        "id": "twin2",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "UI rendering & scene system programmer",
+              "pl": "Programista renderowania UI i systemu scen"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Code quality & testing lead",
+              "pl": "Lider jakości kodu i testów"
+            }
+          },
+          {
+            "person": "lukasz-gapinski",
+            "role": {
+              "en": "Physics programmer",
+              "pl": "Programista fizyki"
+            }
+          },
+          {
+            "person": "mateusz-gapinski",
+            "role": {
+              "en": "Rendering programmer",
+              "pl": "Programista renderingu"
+            }
+          },
+          {
+            "person": "maja-ochmanska",
+            "role": {
+              "en": "2D & 3D artist",
+              "pl": "Artystka 2D i 3D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "UI rendering system",
+          "pl": "System renderowania interfejsu (UI)"
+        },
+        {
+          "en": "Scene serialization and deserialization",
+          "pl": "Serializacja i deserializacja scen"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/twin2-engine/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        }
+      ],
+      "related": [
+        "echoes-of-fame"
+      ]
+    },
+    {
+      "id": "echoes-of-fame",
+      "title": "Echoes of Fame",
+      "category": "game",
+      "featured": true,
+      "year": "2024",
+      "icon": "images/projects/echoes-of-fame/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/echoes-of-fame/cover.webp",
+      "summary": {
+        "en": "An area-control strategy game on our own Twin^2 Engine — lead a music band that wants to conquer the world with its music.",
+        "pl": "Strategia o kontroli obszaru na naszym silniku Twin^2 Engine — poprowadź zespół muzyczny, który chce podbić świat swoją muzyką."
+      },
+      "description": {
+        "en": [
+          "**Echoes of Fame** is an **area-control strategy game**: you play as a music band that wants to conquer",
+          "the world with its music — and rival bands are after exactly the same goal.",
+          "",
+          "The game runs on [Twin^2 Engine](project.html?id=twin2-engine), the C++20 engine our team wrote from scratch",
+          "in four months for *ZTGK 2024 – Game Development*. The map is generated procedurally,",
+          "and the game together with the engine **advanced to the finals of ZTGK 2024**."
+        ],
+        "pl": [
+          "**Echoes of Fame** to **strategia o kontroli obszaru**: wcielasz się w zespół muzyczny, który chce podbić",
+          "świat swoją muzyką — a konkurencyjne zespoły mają dokładnie ten sam cel.",
+          "",
+          "Gra działa na [Twin^2 Engine](project.html?id=twin2-engine) — silniku w C++20, który nasz zespół napisał od zera",
+          "w cztery miesiące na zajęcia *ZTGK 2024 – Game Development*. Mapa jest generowana proceduralnie,",
+          "a gra razem z silnikiem **dostała się do finału ZTGK 2024**."
+        ]
+      },
+      "tags": [
+        "C++20",
+        "Custom Engine",
+        "ZTGK 2024 - Game Development",
+        "Endless Runner",
+        "Strategy",
+        "Area Control",
+        "PC"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/Muppetsg2/Twin-2-Engine"
+        },
+        {
+          "type": "download",
+          "label": "Windows",
+          "url": "https://github.com/Muppetsg2/Twin-2-Engine/releases/download/v1.2.2-After-Finals/build.zip",
+          "sha256": "bb108927c23a9c961cda93d6da376486a9e73cfcd77112be325a6383eef0ce21",
+          "md5": "7ea825e5ef8592ec5b46c705dceb0ebc",
+          "size": 129319797
+        }
+      ],
+      "team": {
+        "id": "twin2",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "UI & AI programmer",
+              "pl": "Programista UI i SI"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Code quality & testing lead",
+              "pl": "Lider jakości kodu i testów"
+            }
+          },
+          {
+            "person": "lukasz-gapinski",
+            "role": {
+              "en": "Procedural generation programmer",
+              "pl": "Programista generowania proceduralnego"
+            }
+          },
+          {
+            "person": "mateusz-gapinski",
+            "role": {
+              "en": "Gameplay programmer",
+              "pl": "Programista rozgrywki"
+            }
+          },
+          {
+            "person": "maja-ochmanska",
+            "role": {
+              "en": "2D & 3D artist",
+              "pl": "Artystka 2D i 3D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Opponent AI — behaviour tree",
+          "pl": "SI przeciwników — drzewo zachowań"
+        },
+        {
+          "en": "Opponent AI — state machine",
+          "pl": "SI przeciwników — maszyna stanów"
+        },
+        {
+          "en": "Game UI",
+          "pl": "Interfejs gry"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/echoes-of-fame/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/echoes-of-fame/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        }
+      ],
+      "related": [
+        "twin2-engine"
+      ]
+    },
+    {
+      "id": "pcre2cpp",
+      "title": "pcre2cpp",
+      "category": "library",
+      "year": "2026",
+      "iconFit": "cover",
+      "summary": {
+        "en": "An object-oriented C++ wrapper for PCRE2 — a friendly regex API with almost no overhead over the original library.",
+        "pl": "Obiektowa nakładka C++ na PCRE2 — wygodne API do wyrażeń regularnych praktycznie bez narzutu względem oryginału."
+      },
+      "description": {
+        "en": [
+          "**pcre2cpp** wraps the C library [PCRE2](https://github.com/PCRE2Project/pcre2) (Perl Compatible Regular Expressions)",
+          "in an object-oriented C++ interface, while keeping the same functionality and behaviour.",
+          "",
+          "In the project's benchmarks (10 000 iterations) it compiles patterns about **3× faster** and matches",
+          "about **25× faster** than `std::regex`, with only a small overhead over raw PCRE2."
+        ],
+        "pl": [
+          "**pcre2cpp** opakowuje bibliotekę C [PCRE2](https://github.com/PCRE2Project/pcre2) (Perl Compatible Regular Expressions)",
+          "w obiektowy interfejs C++, zachowując tę samą funkcjonalność i zachowanie.",
+          "",
+          "W benchmarkach projektu (10 000 iteracji) kompiluje wzorce około **3× szybciej** i dopasowuje",
+          "około **25× szybciej** niż `std::regex`, z niewielkim narzutem względem czystego PCRE2."
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Features",
+            "pl": "Funkcje"
+          },
+          "body": {
+            "en": [
+              "- Object-oriented interface to PCRE2 10.47",
+              "- C++17 or newer (optional C++20 features)",
+              "- Matching with built-in result capturing",
+              "- UTF-8 / UTF-16 / UTF-32 support (each can be disabled)",
+              "- Asserts can be switched to exceptions",
+              "- CMake 3.30+, `find_package(pcre2cpp)` with optional components"
+            ],
+            "pl": [
+              "- Obiektowy interfejs do PCRE2 10.47",
+              "- C++17 lub nowszy (opcjonalnie funkcje C++20)",
+              "- Dopasowywanie z wbudowanym przechwytywaniem wyników",
+              "- Obsługa UTF-8 / UTF-16 / UTF-32 (każdą można wyłączyć)",
+              "- Asercje można zamienić na wyjątki",
+              "- CMake 3.30+, `find_package(pcre2cpp)` z opcjonalnymi komponentami"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Example",
+            "pl": "Przykład"
+          },
+          "body": [
+            "```cpp",
+            "#include <pcre2cpp/pcre2cpp.hpp>",
+            "#include <iostream>",
+            "",
+            "using namespace pcre2cpp;",
+            "",
+            "int main() {",
+            "    regex expression(\"\\\\d+\");",
+            "",
+            "    match_result result;",
+            "    if (expression.match(\"aa2\", result, 2)) {",
+            "        std::cout << \"Match: \" << result.get_result_value()",
+            "                  << \" at: \" << result.get_result_global_offset() << '\\n';",
+            "        // Match: 2 at: 2",
+            "    }",
+            "}",
+            "```"
+          ]
+        }
+      ],
+      "tags": [
+        "C++17",
+        "CMake",
+        "Header-only",
+        "Wrapper"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/pcre2cpp"
+        },
+        {
+          "type": "docs",
+          "url": "https://maipa01.github.io/pcre2cpp/html/"
+        }
+      ]
+    },
+    {
+      "id": "glslstruct",
+      "title": "glslstruct",
+      "category": "library",
+      "year": "2026",
+      "iconFit": "cover",
+      "summary": {
+        "en": "Describe GLSL uniform and storage buffers in C++ once — get exact sizes and offsets for std140, std430 and scalar layouts.",
+        "pl": "Opisz bufory uniform i storage z GLSL raz w C++ — i dostań dokładne rozmiary i przesunięcia dla układów std140, std430 i scalar."
+      },
+      "description": {
+        "en": [
+          "**glslstruct** is a C++ library for representing GLSL **Uniform Buffer Objects (UBO)** and",
+          "**Shader Storage Buffer Objects (SSBO)** in C++.",
+          "",
+          "You define a structure once and get its precise size and field offsets according to GLSL packing rules —",
+          "**`std140`**, **`std430`** or **`scalar`** — with no manual padding and no tedious calculations.",
+          "It can also parse GLSL code into structures and write GLSL code for OpenGL and Vulkan."
+        ],
+        "pl": [
+          "**glslstruct** to biblioteka C++ do reprezentowania w C++ buforów GLSL: **Uniform Buffer Objects (UBO)** i",
+          "**Shader Storage Buffer Objects (SSBO)**.",
+          "",
+          "Strukturę definiujesz raz, a dostajesz jej dokładny rozmiar i przesunięcia pól zgodnie z regułami pakowania GLSL —",
+          "**`std140`**, **`std430`** lub **`scalar`** — bez ręcznego paddingu i żmudnych obliczeń.",
+          "Biblioteka potrafi też przetworzyć kod GLSL na struktury i wygenerować kod GLSL dla OpenGL i Vulkana."
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Features",
+            "pl": "Funkcje"
+          },
+          "body": {
+            "en": [
+              "- Built-in support for `std140`, `std430` and `scalar` packing",
+              "- Get, set and type-check fields by name",
+              "- Parser: build structures from GLSL code",
+              "- Writer: generate GLSL code for OpenGL and Vulkan",
+              "- C++17 or newer, CMake 3.30+"
+            ],
+            "pl": [
+              "- Wbudowana obsługa pakowania `std140`, `std430` i `scalar`",
+              "- Odczyt, zapis i sprawdzanie typów pól po nazwie",
+              "- Parser: tworzenie struktur z kodu GLSL",
+              "- Writer: generowanie kodu GLSL dla OpenGL i Vulkana",
+              "- C++17 lub nowszy, CMake 3.30+"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Example",
+            "pl": "Przykład"
+          },
+          "body": [
+            "```cpp",
+            "std140_struct SceneSettings {",
+            "    glsl_value<glm::mat4>(\"viewProjection\"),",
+            "    glsl_value<glm::vec3>(\"cameraPosition\"),",
+            "    glsl_value<float>(\"globalTime\"),",
+            "    glsl_value<int>(\"renderMode\")",
+            "};",
+            "",
+            "SceneSettings.size();                     // total std140 size",
+            "SceneSettings.get_offset(\"cameraPosition\"); // field offset",
+            "SceneSettings.set(\"cameraPosition\", glm::vec3{ 1.f, 0.f, 5.f });",
+            "auto data = SceneSettings.data();         // ready to upload",
+            "```",
+            "",
+            "```glsl",
+            "layout(std140, binding = 0) uniform SceneSettingsUBO {",
+            "    mat4 viewProjection;",
+            "    vec3 cameraPosition;",
+            "    float globalTime;",
+            "    int renderMode;",
+            "};",
+            "```"
+          ]
+        }
+      ],
+      "tags": [
+        "C++17",
+        "CMake",
+        "OpenGL",
+        "Vulkan",
+        "GLSL"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/glslstruct"
+        },
+        {
+          "type": "docs",
+          "url": "https://maipa01.github.io/glslstruct/html/"
+        }
+      ]
+    },
+    {
+      "id": "tinypbrt",
+      "title": "tinypbrt",
+      "category": "library",
+      "year": "2026",
+      "iconFit": "cover",
+      "summary": {
+        "en": "A tiny but powerful pbrt-v4 scene loader in C11, with an optional header-only C++20 wrapper.",
+        "pl": "Mała, ale potężna biblioteka do wczytywania scen pbrt-v4 w C11, z opcjonalną nakładką C++20 (header-only)."
+      },
+      "description": {
+        "en": [
+          "**tinypbrt** parses [pbrt-v4](https://pbrt.org/fileformat-v4) `.pbrt` scene descriptions — cameras, film, samplers,",
+          "integrators, shapes, materials, textures, lights, participating media, object instancing, animated transforms",
+          "and `Include`/`Import` — into plain C structures you can feed into your own renderer.",
+          "",
+          "It doesn't render anything and doesn't load external assets (PLY meshes, images, spectra files) —",
+          "it gives you their file names. No runtime dependencies, only the C standard library."
+        ],
+        "pl": [
+          "**tinypbrt** przetwarza opisy scen [pbrt-v4](https://pbrt.org/fileformat-v4) (`.pbrt`) — kamery, film, samplery,",
+          "integratory, kształty, materiały, tekstury, światła, ośrodki, instancjonowanie obiektów, animowane transformacje",
+          "oraz `Include`/`Import` — na zwykłe struktury C, które możesz przekazać do własnego renderera.",
+          "",
+          "Sama niczego nie renderuje i nie wczytuje zewnętrznych zasobów (siatek PLY, obrazów, plików widm) —",
+          "podaje ich nazwy plików. Bez zależności w czasie działania, tylko biblioteka standardowa C."
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Features",
+            "pl": "Funkcje"
+          },
+          "body": {
+            "en": [
+              "- The whole pbrt-v4 scene language, with pbrt-v4 defaults and semantics",
+              "- Every parameter type and spectra (RGB, blackbody, sampled, named)",
+              "- Validation: every problem is reported as an error code",
+              "- Compact output: identical matrices are stored once",
+              "- C++20 wrapper: RAII scene, zero-copy views, `std::variant` for tagged unions — same performance as the C API",
+              "- Built warning-free with `-Wpedantic` (GCC 13, Clang 18), CMake 3.30+"
+            ],
+            "pl": [
+              "- Cały język scen pbrt-v4, z domyślnymi wartościami i semantyką pbrt-v4",
+              "- Wszystkie typy parametrów i widm (RGB, ciało doskonale czarne, próbkowane, nazwane)",
+              "- Walidacja: każdy problem zgłaszany jako kod błędu",
+              "- Zwięzły wynik: identyczne macierze zapisywane raz",
+              "- Nakładka C++20: scena RAII, widoki bez kopiowania, `std::variant` dla unii z tagiem — z tą samą wydajnością co API C",
+              "- Kompiluje się bez ostrzeżeń z `-Wpedantic` (GCC 13, Clang 18), CMake 3.30+"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Example",
+            "pl": "Przykład"
+          },
+          "body": [
+            "```c",
+            "tpbrt_scene_t scene;",
+            "if (tpbrt_scene_load_from_file(\"scene.pbrt\", &scene) == TPBRT_ERROR_NONE) {",
+            "    printf(\"%zu shapes\\n\", scene.shapes.count);",
+            "    tpbrt_scene_free(&scene);",
+            "}",
+            "```",
+            "",
+            "```cpp",
+            "if (const auto scene = tpbrt::load_scene_from_file(\"scene.pbrt\")) {",
+            "    std::printf(\"%zu shapes\\n\", scene->shapes().size());",
+            "}",
+            "```"
+          ]
+        },
+        {
+          "title": {
+            "en": "Installation (CPM)",
+            "pl": "Instalacja (CPM)"
+          },
+          "body": [
+            "```cmake",
+            "CPMAddPackage(\"gh:MAIPA01/tinypbrt@v1.1.1\")",
+            "target_link_libraries(my_renderer PRIVATE tinypbrt::tinypbrt)",
+            "# C++20: tinypbrt::tinypbrt_cpp",
+            "```"
+          ]
+        }
+      ],
+      "tags": [
+        "C11",
+        "C++20",
+        "CMake",
+        "Wrapper",
+        "PBRT-v4"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/tinypbrt"
+        },
+        {
+          "type": "docs",
+          "url": "https://maipa01.github.io/tinypbrt/"
+        }
+      ]
+    },
+    {
+      "id": "margs",
+      "title": "margs",
+      "category": "library",
+      "year": "2025",
+      "iconFit": "cover",
+      "summary": {
+        "en": "Maipa's Args Analyzer — a header-only C++20 library for command-line arguments, with automatic error and help messages.",
+        "pl": "Maipa's Args Analyzer — biblioteka C++20 (header-only) do argumentów wiersza poleceń, z automatycznymi komunikatami błędów i pomocy."
+      },
+      "description": {
+        "en": [
+          "**margs** (*Maipa's Args Analyzer*) is a C++ library for parsing command-line arguments.",
+          "It supports **flags** (`--flag`), **values** (`--value value`) and **grouped arguments** (`group --group-flag`).",
+          "",
+          "Valid arguments are easy to define; the library reports invalid input with clear error messages",
+          "and generates the help message for you."
+        ],
+        "pl": [
+          "**margs** (*Maipa's Args Analyzer*) to biblioteka C++ do parsowania argumentów wiersza poleceń.",
+          "Obsługuje **flagi** (`--flag`), **wartości** (`--value value`) i **argumenty grupowe** (`group --group-flag`).",
+          "",
+          "Poprawne argumenty definiuje się w prosty sposób, a biblioteka zgłasza błędne dane czytelnymi komunikatami",
+          "i sama generuje tekst pomocy."
+        ]
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Features",
+            "pl": "Funkcje"
+          },
+          "body": {
+            "en": [
+              "- Flags, values and grouped arguments",
+              "- Automatic help message — no extra setup",
+              "- Custom argument decoders and help messages",
+              "- Header-only, C++20, Windows / macOS / Linux",
+              "- Depends only on [mstd](https://github.com/MAIPA01/mstd)"
+            ],
+            "pl": [
+              "- Flagi, wartości i argumenty grupowe",
+              "- Automatyczny tekst pomocy — bez dodatkowej konfiguracji",
+              "- Własne dekodery argumentów i teksty pomocy",
+              "- Header-only, C++20, Windows / macOS / Linux",
+              "- Zależy tylko od [mstd](https://github.com/MAIPA01/mstd)"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Example",
+            "pl": "Przykład"
+          },
+          "body": [
+            "```cpp",
+            "args_analizer args(",
+            "    help_data{ .description = \"Sample program\" },",
+            "    args_builder::makeValue(\"value\", 'v', 1, help_data{ .description = \"a value\" }),",
+            "    args_builder::makeFlag(\"flag\", 'f', help_data{ .description = \"a flag\" })",
+            ");",
+            "",
+            "args_map values = args.analize(argc, argv);",
+            "if (values.contains_value(\"value\"))",
+            "    std::string v = values.get_value(\"value\").as<std::string>();",
+            "```"
+          ]
+        }
+      ],
+      "tags": [
+        "C++20",
+        "CMake",
+        "Header-only",
+        "Args Parser"
+      ],
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/margs"
+        },
+        {
+          "type": "docs",
+          "url": "https://github.com/MAIPA01/margs#"
+        }
+      ]
+    },
+    {
+      "id": "destiny-painter",
+      "title": "Destiny Painter",
+      "category": "game",
+      "year": "2025",
+      "icon": "images/projects/destiny-painter/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/destiny-painter/cover.webp",
+      "summary": {
+        "en": "An arcade game where you leap between colourful planets, leaving a trail of paint behind you.",
+        "pl": "Zręcznościówka, w której przeskakujesz między kolorowymi planetami, zostawiając za sobą ślad farby."
+      },
+      "description": {
+        "en": [
+          "**Destiny Painter** is a mobile **arcade game** for Android made for the *ZTGK 2025 – Mobile* course.",
+          "Leap from planet to planet, leave a trail of paint behind you and see how far you can go."
+        ],
+        "pl": [
+          "**Destiny Painter** to mobilna **gra zręcznościowa** na Androida stworzona na zajęciach *ZTGK 2025 – Mobile*.",
+          "Skacz z planety na planetę, zostawiaj za sobą ślad farby i sprawdź, jak daleko zajdziesz."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "ZTGK 2025 - Mobile",
+        "Android",
+        "Arcade"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://muppetsg2.itch.io/destiny-painter"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Muppetsg2/DestinyPainter"
+        },
+        {
+          "type": "vimeo",
+          "label": "Trailer",
+          "url": "https://vimeo.com/1092907356?fl=pl&fe=sh"
+        }
+      ],
+      "team": {
+        "id": "drop-table",
+        "name": "Drop Table – 1",
+        "logo": "images/teams/drop-table/logo-1.webp",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Gameplay & animation programmer, level designer",
+              "pl": "Programista rozgrywki i animacji, projektant poziomów"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Art lead, VFX artist & game designer",
+              "pl": "Lider artystyczny, artysta VFX i projektant gry"
+            }
+          },
+          {
+            "person": "bartlomiej-wlodarski",
+            "role": {
+              "en": "Planet behaviour programmer",
+              "pl": "Programista zachowań planet"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Player movement",
+          "pl": "Poruszanie się postaci"
+        },
+        {
+          "en": "Paint splash shader",
+          "pl": "Shader plam farby"
+        },
+        {
+          "en": "Level design",
+          "pl": "Projekty poziomów"
+        },
+        {
+          "en": "Font design",
+          "pl": "Projekt fontu"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/destiny-painter/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/destiny-painter/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/destiny-painter/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/destiny-painter/level.webp",
+          "caption": {
+            "en": "Level",
+            "pl": "Poziomu"
+          }
+        },
+        {
+          "src": "images/projects/destiny-painter/level-end.webp",
+          "caption": {
+            "en": "Level end",
+            "pl": "Koniec poziomu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ceo-simulator",
+      "title": "CEO Simulator",
+      "category": "game",
+      "year": "2025",
+      "icon": "images/projects/ceo-simulator/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/ceo-simulator/cover.webp",
+      "summary": {
+        "en": "A satirical, low-poly VR management sim — review the documents your employees bring in and make yes-or-no calls that shape the company's future.",
+        "pl": "Satyryczny symulator zarządzania w VR w stylistyce low-poly — przeglądaj dokumenty od pracowników i podejmuj decyzje „tak” albo „nie”, które ukształtują przyszłość firmy."
+      },
+      "description": {
+        "en": [
+          "**CEO Simulator** is a satirical, low-poly **management simulator for VR** (Meta Quest 2 and 3),",
+          "made for the *ZTGK 2025 – VR* course.",
+          "",
+          "You play as the CEO of a company and decide its fate by interacting with the documents brought in",
+          "by employees and other characters — stamp them, read them or shred them. Every yes-or-no decision",
+          "shapes the company's future."
+        ],
+        "pl": [
+          "**CEO Simulator** to satyryczny **symulator zarządzania w VR** (Meta Quest 2 i 3) w stylistyce low-poly,",
+          "stworzony na zajęciach *ZTGK 2025 – VR*.",
+          "",
+          "Wcielasz się w prezesa firmy i decydujesz o jej losie, obsługując dokumenty przynoszone",
+          "przez pracowników i inne postacie — podbijasz je stemplem, czytasz albo wrzucasz do niszczarki.",
+          "Każda decyzja „tak” albo „nie” kształtuje przyszłość firmy."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "ZTGK 2025 - VR",
+        "VR",
+        "Meta Quest 2 & 3",
+        "Simulator"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://magnar303.itch.io/ceo-simulator"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Muppetsg2/VRGame"
+        },
+        {
+          "type": "vimeo",
+          "label": "Trailer",
+          "url": "https://vimeo.com/1092811852?fl=pl&fe=sh"
+        }
+      ],
+      "team": {
+        "id": "drop-table",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Stamp programmer & physics objects technical designer",
+              "pl": "Programista stempla i projektant techniczny obiektów fizycznych"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "In-game computer programmer & target platform tester",
+              "pl": "Programista komputera w grze i tester platformy docelowej"
+            }
+          },
+          {
+            "person": "bartlomiej-wlodarski",
+            "role": {
+              "en": "Documents & environment programmer, game designer",
+              "pl": "Programista dokumentów i otoczenia, projektant gry"
+            }
+          },
+          {
+            "person": "maja-ochmanska",
+            "role": {
+              "en": "Game designer, 2D & 3D artist",
+              "pl": "Projektantka gry, artystka 2D i 3D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "The in-game stamp",
+          "pl": "Stempel w grze"
+        },
+        {
+          "en": "Fitting 3D objects to the player's hands",
+          "pl": "Dopasowanie obiektów 3D do dłoni gracza"
+        },
+        {
+          "en": "The in-game shredder",
+          "pl": "Niszczarka w grze"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/ceo-simulator/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/document-reading.webp",
+          "caption": {
+            "en": "Reading a document",
+            "pl": "Czytanie dokumentu"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/document-accepted.webp",
+          "caption": {
+            "en": "Accept Document",
+            "pl": "Akceptacja dokumentu"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/document-rejected.webp",
+          "caption": {
+            "en": "Reject Document",
+            "pl": "Odrzucenie dokumentu"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/stamping.webp",
+          "caption": {
+            "en": "Stamping",
+            "pl": "Stemplowanie"
+          }
+        },
+        {
+          "src": "images/projects/ceo-simulator/game-over.webp",
+          "caption": {
+            "en": "Game Over",
+            "pl": "Koniec gry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dog-of-war",
+      "title": "Dog Of War",
+      "category": "game",
+      "year": "2026",
+      "icon": "images/projects/dog-of-war/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/dog-of-war/cover.webp",
+      "summary": {
+        "en": "Cursed to suffer for all eternity, a dog puts his last hope in a Wishing Star — his only chance to finally break free.",
+        "pl": "Pies przeklęty na wieczne cierpienie pokłada ostatnią nadzieję w Gwieździe Życzeń — jedynej szansie, by wreszcie uwolnić się od męki."
+      },
+      "description": {
+        "en": [
+          "**Dog Of War** is a **roguelike** made during *Komiks Game Jam 2k26*.",
+          "Cursed to suffer for all eternity, a dog turns to the Wishing Star as his last hope",
+          "of finally breaking free from the torment — collect its shards to make the wish come true."
+        ],
+        "pl": [
+          "**Dog Of War** to **roguelike** stworzony podczas *Komiks Game Jam 2k26*.",
+          "Pies przeklęty na wieczne cierpienie pokłada ostatnią nadzieję w Gwieździe Życzeń,",
+          "która może go wreszcie uwolnić od męki — zbierz jej odłamki, aby życzenie się spełniło."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Komiks Game Jam 2k26",
+        "PC",
+        "Roguelike"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://muppetsg2.itch.io/dog-of-war"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Westesc/KGJ2026"
+        },
+        {
+          "type": "youtube",
+          "label": "Trailer",
+          "url": "https://youtu.be/KrlpQl53lzg"
+        }
+      ],
+      "team": {
+        "id": "psy-apokalipsy",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Game designer & gameplay programmer",
+              "pl": "Projektant gry i programista rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Procedural generation programmer & level designer",
+              "pl": "Programista generowania proceduralnego i projektant poziomów"
+            }
+          },
+          {
+            "person": "mikolaj-kisiel",
+            "role": {
+              "en": "AI programmer",
+              "pl": "Programista SI"
+            }
+          },
+          {
+            "person": "konrad-karwowski",
+            "role": {
+              "en": "2D artist",
+              "pl": "Artysta 2D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Player movement",
+          "pl": "Poruszanie się postaci"
+        },
+        {
+          "en": "Collecting the star shards",
+          "pl": "Zbieranie odłamków gwiazdy"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/dog-of-war/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/dog-of-war/enemies.webp",
+          "caption": {
+            "en": "Enemies",
+            "pl": "Przeciwnicy"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/path-with-vines.webp",
+          "caption": {
+            "en": "Path with Vines",
+            "pl": "Ścieżka z pnączami"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/bullet.webp",
+          "caption": {
+            "en": "Bullet",
+            "pl": "Pocisk"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/star-piece.webp",
+          "caption": {
+            "en": "Star Piece",
+            "pl": "Fragment gwiazdy"
+          }
+        },
+        {
+          "src": "images/projects/dog-of-war/health-loss.webp",
+          "caption": {
+            "en": "Health Loss",
+            "pl": "Utrata zdrowia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "there-are-signs",
+      "title": "There Are Signs",
+      "category": "game",
+      "year": "2025",
+      "icon": "images/projects/there-are-signs/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/there-are-signs/cover.webp",
+      "summary": {
+        "en": "A logic platformer where signs are more than decoration — they're tools that change the world and the way you move.",
+        "pl": "Logiczna platformówka, w której znaki to coś więcej niż dekoracja — to narzędzia, które zmieniają świat i sposób poruszania się."
+      },
+      "description": {
+        "en": [
+          "**There Are Signs** is a **logic platformer** made in Unity during *Komiks Game Jam 2k25*,",
+          "whose theme was *\"There are no accidents, only signs\"*.",
+          "",
+          "Signs are more than decorations — you use them to manipulate the environment and your movement.",
+          "Kick your way through enemies on Japanese streets and in a school, beat the elites",
+          "and become the most popular student."
+        ],
+        "pl": [
+          "**There Are Signs** to **logiczna gra platformowa** zrobiona w Unity podczas *Komiks Game Jam 2k25*,",
+          "którego tematem było *„Nie ma przypadków, są tylko znaki”*.",
+          "",
+          "Znaki są tu czymś więcej niż dekoracją — za ich pomocą zmieniasz otoczenie i sposób poruszania się.",
+          "Pokonuj przeciwników kopniakami na japońskich ulicach i w szkole, rozpraw się z elitą",
+          "i zostań najpopularniejszym uczniem."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Komiks Game Jam 2k25",
+        "PC",
+        "Platformer"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://muppetsg2.itch.io/there-are-signs"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/Muppetsg2/KomiksGJ2025"
+        },
+        {
+          "type": "youtube",
+          "label": "Trailer",
+          "url": "https://youtu.be/Ybg7Kx91Qes"
+        }
+      ],
+      "team": {
+        "id": "drop-table",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Level designer & gameplay programmer",
+              "pl": "Projektant poziomów i programista rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "UI designer & narrative system programmer",
+              "pl": "Projektant UI i programista systemu narracji"
+            }
+          },
+          {
+            "person": "bartlomiej-wlodarski",
+            "role": {
+              "en": "Narrative & game designer, gameplay programmer",
+              "pl": "Projektant narracji i gry, programista rozgrywki"
+            }
+          },
+          {
+            "person": "maja-ochmanska",
+            "role": {
+              "en": "Game designer & 2D artist",
+              "pl": "Projektantka gry i artystka 2D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Player movement",
+          "pl": "Poruszanie się postaci"
+        },
+        {
+          "en": "Level and puzzle design",
+          "pl": "Projekty poziomów i łamigłówek"
+        },
+        {
+          "en": "Sign mechanics",
+          "pl": "Mechaniki znaków"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/there-are-signs/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/there-are-signs/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/there-are-signs/city.webp",
+          "caption": {
+            "en": "City",
+            "pl": "Miasto"
+          }
+        },
+        {
+          "src": "images/projects/there-are-signs/school.webp",
+          "caption": {
+            "en": "School",
+            "pl": "Szkoła"
+          }
+        },
+        {
+          "src": "images/projects/there-are-signs/nerd.webp",
+          "caption": "Nerd"
+        }
+      ]
+    },
+    {
+      "id": "bubble-hunt",
+      "title": "Bubble Hunt",
+      "category": "game",
+      "year": "2025",
+      "icon": "images/projects/bubble-hunt/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/bubble-hunt/cover.webp",
+      "summary": {
+        "en": "A first-person action game: you're trapped in a cave with a giant monster, and the only way out is to feed it its favourite snack — bugs.",
+        "pl": "Pierwszoosobowa gra akcji: utknąłeś w jaskini z ogromnym potworem, a jedyna droga ucieczki to nakarmić go jego ulubionym przysmakiem — robakami."
+      },
+      "description": {
+        "en": [
+          "**Bubble Hunt** is a **first-person action game** made in Unreal Engine (Blueprints) during",
+          "*Global Game Jam 2025*, whose theme was *Bubble*.",
+          "",
+          "You're trapped in a cave by a giant monster, and there's only one way out: fulfil its wish",
+          "by collecting bugs — its favourite snack. Can you do it before it decides to eat you instead?"
+        ],
+        "pl": [
+          "**Bubble Hunt** to **pierwszoosobowa gra akcji** stworzona w Unreal Engine (Blueprinty) podczas",
+          "*Global Game Jam 2025*, którego tematem było *Bubble*.",
+          "",
+          "Ogromny potwór więzi cię w jaskini, a jedyna droga ucieczki to spełnić jego życzenie",
+          "i nazbierać robaków — jego ulubionego przysmaku. Zdążysz, zanim postanowi zjeść ciebie?"
+        ]
+      },
+      "tags": [
+        "Unreal Engine",
+        "Unreal Blueprints",
+        "Global Game Jam 2025",
+        "PC",
+        "Action"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://agaa3.itch.io/bubble-hunt"
+        },
+        {
+          "type": "vimeo",
+          "label": "Trailer",
+          "url": "https://vimeo.com/1050905531?fl=pl&fe=sh"
+        }
+      ],
+      "team": {
+        "id": "crab-club",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "AI & gameplay programmer",
+              "pl": "Programista SI i rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "UI designer & gameplay programmer",
+              "pl": "Projektant UI i programista rozgrywki"
+            }
+          },
+          {
+            "person": "maciej-poncyleusz",
+            "role": {
+              "en": "VFX artist & gameplay programmer",
+              "pl": "Artysta VFX i programista rozgrywki"
+            }
+          },
+          {
+            "person": "agata-granosik",
+            "role": {
+              "en": "2D & 3D artist",
+              "pl": "Artystka 2D i 3D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Bug AI",
+          "pl": "SI robaków"
+        },
+        {
+          "en": "Bug creatures — gameplay implementation",
+          "pl": "Robaki — implementacja w rozgrywce"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/bubble-hunt/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/bubble-hunt/enemy-in-bubble.webp",
+          "caption": {
+            "en": "Enemy in a bubble",
+            "pl": "Przeciwnik w bańce"
+          }
+        },
+        {
+          "src": "images/projects/bubble-hunt/bug.webp",
+          "caption": {
+            "en": "Bug",
+            "pl": "Robak"
+          }
+        },
+        {
+          "src": "images/projects/bubble-hunt/slimed.webp",
+          "caption": {
+            "en": "Slimed",
+            "pl": "Zaśluzowany"
+          }
+        },
+        {
+          "src": "images/projects/bubble-hunt/eye-of-evil-crab.webp",
+          "caption": {
+            "en": "Eye of Evil Crab",
+            "pl": "Oko złego kraba"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wind-rider",
+      "title": "Wind Rider",
+      "category": "game",
+      "year": "2023",
+      "icon": "images/projects/wind-rider/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/wind-rider/cover.webp",
+      "summary": {
+        "en": "A puzzle platformer where you fly a small paper plane that can harness the wind to move objects around.",
+        "pl": "Logiczna platformówka, w której sterujesz małym papierowym samolotem potrafiącym wykorzystać wiatr do przesuwania obiektów."
+      },
+      "description": {
+        "en": [
+          "**Wind Rider** is a **puzzle platformer** made in Unity: you control a small paper plane",
+          "with the power to harness the wind and move objects around.",
+          "",
+          "Navigate enclosed mazes, overcome tricky obstacles and outsmart enemies to find the exit.",
+          "Use the wind to move objects, clear your path and solve puzzles — and expect to hit a few walls on the way.",
+          "",
+          "Created for *ZTGK 2023 – Game Design* and ported to mobile for *ZTGK 2024 – Mobile*.",
+          "For this project I also built the [Vertex Map Editor](project.html?id=vertex-map-editor)."
+        ],
+        "pl": [
+          "**Wind Rider** to **logiczna platformówka** zrobiona w Unity: sterujesz małym papierowym samolotem,",
+          "który potrafi wykorzystać siłę wiatru do przesuwania obiektów.",
+          "",
+          "Przemierzaj zamknięte labirynty, pokonuj podchwytliwe przeszkody i przechytrz przeciwników, aby znaleźć wyjście.",
+          "Wiatrem przesuwasz przedmioty, oczyszczasz drogę i rozwiązujesz łamigłówki — po drodze pewnie nie raz odbijesz się od ściany.",
+          "",
+          "Gra powstała na zajęciach *ZTGK 2023 – Game Design*, a na *ZTGK 2024 – Mobile* trafiła na urządzenia mobilne.",
+          "Na potrzeby projektu stworzyłem też [Vertex Map Editor](project.html?id=vertex-map-editor)."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "ZTGK 2023 - Game Design",
+        "ZTGK 2024 - Mobile",
+        "PC",
+        "Android",
+        "Platformer",
+        "Puzzle"
+      ],
+      "links": [
+        {
+          "type": "itch",
+          "url": "https://thelongcat.itch.io/wind-rider"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/MatRyb/Wind-Knight"
+        }
+      ],
+      "team": {
+        "id": "the-long-cat",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Gameplay & tools programmer",
+              "pl": "Programista rozgrywki i narzędzi"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "UI designer, gameplay & tools programmer",
+              "pl": "Projektant UI, programista rozgrywki i narzędzi"
+            }
+          },
+          {
+            "person": "jakub-biniek",
+            "role": {
+              "en": "Game & level designer",
+              "pl": "Projektant gry i poziomów"
+            }
+          },
+          {
+            "person": "mateusz-rybicki",
+            "role": {
+              "en": "Gameplay programmer",
+              "pl": "Programista rozgrywki"
+            }
+          },
+          {
+            "person": "katarzyna-tyszka",
+            "role": {
+              "en": "2D artist",
+              "pl": "Artystka 2D"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Player movement",
+          "pl": "Poruszanie się postaci"
+        },
+        {
+          "en": "Enemy that drops objects",
+          "pl": "Przeciwnik zrzucający przedmioty"
+        },
+        {
+          "en": "Paper-folding puzzle",
+          "pl": "Łamigłówka ze składaniem papieru"
+        },
+        {
+          "en": "[Vertex Map Editor](project.html?id=vertex-map-editor) — tool for level backgrounds",
+          "pl": "[Vertex Map Editor](project.html?id=vertex-map-editor) — narzędzie do teł poziomów"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/wind-rider/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/gameplay.gif",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/wind-rider/levels.webp",
+          "caption": {
+            "en": "Levels",
+            "pl": "Poziomy"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/paper-squid.webp",
+          "caption": {
+            "en": "Paper Squid Enemy",
+            "pl": "Papierowa kałamarnica"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/pause-menu.webp",
+          "caption": {
+            "en": "Pause Menu",
+            "pl": "Menu pauzy"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/death-screen.webp",
+          "caption": {
+            "en": "Death Screen",
+            "pl": "Ekran śmierci"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/fold-paper-puzzle.webp",
+          "caption": {
+            "en": "Fold Paper Puzzle",
+            "pl": "Łamigłówka ze składaniem papieru"
+          }
+        },
+        {
+          "src": "images/projects/wind-rider/end-screen.webp",
+          "caption": {
+            "en": "End Screen",
+            "pl": "Ekran końcowy"
+          }
+        }
+      ],
+      "related": [
+        "vertex-map-editor"
+      ]
+    },
+    {
+      "id": "calculator-rpg",
+      "title": "Calculator RPG",
+      "category": "game",
+      "year": "2020",
+      "icon": "images/projects/calculator-rpg/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "A virus pulls you inside your own device — and the only weapon you have is the calculator.",
+        "pl": "Wirus wciąga cię do wnętrza twojego urządzenia, a jedyną bronią, jaką masz, jest kalkulator."
+      },
+      "description": {
+        "en": [
+          "Calculator RPG is a mobile **RPG** for Android. A virus transports you into your own device, and the",
+          "only way to fight back is with a calculator."
+        ],
+        "pl": [
+          "Calculator RPG to mobilna **gra RPG** na Androida. Wirus przenosi cię do wnętrza twojego urządzenia,",
+          "a jedynym sposobem na walkę jest kalkulator."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Android",
+        "RPG",
+        "Google Play"
+      ],
+      "links": [
+        {
+          "type": "playstore",
+          "url": "https://play.google.com/store/apps/details?id=com.MAIPA.INC.CalculatorRPG"
+        },
+        {
+          "type": "web",
+          "label": {
+            "en": "Privacy policy",
+            "pl": "Polityka prywatności"
+          },
+          "url": "https://muppetsg2.github.io/privacy.html?id=calculator-rpg"
+        }
+      ]
+    },
+    {
+      "id": "marry-kiss-kill",
+      "title": "Marry, Kiss & Kill",
+      "category": "game",
+      "featured": true,
+      "year": "2017",
+      "icon": "images/projects/marry-kiss-and-kill/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/marry-kiss-and-kill/cover.webp",
+      "summary": {
+        "en": "A simple party game that livens up any get-together — perfect for playing with friends or just having a good laugh.",
+        "pl": "Prosta gra imprezowa, która rozkręci każde spotkanie — idealna do grania ze znajomymi albo po prostu dla dobrej zabawy."
+      },
+      "description": {
+        "en": [
+          "Marry, Kiss & Kill is a simple **party game** for Android that brings some fun to your next",
+          "gathering — whether you're playing with friends or just looking for a good laugh. There are three",
+          "ways to play: ❤Enter Names & Pick – for groups of two or more. ❤Let the Phone Decide – simply let",
+          "your phone make the choice, with any number of players. ❤Choose from Celebrities – let the phone",
+          "pick from a selection of famous people. The app is all about having fun together, sharing laughs,",
+          "and maybe revealing a secret or two. Your choices are never saved or sent anywhere, so you can play",
+          "with complete privacy!",
+          "",
+          "It's my most popular game, with more than **15 000 downloads** on Google Play."
+        ],
+        "pl": [
+          "Marry, Kiss & Kill to prosta **gra imprezowa** na Androida, która wprowadzi trochę zabawy na każde",
+          "spotkanie — niezależnie od tego, czy grasz ze znajomymi, czy po prostu szukasz okazji do śmiechu.",
+          "Dostępne są trzy sposoby gry: ❤Wpisz imiona i wybierz – dla grup dwuosobowych lub liczniejszych.",
+          "❤Niech zdecyduje telefon – pozwól urządzeniu dokonać wyboru; liczba graczy jest dowolna. ❤Wybierz",
+          "spośród celebrytów – niech telefon wskaże osobę z przygotowanej listy znanych postaci. Aplikacja",
+          "służy przede wszystkim wspólnej zabawie, śmiechowi, a może nawet ujawnieniu jakiegoś sekretu! Twoje",
+          "wybory nie są nigdzie zapisywane ani przesyłane, więc możesz grać z zachowaniem pełnej prywatności!",
+          "",
+          "To moja najpopularniejsza gra — ponad **15 000 pobrań** w Google Play."
+        ]
+      },
+      "tags": [
+        "Android",
+        "Unity",
+        "C#",
+        "Party Game",
+        "Google Play"
+      ],
+      "links": [
+        {
+          "type": "playstore",
+          "url": "https://play.google.com/store/apps/details?id=com.MAIPA.INCandMuppetsg2.MKandK"
+        },
+        {
+          "type": "web",
+          "label": {
+            "en": "Privacy policy",
+            "pl": "Polityka prywatności"
+          },
+          "url": "https://muppetsg2.github.io/privacy.html?id=marry-kiss-kill"
+        }
+      ],
+      "team": {
+        "id": "lava-lamp-games",
+        "name": "MAIPA.INC & Muppetsg2",
+        "logo": "images/teams/lava-lamp-games/logo-m-and-m.webp",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Game designer & gameplay programmer",
+              "pl": "Projektant gry i programista rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "UI designer, VFX artist & data curator",
+              "pl": "Projektant UI, artysta VFX i kurator danych"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Saving, editing and creating custom sets",
+          "pl": "Zapisywanie, edycja i tworzenie własnych zestawów"
+        },
+        {
+          "en": "The marry, kiss or kill mechanic",
+          "pl": "Mechanika wyboru: poślub, pocałuj, zabij"
+        },
+        {
+          "en": "Displaying, filtering and selecting categories",
+          "pl": "Wyświetlanie, filtrowanie i wybór kategorii"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/marry-kiss-and-kill/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/options.webp",
+          "caption": {
+            "en": "Options",
+            "pl": "Ustawienia"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/game-modes.webp",
+          "caption": {
+            "en": "Game Modes",
+            "pl": "Tryby gry"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/premade-categories.webp",
+          "caption": {
+            "en": "Premade Categories",
+            "pl": "Gotowe kategorie"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/custom-categories.webp",
+          "caption": {
+            "en": "List of own Custom Categories",
+            "pl": "Lista własnych kategori"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/filling-names.webp",
+          "caption": {
+            "en": "Filling Names",
+            "pl": "Wypełnianie imion"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/random-choosing.webp",
+          "caption": {
+            "en": "Random Choosing",
+            "pl": "Losowe wybieranie"
+          }
+        },
+        {
+          "src": "images/projects/marry-kiss-and-kill/choose-action-view.webp",
+          "caption": {
+            "en": "Choose Action View",
+            "pl": "Widok wyboru akcji"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diler",
+      "title": "Diler - The Last 7Week",
+      "category": "game",
+      "year": "2018",
+      "icon": "images/projects/diler/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/diler/cover.webp",
+      "summary": {
+        "en": "An action-packed space shooter — take the controls of a spaceship and take down the dealer's debtors.",
+        "pl": "Pełna akcji kosmiczna strzelanka — zasiądź za sterami statku i rozpraw się z dłużnikami dilera."
+      },
+      "description": {
+        "en": [
+          "Get behind the controls of a spaceship and take down the dealer's debtors in this action-packed",
+          "**space shooter**! Choose from 6 different spaceships and help the dealer settle some unfinished",
+          "business. The game features two modes: ★Story Mode – Uncover the full story, solve the mystery of",
+          "the last 7week, and help the dealer collect the debts he's owed. ★Endless Mode – Beat your own high",
+          "scores or compete with your friends. Survive for as long as you can and see how far you can go!"
+        ],
+        "pl": [
+          "Zasiądź za sterami statku kosmicznego i rozpraw się z dłużnikami dilera w tej pełnej akcji",
+          "**kosmicznej strzelance**! Wybierz jeden z 6 statków i pomóż dilerowi załatwić niedokończone sprawy.",
+          "Gra oferuje dwa tryby: ★Tryb fabularny – poznaj pełną historię, rozwiąż zagadkę ostatnich 7 tygodni",
+          "i pomóż windykatorowi odzyskać należne mu długi. ★Tryb nieskończony – pobijaj własne rekordy lub",
+          "rywalizuj ze znajomymi. Przetrwaj jak najdłużej i sprawdź, jak daleko uda Ci się zajść!"
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        {
+          "en": "Space Shooter",
+          "pl": "Kosmiczna strzelanka"
+        },
+        "Android",
+        "Google Play"
+      ],
+      "links": [
+        {
+          "type": "playstore",
+          "url": "https://play.google.com/store/apps/details?id=com.MAIPA.INC.Muppetsg2.Last7Weeks"
+        },
+        {
+          "type": "web",
+          "label": {
+            "en": "Privacy policy",
+            "pl": "Polityka prywatności"
+          },
+          "url": "https://muppetsg2.github.io/privacy.html?id=diler"
+        },
+        {
+          "type": "youtube",
+          "label": "Trailer",
+          "url": "https://youtu.be/byNMAhhpPEM"
+        }
+      ],
+      "team": {
+        "id": "lava-lamp-games",
+        "name": "MAIPA.INC & Muppetsg2",
+        "logo": "images/teams/lava-lamp-games/logo-m-and-m.webp",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "3D artist & gameplay programmer",
+              "pl": "Grafik 3D i programista rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Level & UI designer, Google Play Games integration",
+              "pl": "Projektant poziomów i UI, integracja z Google Play Games"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Story levels system",
+          "pl": "System poziomów fabularnych"
+        },
+        {
+          "en": "Upgrade system",
+          "pl": "System ulepszeń"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/diler/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/diler/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/diler/about.webp",
+          "caption": {
+            "en": "About",
+            "pl": "O twórcach"
+          }
+        },
+        {
+          "src": "images/projects/diler/characters.webp",
+          "caption": {
+            "en": "Characters",
+            "pl": "Postacie"
+          }
+        },
+        {
+          "src": "images/projects/diler/player-profile.webp",
+          "caption": {
+            "en": "Player Profile",
+            "pl": "Profil gracza"
+          }
+        },
+        {
+          "src": "images/projects/diler/settings.webp",
+          "caption": {
+            "en": "Settings",
+            "pl": "Ustawienia"
+          }
+        },
+        {
+          "src": "images/projects/diler/upgrades.webp",
+          "caption": {
+            "en": "Upgrades",
+            "pl": "Ulepszenia"
+          }
+        },
+        {
+          "src": "images/projects/diler/story-levels.webp",
+          "caption": {
+            "en": "Story Levels",
+            "pl": "Poziomy histori"
+          }
+        },
+        {
+          "src": "images/projects/diler/gameplay.webp",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-wizards",
+      "title": "The Wizards",
+      "category": "game",
+      "year": "2017",
+      "icon": "images/projects/the-wizards/icon.webp",
+      "iconFit": "contain",
+      "banner": "images/projects/the-wizards/cover.webp",
+      "summary": {
+        "en": "A platformer about four wizards who must stop the Evil Lord from plunging the world into darkness.",
+        "pl": "Platformówka o czwórce czarodziejów, którzy muszą powstrzymać Złego Władcę przed pogrążeniem świata w ciemności."
+      },
+      "description": {
+        "en": [
+          "The Wizards is a **platformer** about a team of four wizards who must save the world from an evil",
+          "force threatening to corrupt it. Step into the shoes of one of four unique wizards and stop the Evil",
+          "Lord from plunging the world into darkness! A platforming adventure inspired by the videos created",
+          "by me on my youtube channel.",
+          "",
+          "It was also the **first game we ever published** — on 16 April 2017."
+        ],
+        "pl": [
+          "The Wizards to **gra platformowa** o czwórce czarodziejów, którzy muszą ocalić świat przed złowrogą",
+          "siłą, która chce go skazić. Wciel się w jednego z czterech wyjątkowych magów i powstrzymaj Złego",
+          "Władcę, zanim pogrąży świat w ciemności! Przygodowa gra platformowa inspirowana filmami, które",
+          "tworzę na swoim kanale w serwisie YouTube..",
+          "",
+          "To także **pierwsza gra, jaką wydaliśmy** — 16 kwietnia 2017 roku."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Windows",
+        "Android",
+        "macOS",
+        "Google Play",
+        "Platformer"
+      ],
+      "links": [
+        {
+          "type": "download",
+          "label": "Windows",
+          "url": "Instalatory/The Wizards/The Wizards.exe",
+          "sha256": "38bb54b302a8e48964a145d314a30613442dd9d5e35f1c82417ee9dfcc3ffc30",
+          "md5": "5dad7e34ce494761af8ecff52d6a3927",
+          "size": 20331086
+        },
+        {
+          "type": "playstore",
+          "url": "https://play.google.com/store/apps/details?id=com.MAIPA.INC.Muppetsg2Company.TheWizards"
+        },
+        {
+          "type": "download",
+          "label": "macOS",
+          "url": "Instalatory/The Wizards/TheWizards.app.zip",
+          "sha256": "c35c6963730857451a15e6b0dc673eeaf9f21f1e8441d84e99704d6e962690e4",
+          "md5": "0414832691469c968c17c8e97ef1573c",
+          "size": 39243441
+        },
+        {
+          "type": "web",
+          "label": {
+            "en": "Privacy policy",
+            "pl": "Polityka prywatności"
+          },
+          "url": "https://muppetsg2.github.io/privacy.html?id=the-wizards"
+        }
+      ],
+      "team": {
+        "id": "lava-lamp-games",
+        "name": "MAIPA.INC & Muppetsg2",
+        "logo": "images/teams/lava-lamp-games/logo-m-and-m.webp",
+        "members": [
+          {
+            "person": "patryk-antosik",
+            "role": {
+              "en": "Gameplay programmer",
+              "pl": "Programista rozgrywki"
+            }
+          },
+          {
+            "person": "marceli-antosik",
+            "role": {
+              "en": "Level & UI designer, Google Play Games integration",
+              "pl": "Projektant poziomów i UI, integracja z Google Play Games"
+            }
+          }
+        ]
+      },
+      "whatIDid": [
+        {
+          "en": "Player movement",
+          "pl": "Poruszanie się postaci"
+        },
+        {
+          "en": "Character animations",
+          "pl": "Animacje postaci"
+        },
+        {
+          "en": "Character designs",
+          "pl": "Projekty postaci"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/the-wizards/cover.webp",
+          "caption": {
+            "en": "Cover",
+            "pl": "Okładka"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/menu.webp",
+          "caption": "Menu"
+        },
+        {
+          "src": "images/projects/the-wizards/characters.webp",
+          "caption": {
+            "en": "Characters",
+            "pl": "Postacie"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/levels.webp",
+          "caption": {
+            "en": "Levels",
+            "pl": "Poziomy"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/gameplay.webp",
+          "caption": {
+            "en": "Gameplay",
+            "pl": "Rozgrywka"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/settings.webp",
+          "caption": {
+            "en": "Settings",
+            "pl": "Ustawienia"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/about.webp",
+          "caption": {
+            "en": "About",
+            "pl": "O twórcach"
+          }
+        },
+        {
+          "src": "images/projects/the-wizards/videos.webp",
+          "caption": {
+            "en": "Videos",
+            "pl": "Filmiki"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "category": "game",
+      "year": "2017",
+      "icon": "images/projects/stack/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "My take on Ketchapp's popular stacking arcade game.",
+        "pl": "Moja wersja popularnej zręcznościówki od Ketchapp, w której układa się wieżę z bloków."
+      },
+      "description": {
+        "en": [
+          "My take on **Stack**, the popular arcade game by Ketchapp: place each block as precisely as you can",
+          "and build the tallest tower possible."
+        ],
+        "pl": [
+          "Moja wersja **Stack** — popularnej gry zręcznościowej od Ketchapp: kładź kolejne bloki jak",
+          "najdokładniej i zbuduj jak najwyższą wieżę."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Android",
+        "Google Play",
+        "Arcade"
+      ],
+      "links": [
+        {
+          "type": "playstore",
+          "url": "https://play.google.com/store/apps/details?id=com.MAIPA.INC.Stack"
+        }
+      ]
+    },
+    {
+      "id": "money-click",
+      "title": "Money Click",
+      "category": "game",
+      "year": "2016",
+      "icon": "images/projects/money-click/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "My very first game — a simple clicker.",
+        "pl": "Moja pierwsza gra w życiu — prosty clicker."
+      },
+      "description": {
+        "en": [
+          "**Money Click** is where it all started: my very first game, a simple clicker made in Unity."
+        ],
+        "pl": [
+          "Od **Money Click** wszystko się zaczęło: to moja pierwsza gra w życiu, prosty clicker zrobiony w Unity."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Clicker",
+        "Windows",
+        "Android",
+        "macOS"
+      ],
+      "links": [
+        {
+          "type": "download",
+          "label": "Windows",
+          "url": "Instalatory/MoneyClick/MoneyClick.exe",
+          "sha256": "b300810bfadd19f612f0facb1a27c6c116582048e4b6c6b06e5f55d85f905eca",
+          "md5": "287fe57b4f99bc9f7c9fc49399220c9a",
+          "size": 19864174
+        },
+        {
+          "type": "download",
+          "label": "Android",
+          "url": "Instalatory/MoneyClick/MoneyClick.apk",
+          "sha256": "95a472f7d69e6f6979a18421fe7e0e2f1977901d8d03aefceb3dedf6848c35c0",
+          "md5": "c912241b7735d1ae586e4daf72c888c6",
+          "size": 30467677
+        },
+        {
+          "type": "download",
+          "label": "macOS",
+          "url": "Instalatory/MoneyClick/MoneyClick.app.zip",
+          "sha256": "57297b571d666828b60629c6e2e10d415a4edbbd145ef21c0e6713a4b9f7ea77",
+          "md5": "cefc9cf326ad9d911445ff3694939254",
+          "size": 39686297
+        }
+      ]
+    },
+    {
+      "id": "fifteen",
+      "title": {
+        "en": "Fifteen",
+        "pl": "Piętnastka"
+      },
+      "category": "game",
+      "year": "2024",
+      "icon": "images/projects/fifteen/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "The classic sliding puzzle — fifteen tiles and one empty space. Slide them back into order.",
+        "pl": "Klasyczna układanka przesuwna — piętnaście kafelków i jedno puste pole. Przesuwaj je, aż ułożą się po kolei."
+      },
+      "description": {
+        "en": [
+          "The classic **fifteen puzzle**, written in Processing for JavaScript. Slide the tiles into the empty",
+          "space until they're back in order — you can play it right here in your browser."
+        ],
+        "pl": [
+          "Klasyczna **piętnastka** napisana w Processingu dla JavaScriptu. Przesuwaj kafelki na puste pole, aż",
+          "ułożą się po kolei — możesz zagrać w nią tutaj, w przeglądarce."
+        ]
+      },
+      "tags": [
+        "Processing",
+        "JavaScript",
+        "Puzzle",
+        "Web"
+      ],
+      "links": [
+        {
+          "type": "web",
+          "label": {
+            "en": "Play",
+            "pl": "Graj"
+          },
+          "url": "https://maipa01.github.io/PZP/Projekt/Pietnastka/"
+        }
+      ],
+      "webBuild": {
+        "url": "https://maipa01.github.io/PZP/Projekt/Pietnastka/",
+        "width": 1280,
+        "height": 760
+      },
+      "gallery": [
+        {
+          "src": "images/projects/fifteen/icon.webp",
+          "caption": {
+            "en": "Board",
+            "pl": "Plansza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vertex-map-editor",
+      "title": "Vertex Map Editor",
+      "category": "app",
+      "year": "2024",
+      "icon": "images/projects/vertex-map-editor/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "A tool that helped us create the level backgrounds for Wind Rider.",
+        "pl": "Narzędzie, które pomagało nam tworzyć tła poziomów w grze Wind Rider."
+      },
+      "description": {
+        "en": [
+          "**Vertex Map Editor** is a Windows tool made in Unity for painting vertex colours on level backgrounds.",
+          "We used it to create the backgrounds of levels in [Wind Rider](project.html?id=wind-rider)."
+        ],
+        "pl": [
+          "**Vertex Map Editor** to narzędzie na Windowsa zrobione w Unity do malowania kolorów wierzchołków na tłach poziomów.",
+          "Używaliśmy go do tworzenia teł poziomów w grze [Wind Rider](project.html?id=wind-rider)."
+        ]
+      },
+      "tags": [
+        "Unity",
+        "C#",
+        "Tool",
+        "Windows"
+      ],
+      "links": [
+        {
+          "type": "download",
+          "label": "Windows",
+          "url": "https://github.com/MAIPA01/Vertex-Map-Editor/releases/download/v1.0.0/VertexMapEditor-v1.0.0.zip",
+          "sha256": "8c4636fddd35d15f4621b1b02cae54e2c948ee8773e80694cc2d5c9511b2cf2f",
+          "md5": "d8f077cc717119a9ce86d475226c2112",
+          "size": 30280980
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/Vertex-Map-Editor"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "images/projects/vertex-map-editor/icon.webp",
+          "caption": {
+            "en": "Vertex painting",
+            "pl": "Malowanie wierzchołków"
+          }
+        }
+      ],
+      "related": [
+        "wind-rider"
+      ]
+    },
+    {
+      "id": "ping-pong",
+      "title": "Ping-Pong",
+      "category": "game",
+      "year": "2022",
+      "icon": "images/projects/ping-pong/icon.webp",
+      "iconFit": "contain",
+      "summary": {
+        "en": "The classic Ping-Pong game, made with JavaScript and SVG.",
+        "pl": "Klasyczny ping-pong napisany w JavaScripcie z grafiką w SVG."
+      },
+      "description": {
+        "en": [
+          "A classic **Ping-Pong** game made with plain JavaScript and SVG graphics. Play it right here in your browser."
+        ],
+        "pl": [
+          "Klasyczny **ping-pong** napisany w czystym JavaScripcie z grafiką w SVG. Zagraj w niego tutaj, w przeglądarce."
+        ]
+      },
+      "tags": [
+        "JavaScript",
+        "SVG",
+        "Arcade",
+        "Web"
+      ],
+      "links": [
+        {
+          "type": "web",
+          "label": {
+            "en": "Play",
+            "pl": "Graj"
+          },
+          "url": "https://maipa01.github.io/SVG-JS-PONG-GAME/Main%20Screen.svg"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/MAIPA01/SVG-JS-PONG-GAME"
+        }
+      ],
+      "webBuild": {
+        "url": "https://maipa01.github.io/SVG-JS-PONG-GAME/Main%20Screen.svg",
+        "aspect": "16/9"
+      },
+      "gallery": [
+        {
+          "src": "images/projects/ping-pong/icon.webp",
+          "caption": {
+            "en": "Game view",
+            "pl": "Widok gry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dodge-challenger",
+      "title": "Dodge Challenger",
+      "category": "model",
+      "featured": true,
+      "year": "2018",
+      "iconFit": "cover",
+      "banner": "images/renders/challenger/side.webp",
+      "summary": {
+        "en": "My first 3D model — a Dodge Challenger, modelled and rendered from scratch.",
+        "pl": "Mój pierwszy model 3D — Dodge Challenger wymodelowany i wyrenderowany od zera."
+      },
+      "description": {
+        "en": [
+          "The **Dodge Challenger** was my first 3D model. It's the car you can see all over this site — in the",
+          "header and between the sections."
+        ],
+        "pl": [
+          "**Dodge Challenger** to mój pierwszy model 3D. To właśnie to auto widać na całej tej stronie — w",
+          "nagłówku i między sekcjami."
+        ]
+      },
+      "tags": [
+        "Blender",
+        "Hard-surface",
+        "HighPoly"
+      ],
+      "links": [],
+      "model": {
+        "variants": [
+          {
+            "label": "HighPoly",
+            "src": "models/doger.glb.obf"
+          }
+        ],
+        "cameraOrbit": "30deg 75deg auto",
+        "autoRotate": true
+      },
+      "gallery": [
+        {
+          "src": "images/renders/challenger/front.webp",
+          "caption": {
+            "en": "Front",
+            "pl": "Przód"
+          }
+        },
+        {
+          "src": "images/renders/challenger/side.webp",
+          "caption": {
+            "en": "Side",
+            "pl": "Bok"
+          }
+        },
+        {
+          "src": "images/renders/challenger/rear.webp",
+          "caption": {
+            "en": "Rear",
+            "pl": "Tył"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glock-18d",
+      "title": "Glock 18D",
+      "category": "model",
+      "year": "2023",
+      "iconFit": "cover",
+      "banner": "images/renders/glock18D/HighPoly/textured.webp",
+      "summary": {
+        "en": "My second 3D model — a Glock 18D in four levels of detail, from high poly down to 250 polygons.",
+        "pl": "Mój drugi model 3D — Glock 18D w czterech poziomach szczegółowości, od high poly do 250 poligonów."
+      },
+      "description": {
+        "en": [
+          "A **Glock 18D** pistol modelled in four levels of detail (LOD): a high-poly version and optimised",
+          "versions with **1500**, **500** and **250** polygons. Switch between them in the viewer above and",
+          "compare the textured and wireframe renders below."
+        ],
+        "pl": [
+          "Pistolet **Glock 18D** wymodelowany w czterech poziomach szczegółowości (LOD): wersja high poly oraz",
+          "zoptymalizowane wersje z **1500**, **500** i **250** poligonami. Przełączaj je w podglądzie powyżej",
+          "i porównaj rendery z teksturami oraz siatką poniżej."
+        ]
+      },
+      "tags": [
+        "Blender",
+        "LOD",
+        "Low poly",
+        "HighPoly"
+      ],
+      "links": [],
+      "model": {
+        "variants": [
+          {
+            "label": "HighPoly",
+            "src": "models/glock18D/HighPoly.glb.obf"
+          },
+          {
+            "label": "1500",
+            "src": "models/glock18D/1500.glb.obf"
+          },
+          {
+            "label": "500",
+            "src": "models/glock18D/500.glb.obf"
+          },
+          {
+            "label": "250",
+            "src": "models/glock18D/250.glb.obf"
+          }
+        ],
+        "cameraOrbit": "30deg 75deg auto",
+        "autoRotate": true
+      },
+      "gallery": [
+        {
+          "caption": {
+            "en": "High poly",
+            "pl": "High poly"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Textured",
+                "pl": "Tekstury"
+              },
+              "src": "images/renders/glock18D/HighPoly/textured.webp"
+            },
+            {
+              "label": {
+                "en": "Wireframe",
+                "pl": "Siatka"
+              },
+              "src": "images/renders/glock18D/HighPoly/wireframe.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "1500 polygons",
+            "pl": "1500 poligonów"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Textured",
+                "pl": "Tekstury"
+              },
+              "src": "images/renders/glock18D/1500/textured.webp"
+            },
+            {
+              "label": {
+                "en": "Wireframe",
+                "pl": "Siatka"
+              },
+              "src": "images/renders/glock18D/1500/wireframe.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "500 polygons",
+            "pl": "500 poligonów"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Textured",
+                "pl": "Tekstury"
+              },
+              "src": "images/renders/glock18D/500/textured.webp"
+            },
+            {
+              "label": {
+                "en": "Wireframe",
+                "pl": "Siatka"
+              },
+              "src": "images/renders/glock18D/500/wireframe.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "250 polygons",
+            "pl": "250 poligonów"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Textured",
+                "pl": "Tekstury"
+              },
+              "src": "images/renders/glock18D/250/textured.webp"
+            },
+            {
+              "label": {
+                "en": "Wireframe",
+                "pl": "Siatka"
+              },
+              "src": "images/renders/glock18D/250/wireframe.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "title": {
+        "en": "Room",
+        "pl": "Pokój"
+      },
+      "category": "model",
+      "year": "2023",
+      "iconFit": "cover",
+      "banner": "images/renders/room/Camera1/Day.webp",
+      "summary": {
+        "en": "An interior scene rendered in daylight and at night.",
+        "pl": "Wnętrze pokoju wyrenderowane w świetle dziennym i nocą."
+      },
+      "description": {
+        "en": [
+          "A furnished **living room** scene, rendered from seven camera angles in two lighting setups —",
+          "**day** and **night**. Use the buttons on each render to switch the lighting."
+        ],
+        "pl": [
+          "Scena **umeblowanego pokoju** wyrenderowana z siedmiu ujęć kamery w dwóch wariantach oświetlenia —",
+          "**dzień** i **noc**. Przyciskami na renderze przełączasz oświetlenie."
+        ]
+      },
+      "tags": [
+        "Blender",
+        "Interior",
+        "Lighting"
+      ],
+      "links": [],
+      "gallery": [
+        {
+          "caption": {
+            "en": "Camera 1",
+            "pl": "Kamera 1"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera1/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera1/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Camera 2",
+            "pl": "Kamera 2"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera2/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera2/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Camera 3",
+            "pl": "Kamera 3"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera3/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera3/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Camera 4",
+            "pl": "Kamera 4"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera4/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera4/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Camera 5",
+            "pl": "Kamera 5"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera5/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera5/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Camera 6",
+            "pl": "Kamera 6"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/Camera6/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/Camera6/Night.webp"
+            }
+          ]
+        },
+        {
+          "caption": {
+            "en": "Details",
+            "pl": "Detale"
+          },
+          "variants": [
+            {
+              "label": {
+                "en": "Day",
+                "pl": "Dzień"
+              },
+              "src": "images/renders/room/CameraDetal/Day.webp"
+            },
+            {
+              "label": {
+                "en": "Night",
+                "pl": "Noc"
+              },
+              "src": "images/renders/room/CameraDetal/Night.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thesis-engineer",
+      "title": {
+        "en": "Engineering thesis",
+        "pl": "Praca inżynierska"
+      },
+      "category": "app",
+      "listed": false,
+      "year": "2025",
+      "summary": {
+        "en": "The mechanism of forgetting in neural networks.",
+        "pl": "Mechanizm zapominania w sieciach neuronowych."
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Abstract",
+            "pl": "Streszczenie"
+          },
+          "body": {
+            "en": [
+              "This thesis addresses the optimization of a neural network using reinforcement learning methods,",
+              "based on an architecture structured as a directed acyclic graph (DAG). The analysis focuses on",
+              "applying this architecture to a simple task: clustering elements within a two-dimensional space.",
+              "During the learning process, the network weakens—or \"forgets\"—certain connections, while",
+              "strengthening—or \"consolidating\"—others. Experimental results indicate that, given the established",
+              "constraints, this approach to network architecture optimization does not perform satisfactorily",
+              "when clustering more complex data; however, it does provide a clear visualization and interpretation",
+              "of the mechanisms underlying the process of forgetting."
+            ],
+            "pl": [
+              "Praca dyplomowa porusza zagadnienie optymalizacji sieci neuronowej z wykorzystaniem metod",
+              "uczenia ze wzmocnieniem (ang. reinforcement learning), przy założeniu architektury opartej na",
+              "grafie acyklicznym skierowanym (DAG). Analiza koncentruje się na zastosowaniu tej architek-",
+              "tury w kontekście prostego zadania grupowania elementów w przestrzeni dwuwymiarowej. Sieć",
+              "podczas nauki będzie osłabiała niektóre połączenia (zapominała o nich), a inne wzmacniała",
+              "(utrwalała je). Na podstawie eksperymentów można stwierdzić, że przedstawione podejście do",
+              "optymalizacji architektury sieci, przy przyjętych ograniczeniach, nie radzi sobie zadowalająco z",
+              "grupowaniem bardziej złożonych danych, umożliwia jednak czytelną wizualizację i interpretację",
+              "w kwestii modelowania podstawowych mechanizmów zapominania."
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Keywords",
+            "pl": "Słowa kluczowe"
+          },
+          "body": {
+            "en": [
+              "- artificial neural network optimization",
+              "- reinforcement learning",
+              "- directed acyclic graph",
+              "- element clustering",
+              "- two-dimensional space"
+            ],
+            "pl": [
+              "- optymalizacja sztucznej sieci neuronowej",
+              "- uczenie ze wzmocnieniem",
+              "- graf acykliczny skierowany",
+              "- grupowanie elementów",
+              "- przestrzeń dwuwymiarowa"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "Python",
+        "Reinforcement Learning",
+        "Neural Network"
+      ]
+    },
+    {
+      "id": "thesis-master",
+      "title": {
+        "en": "Master thesis",
+        "pl": "Praca magisterska"
+      },
+      "category": "app",
+      "listed": false,
+      "year": "2026",
+      "summary": {
+        "en": "Adaptive mutation strategies in Metropolis methods for photorealistic rendering.",
+        "pl": "Adaptacyjne strategie mutacji w metodach Metropolisa dla renderingu fotorealistycznego."
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Abstract",
+            "pl": "Streszczenie"
+          },
+          "body": {
+            "en": [
+              "This work investigates the impact of adaptive mutation parameter control on the efficiency",
+              "of the Primary Sample Space Metropolis Light Transport (PSSMLT) algorithm, addressing",
+              "its extreme sensitivity to the optimal selection of step size.",
+              "Two strategies were developed: an \"Acceptance-driven\" approach, which utilizes the history of local",
+              "proposal acceptance, and a \"Convergence-driven\" approach, which employs a signal",
+              "derived from the contribution variance to detect stagnation.",
+              "These strategies were compared against a baseline version of PSSMLT—using a fixed mutation",
+              "kernel—across four diverse scenes, featuring elements such as complex architectural visibility",
+              "and sparse caustic phenomena. Experiments were conducted using identical",
+              "time budgets (ranging from 1 to 64 seconds) and 20 independent random seeds,",
+              "implemented on a custom GPU-based engine (built using Vulkan). Convergence quality was evaluated using",
+              "MSE, RMSE, and HDR-FLIP metrics, while chain behavior was assessed via acceptance rates.",
+              "The results demonstrate that the \"Convergence-driven\" method achieves the highest",
+              "local acceptance rate (up to 81.8%). However, the complex analysis of chain history introduced",
+              "significant memory and synchronization overhead; in the \"Acceptance-driven\" variant,",
+              "this resulted in up to a threefold reduction in the number of rays cast per second.",
+              "Ultimately, the static baseline outperformed the adaptive variants in all tests,",
+              "achieving the lowest final error (e.g., FLIP = 0.543 in the \"Veach Ajar\" scene).",
+              "The results indicate that on massively parallel graphics architectures (SIMT),",
+              "any benefits gained from improved sampling via classical PSS adaptation are entirely",
+              "negated by a drastic drop in raw throughput. A key limitation of these findings is",
+              "the specific interactive timeframe examined (up to 64 seconds), which disproportionately highlights",
+              "the initial cost of the calibration phase—a factor that would be less significant",
+              "in the context of the multi-hour, asynchronous renders typically performed on CPUs."
+            ],
+            "pl": [
+              "W pracy zbadano wpływ adaptacyjnego sterowania parametrami mutacji na efektywność al-",
+              "gorytmu Primary Sample Space Metropolis Light Transport (PSSMLT), adresując problem jego",
+              "skrajnej wrażliwości na optymalny dobór skali kroku. Opracowano dwie sprzętowe strategie:",
+              "Acceptance-driven, wykorzystującą historię lokalnej akceptacji propozycji, oraz Convergence-",
+              "driven, wykorzystującą sprzętowy sygnał rozbieżności wkładu do detekcji stagnacji.",
+              "Strategie porównano z bazowym wariantem PSSMLT o stałym jądrze mutacji (Baseline) na",
+              "4 zróżnicowanych scenach, reprezentujących m.in. skomplikowaną widoczność architektoniczną",
+              "oraz rzadkie zjawiska kaustyczne. Eksperymenty przeprowadzono dla jednakowych budżetów",
+              "czasowych (equal-time, od 1 do 64 s) przy użyciu 20 niezależnych ziaren losowości na autorskim",
+              "silniku GPU (Vulkan). Jakość zbieżności oceniano za pomocą miar MSE, RMSE i HDR-FLIP,",
+              "a zachowanie łańcuchów weryfikowano poprzez współczynnik akceptacji.",
+              "Wyniki udowadniają, że metoda Convergence-driven zapewnia najwyższy współczynnik ak-",
+              "ceptacji lokalnej (do 81,8%). Niemniej, skomplikowana analiza historii łańcucha wygenerowała",
+              "drastyczne koszty narzutu pamięciowego i synchronizacji, skutkując nawet 3-krotnym spad-",
+              "kiem ilości wyemitowanych promieni na sekundę w wariancie Acceptance-driven. W ostatecz-",
+              "nym rozrachunku, statyczny Baseline zdominował warianty adaptacyjne we wszystkich testach,",
+              "osiągając najniższy błąd końcowy (np. FLIP = 0.543 w scenie Veach Ajar).",
+              "Uzyskane wyniki wskazują, że na masowo równoległych układach graficznych (SIMT) ko-",
+              "rzyści z poprawy próbkowania za pomocą klasycznej adaptacji PSS są całkowicie niwelowane",
+              "przez drastyczny spadek surowej przepustowości. Głównym ograniczeniem zaprezentowanych",
+              "wniosków jest zbadane, interaktywne okno czasowe (do 64 sekund), które silnie eksponuje",
+              "początkowy koszt fazy kalibracyjnej względem wielogodzinnych renderów asynchronicznych na",
+              "układach CPU."
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Keywords",
+            "pl": "Słowa kluczowe"
+          },
+          "body": {
+            "en": [
+              "- PSSMLT",
+              "- Metropolis Light Transport",
+              "- adaptive MCMC",
+              "- mutations",
+              "- photorealistic rendering"
+            ],
+            "pl": [
+              "- PSSMLT",
+              "- Metropolis Light Transport",
+              "- adaptive MCMC",
+              "- mutacje",
+              "- rendering fotorealistyczny"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "C++",
+        "Vulkan",
+        "PBR",
+        "PSSMLT",
+        "Rendering",
+        "Raytracing"
+      ]
+    }
+  ]
+}

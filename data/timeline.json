@@ -1,0 +1,103 @@
+{
+  "$schema": "../schemas/timeline.schema.json",
+  "_info": "Education and work experience → the \"Journey\" roadmap on the home page, sorted by date automatically. start / end: \"YYYY-MM\" (end empty or missing = present). Education only: specialization, thesis {title, project (id of a page in projects.json, usually \"listed\": false) or url}, grade (final grade). \"draft\": true = visible only on localhost (with a DRAFT label). \"hidden\": true hides an entry.",
+  "education": [
+    {
+      "start": "2021-10",
+      "end": "2025-02",
+      "title": {
+        "en": "Computer Science — B.Sc. Eng.",
+        "pl": "Informatyka Stosowana — inżynier"
+      },
+      "place": {
+        "en": "Lodz University of Technology",
+        "pl": "Politechnika Łódzka"
+      },
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "specialization": {
+        "en": "Computer Game and Simulation Technologies.",
+        "pl": "Technologie gier i symulacji komputerowych."
+      },
+      "thesis": {
+        "title": {
+          "en": "The mechanism of forgetting in neural networks.",
+          "pl": "Mechanizm zapominania w sieciach neuronowych."
+        },
+        "project": "thesis-engineer"
+      },
+      "grade": {
+        "en": "very good (5.0)",
+        "pl": "bardzo dobry (5,0)"
+      }
+    },
+    {
+      "start": "2025-03",
+      "end": "2026-10",
+      "title": {
+        "en": "Computer Science — M.Sc.",
+        "pl": "Informatyka Stosowana — magister"
+      },
+      "place": {
+        "en": "Lodz University of Technology",
+        "pl": "Politechnika Łódzka"
+      },
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "specialization": {
+        "en": "Game and Interactive Systems Technologies.",
+        "pl": "Technologie Gier i Systemów Interaktywnych."
+      },
+      "thesis": {
+        "title": {
+          "en": "Adaptive mutation strategies in Metropolis methods for photorealistic rendering.",
+          "pl": "Adaptacyjne strategie mutacji w metodach Metropolisa dla renderingu fotorealistycznego."
+        },
+        "project": "thesis-master"
+      },
+      "grade": {
+        "en": "very good (5.0)",
+        "pl": "bardzo dobry (5,0)"
+      }
+    }
+  ],
+  "work": [
+    {
+      "start": "2016-06",
+      "title": {
+        "en": "Indie game developer",
+        "pl": "Niezależny twórca gier"
+      },
+      "place": "MAIPA.INC",
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "description": {
+        "en": "My own label: 6+ released games, mostly Unity on Google Play — Marry Kiss & Kill passed 15k downloads.",
+        "pl": "Własna marka: ponad 6 wydanych gier, głównie Unity w Google Play — Marry Kiss & Kill przekroczyło 15 tys. pobrań."
+      }
+    },
+    {
+      "start": "2024-10",
+      "end": "2025-02",
+      "title": {
+        "en": "Junior programmer (Trainee)",
+        "pl": "Młodszy programista (Praktykant)"
+      },
+      "place": "Artnet Artur Opanowski",
+      "location": {
+        "en": "Olecko, Poland",
+        "pl": "Olecko, Polska"
+      },
+      "description": {
+        "en": "Programming a character on Tibia engine.",
+        "pl": "Programowanie postaci na silniku Tibii."
+      }
+    }
+  ]
+}

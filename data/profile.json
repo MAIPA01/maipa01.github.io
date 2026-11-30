@@ -1,0 +1,369 @@
+{
+  "$schema": "../schemas/profile.schema.json",
+  "_info": "Personal content. Any text can be a plain string (same in every language) or an object like {\"en\": \"...\", \"pl\": \"...\"}. Interface texts (menu, buttons, section titles) are in data/i18n/<language>.json.",
+  "name": "Patryk Antosik",
+  "brand": "MAIPA",
+  "roles": {
+    "en": [
+      "Game Developer",
+      "Game Engine Programmer",
+      "Graphics Programmer",
+      "3D Artist"
+    ],
+    "pl": [
+      "Programista gier",
+      "Twórca silników gier",
+      "Programista grafiki",
+      "Grafik 3D"
+    ]
+  },
+  "tagline": {
+    "en": "I build games, my own game & rendering engines, and the 3D models that live inside them.",
+    "pl": "Tworzę gry, własne silniki gier i renderery oraz modele 3D, które w nich żyją."
+  },
+  "about": {
+    "paragraphs": [
+      {
+        "en": "I'm Patryk — a programmer who has been making games since 2017, when my first title was published under the MAIPA.INC label.",
+        "pl": "Jestem Patryk — programista, który robi gry od 2017 roku, kiedy pod szyldem MAIPA.INC wyszedł mój pierwszy tytuł."
+      },
+      {
+        "en": "Today I write my own game engines and renderers from scratch, ship games in Unity and Unreal Engine, and model and render 3D assets — like the car you can see all over this page.",
+        "pl": "Dziś piszę od zera własne silniki gier i renderery, wydaję gry w Unity i Unreal Engine, a także modeluję i renderuję obiekty 3D — jak auto, które widzisz na całej tej stronie."
+      }
+    ],
+    "avatar": "images/characters/maipa-senpai/pose-1.webp",
+    "avatarAlt": {
+      "en": "MAIPA-Senpai — my VRoid Studio avatar",
+      "pl": "MAIPA-Senpai — mój awatar z VRoid Studio"
+    },
+    "avatarCaption": {
+      "en": "MAIPA-Senpai · made in VRoid Studio",
+      "pl": "MAIPA-Senpai · stworzony w VRoid Studio"
+    }
+  },
+  "stats": [
+    {
+      "value": "2017",
+      "label": {
+        "en": "first published game",
+        "pl": "pierwsza wydana gra"
+      }
+    },
+    {
+      "value": "15k+",
+      "label": {
+        "en": "downloads of Marry Kiss & Kill",
+        "pl": "pobrań Marry Kiss & Kill"
+      }
+    },
+    {
+      "value": "16+",
+      "label": {
+        "en": "released games",
+        "pl": "wydanych gier"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "icon": "gamepad",
+      "title": {
+        "en": "Games",
+        "pl": "Gry"
+      },
+      "text": {
+        "en": "Gameplay programming and full game production — from prototype to store release.",
+        "pl": "Programowanie rozgrywki i pełna produkcja gier — od prototypu do wydania w sklepie."
+      },
+      "tags": [
+        "Unity",
+        "Unreal Engine",
+        "C#",
+        "C++",
+        "Unreal Blueprints"
+      ]
+    },
+    {
+      "icon": "engine",
+      "title": {
+        "en": "Game engines",
+        "pl": "Silniki gier"
+      },
+      "text": {
+        "en": "My own engines written from scratch: architecture, ECS, tooling, physics and scripting.",
+        "pl": "Własne silniki pisane od zera: architektura, ECS, narzędzia, fizyka i skrypty."
+      },
+      "tags": [
+        "C++",
+        {
+          "en": "Engine architecture",
+          "pl": "Architektura silnika"
+        },
+        {
+          "en": "Tools",
+          "pl": "Narzędzia"
+        }
+      ]
+    },
+    {
+      "icon": "render",
+      "title": {
+        "en": "Rendering & graphics",
+        "pl": "Rendering i grafika"
+      },
+      "text": {
+        "en": "Custom renderers, real-time lighting and shaders — understanding every pixel on the screen.",
+        "pl": "Własne renderery, oświetlenie w czasie rzeczywistym i shadery — rozumiem każdy piksel na ekranie."
+      },
+      "tags": [
+        "OpenGL",
+        "Vulkan",
+        "Shaders",
+        "GLSL"
+      ]
+    },
+    {
+      "icon": "cube",
+      "title": {
+        "en": "3D modeling",
+        "pl": "Modelowanie 3D"
+      },
+      "text": {
+        "en": "Hard-surface models, materials and final renders — plus characters made in VRoid Studio.",
+        "pl": "Modele hard-surface, materiały i finalne rendery — a do tego postacie tworzone w VRoid Studio."
+      },
+      "tags": [
+        "Blender",
+        "VRoid Studio",
+        "Rendering"
+      ]
+    }
+  ],
+  "toolbox": [
+    {
+      "icon": "code",
+      "title": {
+        "en": "Programming languages",
+        "pl": "Języki programowania"
+      },
+      "items": [
+        {
+          "name": "C++",
+          "note": "17 / 20 / 23"
+        },
+        {
+          "name": "C",
+          "note": "11 / 23"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "GLSL"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "CUDA"
+        },
+        {
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "icon": "engine",
+      "title": {
+        "en": "Engines & graphics APIs",
+        "pl": "Silniki i API graficzne"
+      },
+      "items": [
+        {
+          "name": "Unity"
+        },
+        {
+          "name": "Unreal Engine",
+          "note": "C++ / Blueprints"
+        },
+        {
+          "name": "OpenGL"
+        },
+        {
+          "name": "Vulkan"
+        },
+        {
+          "name": "Processing"
+        },
+        {
+          "name": "SDL2"
+        }
+      ]
+    },
+    {
+      "icon": "wrench",
+      "title": {
+        "en": "IDEs & build tools",
+        "pl": "IDE i narzędzia budowania"
+      },
+      "items": [
+        {
+          "name": "Visual Studio Code"
+        },
+        {
+          "name": "Visual Studio",
+          "note": "2019 / 2020 / 2022 / 2026"
+        },
+        {
+          "name": "CLion"
+        },
+        {
+          "name": "CMake"
+        }
+      ]
+    },
+    {
+      "icon": "branch",
+      "title": {
+        "en": "Version control",
+        "pl": "Kontrola wersji"
+      },
+      "items": [
+        {
+          "name": "Git"
+        },
+        {
+          "name": "GitHub"
+        }
+      ]
+    },
+    {
+      "icon": "brush",
+      "title": {
+        "en": "3D & pixel art",
+        "pl": "3D i pixel art"
+      },
+      "items": [
+        {
+          "name": "Blender"
+        },
+        {
+          "name": "VRoid Studio"
+        },
+        {
+          "name": "Aseprite"
+        },
+        {
+          "name": "Pixel Composer"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Polish",
+        "pl": "Polski"
+      },
+      "level": "native"
+    },
+    {
+      "name": {
+        "en": "English",
+        "pl": "Angielski"
+      },
+      "level": "B2",
+      "label": {
+        "en": "Upper-Intermediate",
+        "pl": "Zaawansowany"
+      }
+    }
+  ],
+  "hobbies": [
+    {
+      "id": "folk-dance",
+      "icon": "music",
+      "accent": "folk",
+      "title": {
+        "en": "Folk dance",
+        "pl": "Taniec ludowy"
+      },
+      "text": {
+        "en": "I dance in the Poltex folk song and dance ensemble — traditional costumes, dances from all over Poland and lots of energy on stage.",
+        "pl": "Tańczę w zespole ludowym pieśni i tańca Poltex — tradycyjne stroje, tańce z różnych regionów Polski i mnóstwo energii na scenie."
+      }
+    },
+    {
+      "id": "game-jams",
+      "icon": "gamepad",
+      "title": {
+        "en": "Game jams",
+        "pl": "Game jamy"
+      },
+      "text": {
+        "en": "48 hours, one theme, a team and many ideas — Global Game Jam and Komiks Game Jam.",
+        "pl": "48 godzin, jeden temat, zespół i dużo pomysłów — Global Game Jam i Komiks Game Jam."
+      }
+    },
+    {
+      "id": "pixel-art",
+      "icon": "brush",
+      "title": "Pixel Art",
+      "text": {
+        "en": "Every sprite in this page's play mode — characters, cars, coins — was drawn by me in Aseprite.",
+        "pl": "Każdy sprite w trybie gry tej strony — postacie, auta, monety — narysowałem sam w Aseprite."
+      }
+    },
+    {
+      "id": "3d",
+      "icon": "cube",
+      "title": {
+        "en": "3D Models",
+        "pl": "Modele 3D"
+      },
+      "text": {
+        "en": "Every model on this page was made by me in Blender or VRoid Studio.",
+        "pl": "Każdy model na tej stronie został zrobiony przezmnie w Blenderze lub w VRoid Studio."
+      }
+    },
+    {
+      "id": "garden",
+      "icon": "heart",
+      "title": {
+        "en": "Gardening",
+        "pl": "Ogrodnictwo"
+      },
+      "text": {
+        "en": "I like working in garden.",
+        "pl": "Lubię pracować w ogrodzie."
+      }
+    },
+    {
+      "id": "cooking",
+      "icon": "heart",
+      "title": {
+        "en": "Cooking",
+        "pl": "Gotowanie"
+      },
+      "text": {
+        "en": "I like cooking and trying new dishes.",
+        "pl": "Lubię gotować i próbować nowych potraw."
+      }
+    }
+  ],
+  "copyright": {
+    "holder": "Patryk Antosik",
+    "since": 2016,
+    "notice": {
+      "en": "All rights reserved. 3D models, renders, characters and all pixel art (play-mode characters, cars, coins, obstacles) are my own work — please don't reuse them without permission.",
+      "pl": "Wszelkie prawa zastrzeżone. Modele 3D, rendery, postacie i cały pixel art (postacie z trybu gry, auta, monety, przeszkody) to moja praca — nie wykorzystuj ich bez zgody."
+    }
+  }
+}
