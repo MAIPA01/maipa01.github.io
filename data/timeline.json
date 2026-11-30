@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/timeline.schema.json",
-  "_info": "Education and work experience → the \"Journey\" roadmap on the home page, sorted by date automatically. start / end: \"YYYY-MM\" (end empty or missing = present). grade: final grade (degrees). \"draft\": true = visible only on localhost (with a DRAFT label) — fill in the real data and remove it. \"hidden\": true hides an entry.",
+  "_info": "Education and work experience → the \"Journey\" roadmap on the home page, sorted by date automatically. start / end: \"YYYY-MM\" (end empty or missing = present). Education only: specialization, thesis {title, project (id of a page in projects.json, usually \"listed\": false) or url}, grade (final grade). \"draft\": true = visible only on localhost (with a DRAFT label). \"hidden\": true hides an entry.",
   "education": [
     {
       "start": "2021-10",
@@ -18,8 +18,19 @@
         "pl": "Łódź, Polska"
       },
       "description": {
-        "en": "Game development track: team game projects (ZTGK), my own engine and renderer in C++/OpenGL.",
-        "pl": "Ścieżka tworzenia gier: zespołowe projekty gier (ZTGK), własny silnik i renderer w C++/OpenGL."
+        "en": "Team game projects (ZTGK), my own engine and renderer in C++/OpenGL.",
+        "pl": "Zespołowe projekty gier (ZTGK), własny silnik i renderer w C++/OpenGL."
+      },
+      "specialization": {
+        "en": "Computer Game and Simulation Technologies.",
+        "pl": "Technologie gier i symulacji komputerowych."
+      },
+      "thesis": {
+        "title": {
+          "en": "The mechanism of forgetting in neural networks.",
+          "pl": "Mechanizm zapominania w sieciach neuronowych."
+        },
+        "project": "thesis-engineer"
       },
       "grade": {
         "en": "very good (5.0)",
@@ -42,8 +53,19 @@
         "pl": "Łódź, Polska"
       },
       "description": {
-        "en": "Master's studies — graphics, rendering and game engines.",
-        "pl": "Studia magisterskie — grafika, rendering i silniki gier."
+        "en": "Team game projects (ZTGK), UI and Rendering Engine.",
+        "pl": "Zespołowe projekty gier (ZTGK), UI i Silnik Renderujący."
+      },
+      "specialization": {
+        "en": "Game and Interactive Systems Technologies.",
+        "pl": "Technologie Gier i Systemów Interaktywnych."
+      },
+      "thesis": {
+        "title": {
+          "en": "Adaptive mutation strategies in Metropolis methods for photorealistic rendering.",
+          "pl": "Adaptacyjne strategie mutacji w metodach Metropolisa dla renderingu fotorealistycznego."
+        },
+        "project": "thesis-master"
       },
       "grade": {
         "en": "very good (5.0)",

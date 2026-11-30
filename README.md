@@ -59,6 +59,9 @@ W tablicy pojedyncze przejście do nowej linii to spacja (ten sam akapit), pusta
 a linia zakończona dwiema spacjami albo `\` wymusza złamanie wiersza.
 
 ## Projekty (`data/projects.json`)
+`"listed": false` — strona projektu działa (`project.html?id=…`), ale projektu nie ma w żadnej liście ani w grze (np. strona pracy dyplomowej).
+`"draft": true` — projekt widać tylko lokalnie.
+
 Jeden wpis = karta na stronie głównej + własna podstrona `project.html?id=...`.
 
 ```jsonc
@@ -196,11 +199,22 @@ Co realnie pomaga (od najskuteczniejszego):
 - **Narzędzia** (`profile.json` → `toolbox`): grupy z ikoną (`code`, `engine`, `wrench`, `branch`, `brush`…) i listą `items`
   (`name` + opcjonalny `note`, np. wersja języka).
 - **Droga** (`data/timeline.json`): `education` i `work` — każdy wpis: `start` / `end` (`"RRRR-MM"`, brak `end` = obecnie),
-  `title`, `place`, `location`, `description`, `url`, a dla studiów `grade` (ocena końcowa). Strona sama układa wszystko
-  po dacie na jednej drodze: edukacja po lewej, praca po prawej (na telefonie jedna kolumna).
+  `title`, `place`, `location`, `description`, `url`, a dla studiów także `specialization` (specjalizacja), `grade` (ocena końcowa)
+  i `thesis` (praca dyplomowa). Strona sama układa wszystko po dacie na jednej drodze: edukacja po lewej, praca po prawej
+  (na telefonie jedna kolumna).
+  ```jsonc
+  "specialization": { "en": "Game development", "pl": "Tworzenie gier" },
+  "thesis": {
+    "title": { "en": "…", "pl": "…" },   // temat pracy
+    "project": "thesis-bsc"             // strona z opisem i zdjęciami = zwykły projekt w data/projects.json…
+    // "url": "https://…"               // …albo zewnętrzny link (PDF, repozytorium)
+  }
+  ```
+  Strona pracy to zwykły projekt (opis, sekcje, galeria, wideo, linki) z `"listed": false` — wtedy nie ma go w siatce projektów,
+  w modelach 3D ani w poziomach gry, a przycisk „wróć” prowadzi do sekcji „Droga”. Przykład: `thesis-bsc` (szkic, widoczny tylko lokalnie).
 - **Poza kodem** (`profile.json` → `languages`, `hobbies`): język + poziom (`A1`…`C2` albo `native`) + opcjonalny opis poziomu;
   hobby: `id`, `icon`, `title`, `text`, `accent: "folk"` (pasy jak na stroju łowickim). `id` hobby można użyć w easter eggu.
-- **Stopka** (`profile.json` → `copyright`): rok od którego, właściciel, notka „wszelkie prawa zastrzeżone” i informacja, że pixel art jest Twój.
+- **Stopka** (`profile.json` → `copyright`): rok od którego (`since`), właściciel i `notice` — jedna notka pod © (prawa autorskie, pixel art).
 
 ## Postacie
 - **Karty** w sekcji „Postacie”: `data/characters.json` — `images` (pozy), `description`, `tags`, `links`, `model` (`.vrm`, `.glb` lub ich `.obf`).
@@ -240,6 +254,7 @@ Strona jest poziomem: górne krawędzie elementów to platformy, a **boki strony
 | **G** | **garaż** (tuning auta za monety) |
 | R | bez wyzwania (i po wygranym wyzwaniu): na górę strony · w trakcie wyzwania: od nowa · w grze autem: od nowa |
 | **N** | **następny poziom** (gdy ten jest ukończony) — od razu, bez startu wyzwania |
+| **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
 | Esc | zamyka garaż / wybór postaci, poza tym wyjście z trybu gry |
 
 **Tryb swobodny** (po P): chodzisz po stronie, monet nie ma.
@@ -321,8 +336,6 @@ Każda postać ma jeden poziomy pasek klatek 17×17 (`assets/game/characters/<id
 
 Aseprite: **File → Export Sprite Sheet → Sheet type: Horizontal Strip**, bez paddingu. Inny układ/rozmiar ustawisz w `data/game.json` → `player`
 (albo per postać w `data/game.json` → `characters`). Auto: `assets/game/car/` (opis wyżej), moneta: `assets/game/coin/coin.png`.
-`python tools/placeholder-sprites.py` tworzy placeholdery **tylko brakujących** plików (teraz: gwiazdka za rampę i ludowe koła) —
-Twoich sprite'ów nigdy nie nadpisuje.
 
 ## Podgląd lokalny
 Nie otwieraj plików dwuklikiem (przeglądarka blokuje JSON z dysku). W folderze repo:
@@ -354,7 +367,7 @@ js/vendor/              model-viewer, three.js + three-vrm (bez CDN)
 data/                   TREŚĆ
 assets/game/            sprite'y gry (postacie, moneta, auto: car/bodies, wheels, obstacles, upgrades)
 schemas/                schematy JSON (podpowiedzi w VS Code)
-tools/                  optimize-images.py, obfuscate-model.py, validate-data.py, placeholder-sprites.py
+tools/                  optimize-images.py, obfuscate-model.py, validate-data.py
 ```
 
 **Nowa strona:** skopiuj np. `team.html`, podmień `css/pages/…css` i `js/pages/…js`; w JS:

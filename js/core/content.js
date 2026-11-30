@@ -40,7 +40,9 @@ export const teamById = (id) => (site.data?.teams?.teams || []).find((x) => x.id
 export function projectMembers(p) {
   return (p.team?.members || []).map((m) => ({ person: personById(m.person) || { id: m.person, name: m.person }, role: m.role })).filter((m) => m.person);
 }
-export const projectsOfTeam = (teamId) => (site.data?.projects?.projects || []).filter((p) => visible(p) && p.team?.id === teamId);
+/** projects with "listed": false have a page but are not listed anywhere (e.g. a thesis page) */
+export const listed = (p) => visible(p) && p.listed !== false;
+export const projectsOfTeam = (teamId) => (site.data?.projects?.projects || []).filter((p) => listed(p) && p.team?.id === teamId);
 export function personLink(person, cls = '') {
   const url = (person.links || []).find((l) => l.url)?.url || person.url;
   return url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${txt(person.name)}</a>` : `<span class="${cls}">${txt(person.name)}</span>`;
@@ -98,10 +100,10 @@ export function projectCardHTML(p, { reveal = true } = {}) {
 /** Order of projects on the home page (featured first, then JSON order). */
 export function homeProjectOrder(data = site.data) {
   const cats = data.projects.categories || [];
-  const shown = (p) => visible(p) && cats.find((c) => c.id === p.category)?.showInProjects !== false;
+  const shown = (p) => listed(p) && cats.find((c) => c.id === p.category)?.showInProjects !== false;
   const list = (data.projects.projects || []).map((p, i) => ({ p, i }));
   const grid = list.filter(({ p }) => shown(p)).sort((a, b) => (!!b.p.featured - !!a.p.featured) || a.i - b.i).map(({ p }) => p);
-  const models = list.filter(({ p }) => visible(p) && p.category === 'model').map(({ p }) => p);
+  const models = list.filter(({ p }) => listed(p) && p.category === 'model').map(({ p }) => p);
   return { grid, models };
 }
 

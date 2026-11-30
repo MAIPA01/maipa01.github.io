@@ -72,7 +72,7 @@ export function renderFooter(cfg) {
   if (c) {
     const year = new Date().getFullYear();
     $('.footer-copy .year').textContent = c.since && c.since < year ? `${c.since}–${year}` : year;
-    $('.footer-rights').innerHTML = [c.notice, c.pixelArt].filter(Boolean).map((x) => `<span>${txt(x)}</span>`).join(' ');
+    $('.footer-rights').innerHTML = c.notice ? txt(c.notice) : '';
   }
 }
 

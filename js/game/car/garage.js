@@ -27,6 +27,7 @@ export function installGarage(G) {
     G.menu = 'garage';
     G.releaseAll();
     index = 0;
+    ui.garage.innerHTML = '';
     if (G.hasCar()) render(); else renderNoCar();
     ui.garage.hidden = false;
   };
@@ -50,6 +51,7 @@ export function installGarage(G) {
 
   function render() {
     const tx = G.T(), p = G.progress(), items = G.shopItems(), eq = G.carEquip();
+    const scrollTop = ui.garage.querySelector('.game-garage-box')?.scrollTop || 0;   // keep the view after buying / equipping
     const total = items.filter((i) => !i.part.unlock).reduce((a, i) => a + i.price, 0);
     const row = (it, i) => {
       const own = !it.secret && G.partOwned(it.kind, it.part, p);
@@ -81,6 +83,7 @@ export function installGarage(G) {
       G.paintCarPreview(cv, body, wheels);
     });
     ui.garage.querySelectorAll('.game-garage-item').forEach((b) => b.addEventListener('click', () => { index = +b.dataset.i; buyOrEquip(); }));
+    ui.garage.querySelector('.game-garage-box').scrollTop = scrollTop;
   }
 
   function buyOrEquip() {

@@ -43,5 +43,5 @@
 - Przeszkody (`assets/game/car/obstacles/`): pachołek 8×10, dwa pachołki 20×10, barierka 18×9, opony 10×14,
   dron 2 klatki 16×8 (pasek 32×8), rampa 24×10 (wznosi się w prawo).
 - Ikony tuningu 16×16 (`assets/game/car/upgrades/`).
-- Do podmiany na Twoje: gwiazdka za rampę `car/bonus/star/star.png` (4 klatki 10×10) i ludowe koła `car/wheels/folk/folk.png` (4 klatki 8×8).
+- Gwiazdka za rampę `car/bonus/star/star.png` (4 klatki 10×10), ludowe koła `car/wheels/folk/folk.png` (4 klatki 8×8).
 - Moneta 8×8 (4 klatki).

@@ -27,7 +27,12 @@ export function installHud(G) {
       const time = hud.querySelector('.hud-time');
       if (time) time.textContent = `${tx.time} ${fmtTime(G.run.time)}`;
     } else if (G.mode === 'car') {
-      if (full) hud.innerHTML = `${carIcon}<span class="hud-score"></span><span class="hud-sep"></span><span class="hud-best">${escapeHTML(tx.best)} ${store.get('maipa-car-best', 0)}</span>`;
+      // shields left in this run: the tuning icon, crossed out when used
+      const shieldIcon = G.carParts.upgrades.find((u) => u.effect?.shields)?.icon;
+      const total = G.car?.fx?.shields || 0, left = G.car?.shields || 0;
+      const shields = total && shieldIcon ? `<span class="hud-sep"></span><span class="hud-shields">${Array.from({ length: total }, (_, i) =>
+        `<img src="${escapeHTML(shieldIcon)}" alt="" class="${i < left ? '' : 'used'}">`).join('')}</span>` : '';
+      if (full) hud.innerHTML = `${carIcon}<span class="hud-score"></span><span class="hud-sep"></span><span class="hud-best">${escapeHTML(tx.best)} ${store.get('maipa-car-best', 0)}</span>${shields}`;
       const sc = hud.querySelector('.hud-score');
       if (sc) sc.textContent = `${tx.score} ${G.carScore()}`;
     } else if (full) {

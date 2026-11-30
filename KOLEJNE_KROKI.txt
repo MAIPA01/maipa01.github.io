@@ -1,7 +1,1 @@
-- dodaj w timeline możliwość wpisania tematu pracy dyplomowej i przekierowanie do strony z pracą dyplomową gdzie będę mógł ją szerzej opisać i dodać jakieś zdjęcia. Oczywiście jest to opcjonalne
-- dodaj w timeline education by specjalizacja i temat pracy dyplomowej były jako oddzielne pola od description
-- By po wyborze myszką rodzaju koła itp nie resetował widoku grażu.
-- By pod H w play mode można było wyświetlić pomoc tą samą co jak się zaczyna grać lub w aucie pomoc w sterowaniu.
-- Usuń generowanie placeholderów do game assetów bo nie jest to potrzebne skoro sam rysuje. Jeśli będzie potrzebny rysunek placeholderowy to pewnie sam mi go wygenerujesz.
-- Co robi klucz ("pixelArt") w profile.json w sekcji copyright i czy jest on potrzebny? Jeśli nie to go usuń a treść przenieś do "notice"
-- Lepszy sposób pokazania dodatkowej ochrony auta.
+- Specjalizacja jest mało wyróżniająca sie i przez to mało widoczna. Zlewa się z description. Wydaje mi się że powinna się znajdować pomiędzy miejscem a tytułem.

@@ -24,6 +24,7 @@
 .game-touch button.small { height: 40px; font-size: 11px; background: rgba(20,20,20,.88); }
 .game-touch button.jump { background: rgba(255,255,255,.9); color: #111; }
 .game-touch button:active, .game-touch button.down { filter: brightness(.7); }
+.game-touch button.help { position: fixed; top: calc(var(--nav-h) + 10px); right: 62px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 .game-touch button.quit { position: fixed; top: calc(var(--nav-h) + 10px); right: 12px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 body.play-mode .game-touch.enabled { display: flex; }
 body.play-mode .play-label::after { content: " ■"; }
@@ -90,3 +91,8 @@ body.play-mode .game-locked .card-link { cursor: not-allowed; }
 .game-garage-empty canvas { width: 128px; height: 64px; image-rendering: pixelated; display: block; margin: 0 auto 16px; }
 .game-garage-item.secret { opacity: .55; }
 .game-garage-item.secret canvas, .game-garage-item.secret img { filter: brightness(0); }
+
+/* shields left in the car game */
+.hud-shields { display: inline-flex; gap: 4px; }
+.hud-shields img { width: 16px; height: 16px; image-rendering: pixelated; }
+.hud-shields img.used { opacity: .25; filter: grayscale(1); }

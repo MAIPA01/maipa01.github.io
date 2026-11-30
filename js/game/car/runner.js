@@ -60,7 +60,7 @@ export function installCarRunner(G) {
     cg.fx = G.carEffects();
     Object.assign(cg, {
       vy: 0, ground: true, jumps: 0, speed: CAR.speed, dist: 0, bonus: 0, obstacles: [], stars: [], texts: [], nextIn: 1.2,
-      over: false, inv: 0, shields: cg.fx.shields, tilt: 0, bounce: 0, ramp: null,
+      over: false, inv: 0, shields: cg.fx.shields, flash: 0, tilt: 0, bounce: 0, ramp: null,
     });
     G.layoutCarGame();
     cg.oy = groundY();
@@ -167,7 +167,7 @@ export function installCarRunner(G) {
     cg.speed = Math.min(CAR.maxSpeed, cg.speed + CAR.speedUp * dt);
     const step = cg.speed * dt;
     cg.dist += step; cg.wheel += step; cg.scroll = (cg.scroll + step) % 64;
-    cg.inv -= dt; cg.bounce -= dt;
+    cg.inv -= dt; cg.bounce -= dt; cg.flash -= dt;
 
     // jumping / falling (↓ = slam down)
     if (!cg.ground) {
@@ -233,11 +233,61 @@ export function installCarRunner(G) {
       if (!hit || cg.inv > 0) continue;
       if (cg.shields > 0) {
         cg.shields -= 1; cg.inv = 1.2; o.x = -9999;
-        G.burst(b.x + b.w, b.y + b.h / 2, 16, '#6fc3ff'); G.blip(200, 0.2, 'square', 0.5);
+        shieldPop();
         continue;
       }
       crash();
       return;
+    }
+  }
+
+  /* ---------- shield (tuning "effect": { "shields": n }) ---------- */
+  const SHIELD = ['#bfe9ff', '#6fc3ff', '#2f8fd8'];
+  /** ellipse around the whole car (page px) */
+  const shieldShape = () => {
+    const { minX, minY, maxX } = cg.L.bounds;
+    const pad = 3 * cg.L.bs;
+    const top = cg.oy + minY - pad, bottom = cg.oy + cg.L.contactY + cg.L.bs;   // the bubble sits on the road
+    return { cx: cg.ox + (minX + maxX) / 2, cy: (top + bottom) / 2, rx: (maxX - minX) / 2 + pad, ry: (bottom - top) / 2 };
+  };
+  /** the bubble bursts into pixels, the car blinks for a moment */
+  function shieldPop() {
+    const sh = shieldShape(), s = cg.L.bs;
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      G.particles.push({
+        car: true, x: sh.cx + Math.cos(a) * sh.rx, y: sh.cy + Math.sin(a) * sh.ry, vx: Math.cos(a) * 260 - cg.speed * 0.3, vy: Math.sin(a) * 200 - 60,
+        g: 300, life: 0.6, max: 0.6, fade: true, s, c: SHIELD[i % 3],
+      });
+    }
+    cg.flash = 0.25;
+    cg.texts.push({ x: sh.cx, y: sh.cy - sh.ry - 6, text: G.T().shieldHit || 'SHIELD!', life: 1, color: '#6fc3ff' });
+    G.blip(900, 0.08, 'square', 0.5); setTimeout(() => G.blip(300, 0.2, 'sawtooth', 0.5), 70);
+    G.updateHud(true);
+  }
+  /** a pixel bubble: dotted outline with a light running around it + a faint glow inside */
+  function drawShield(ox, oy) {
+    const sh = shieldShape(), s = cg.L.bs;
+    const cx = sh.cx - ox, cy = sh.cy - oy;
+    const pulse = 1 + Math.sin(G.t * 6) * 0.03;
+    const rx = sh.rx * pulse, ry = sh.ry * pulse;
+    ctx.globalAlpha = 0.1 + (cg.flash > 0 ? 0.3 : 0);
+    ctx.fillStyle = '#6fc3ff';
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    const steps = Math.max(24, Math.round((Math.PI * (rx + ry)) / (s * 1.5)));
+    const light = (G.t * 1.4) % 1;                       // highlight running around the bubble
+    for (let i = 0; i < steps; i++) {
+      const f = i / steps, a = f * Math.PI * 2;
+      const d = Math.min(Math.abs(f - light), 1 - Math.abs(f - light));
+      ctx.globalAlpha = d < 0.08 ? 1 : 0.55;
+      ctx.fillStyle = d < 0.08 ? '#ffffff' : SHIELD[i % 2 ? 1 : 2];
+      ctx.fillRect(Math.round((cx + Math.cos(a) * rx) / s) * s - s / 2, Math.round((cy + Math.sin(a) * ry) / s) * s - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    if (cg.shields > 1) {                                 // more than one shield left: a small number
+      ctx.font = '10px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#bfe9ff';
+      ctx.fillText(`x${cg.shields}`, Math.round(cx + rx), Math.round(cy - ry));
+      ctx.textAlign = 'start';
     }
   }
 
@@ -287,13 +337,12 @@ export function installCarRunner(G) {
       ...cg.parts, wheelPos: cg.wheel, tilt: cg.tilt, bodyDy: cg.bounce > 0 ? cg.L.bs : 0,
     });
     ctx.globalAlpha = 1;
-    if (cg.shields > 0) {
-      const b = box();
-      ctx.strokeStyle = 'rgba(111,195,255,.8)'; ctx.lineWidth = 2;
-      ctx.strokeRect(Math.round(b.x - ox) - 6, Math.round(b.y - oy) - 6, b.w + 12, b.h + 12);
+    if (cg.shields > 0 || cg.flash > 0) drawShield(ox, oy);
+    ctx.font = '12px "Press Start 2P", monospace'; ctx.textAlign = 'center';
+    for (const q of cg.texts) {
+      ctx.globalAlpha = Math.min(1, q.life * 2); ctx.fillStyle = q.color || '#ffd34d';
+      ctx.fillText(q.text, Math.round(q.x - ox), Math.round(q.y - oy));
     }
-    ctx.font = '12px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd34d';
-    for (const q of cg.texts) { ctx.globalAlpha = Math.min(1, q.life * 2); ctx.fillText(q.text, Math.round(q.x - ox), Math.round(q.y - oy)); }
     ctx.globalAlpha = 1; ctx.textAlign = 'start';
   };
 }

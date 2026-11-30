@@ -8,7 +8,7 @@
      web-build.js  games in an iframe (virtual resolution, keyboard focus)
    ========================================================= */
 import {
-  bootPage, $, esc, txt, tr, t, tf, icon, linksHTML, teamUrl, loadMarkdownFiles, mountModel,
+  bootPage, $, esc, txt, tr, t, tf, icon, visible, linksHTML, teamUrl, loadMarkdownFiles, mountModel,
   PROJECT_LAYOUTS, CATEGORY_ICONS, teamById, hydrateVideoCovers,
 } from '../core/index.js';
 import { BLOCKS, firstImage } from './project/blocks.js';
@@ -23,7 +23,7 @@ initEvents(() => state.project);
 
 function render(d) {
   const cfg = d.projects;
-  const p = (cfg.projects || []).find((x) => x.id === id && !x.hidden);
+  const p = (cfg.projects || []).find((x) => x.id === id && visible(x));
   // long texts can live in .md files: load them first, then render again
   if (p) {
     const team = p.team && teamById(p.team.id);
@@ -53,7 +53,10 @@ function render(d) {
 
   const layout = p.layout || PROJECT_LAYOUTS[p.category] || PROJECT_LAYOUTS.default;
   const blocks = layout.map((b) => BLOCKS[b]?.(p)).filter(Boolean).join('');
-  const back = p.category === 'model' ? ['index.html#models', t('project.backModels')] : ['index.html#projects', t('project.back')];
+  // a thesis page (linked from the Journey section) goes back there
+  const isThesis = (d.timeline?.education || []).some((e) => e.thesis?.project === p.id);
+  const back = isThesis ? ['index.html#journey', t('project.backJourney')]
+    : p.category === 'model' ? ['index.html#models', t('project.backModels')] : ['index.html#projects', t('project.back')];
   const iconSrc = p.icon || p.image;
 
   main.innerHTML = `

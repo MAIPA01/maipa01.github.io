@@ -150,6 +150,14 @@
         "hidden": {
           "$ref": "common.schema.json#/definitions/hidden"
         },
+        "draft": {
+          "type": "boolean",
+          "description": "true = projekt widać tylko lokalnie (localhost), z etykietą SZKIC."
+        },
+        "listed": {
+          "type": "boolean",
+          "description": "false = strona projektu istnieje (project.html?id=…), ale nie ma go w siatce projektów, modelach 3D ani w poziomach gry. Np. strona pracy dyplomowej podpięta w data/timeline.json → thesis.project."
+        },
         "featured": {
           "type": "boolean",
           "description": "Na początek listy + czerwony badge."

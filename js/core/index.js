@@ -25,7 +25,7 @@ export { site, loadJSON } from './site.js';
 export { bootPage } from './boot.js';
 export { initReveal, currentTheme } from './chrome.js';
 export {
-  LINK_ICONS, CATEGORY_ICONS, tagsHTML, linksHTML, personById, teamById, projectMembers, projectsOfTeam,
+  LINK_ICONS, CATEGORY_ICONS, tagsHTML, linksHTML, personById, teamById, projectMembers, projectsOfTeam, listed,
   personLink, teamLogoHTML, categoryOf, projectCardHTML, homeProjectOrder,
 } from './content.js';
 export { markdown, inlineMD, loadMarkdownFiles } from './markdown.js';

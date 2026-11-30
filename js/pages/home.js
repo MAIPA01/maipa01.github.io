@@ -89,12 +89,26 @@ function renderJourney(tl = {}) {
         <p class="tl-date"><time datetime="${esc(e.start)}">${esc(monthLabel(e.start))}</time> — ${e.end ? `<time datetime="${esc(e.end)}">${esc(monthLabel(e.end))}</time>` : `<span class="tl-now">${esc(t('sections.journey.present'))}</span>`}${draftBadge(e)}</p>
         <h3>${txt(e.title)}</h3>
         ${placeHTML || e.location ? `<p class="tl-place">${placeHTML}${e.location ? `<span class="tl-loc">${icon('pin')}${txt(e.location)}</span>` : ''}</p>` : ''}
+        ${e.specialization ? `<p class="tl-field"><span>${esc(t('sections.journey.specialization'))}</span>${txt(e.specialization)}</p>` : ''}
         ${e.description ? `<p class="tl-desc">${inlineMD(tr(e.description))}</p>` : ''}
+        ${thesisHTML(e.thesis)}
         ${e.grade ? `<p class="tl-grade"><span>${esc(t('sections.journey.grade'))}</span><b>${txt(e.grade)}</b></p>` : ''}
         <span class="tl-kind">${esc(t(`sections.journey.${e.kind}`))}</span>
       </article>
     </li>`;
   }).join('');
+}
+
+/** diploma thesis: topic + link to its own page (projects.json, usually "listed": false) or an external url */
+function thesisHTML(th) {
+  if (!th || !visible(th) || !th.title) return '';
+  const href = th.project ? projectUrl(th.project) : th.url;
+  const ext = !th.project && th.url;
+  return `<div class="tl-thesis${draftCls(th)}">
+    <span class="tl-thesis-label">${icon('school')}${esc(t('sections.journey.thesis'))}${draftBadge(th)}</span>
+    <p class="tl-thesis-title">„${txt(th.title)}”</p>
+    ${href ? `<a class="tl-thesis-link" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(t('sections.journey.thesisMore'))} →</a>` : ''}
+  </div>`;
 }
 
 /* ---------- Beyond code: languages + hobbies ---------- */
@@ -180,7 +194,7 @@ function applyFilter() {
 
 /* ---------- 3D models: project tiles ---------- */
 function renderModelTiles(cfg) {
-  const list = (cfg.projects || []).filter((p) => visible(p) && p.category === 'model');
+  const list = (cfg.projects || []).filter((p) => visible(p) && p.listed !== false && p.category === 'model');
   $('#models').hidden = !list.length;
   $('.band-2').hidden = !list.length;
   $('.nav-links a[href$="#models"]').hidden = !list.length;

@@ -75,7 +75,10 @@
       "work": "Experience",
       "present": "present",
       "grade": "Final grade",
-      "draft": "DRAFT — visible only locally"
+      "draft": "DRAFT — visible only locally",
+      "specialization": "Specialization",
+      "thesis": "Diploma thesis",
+      "thesisMore": "More about the thesis"
     },
     "beyond": {
       "title": "Beyond code",
@@ -123,8 +126,8 @@
     "pixelArtShort": "Pixel art by me"
   },
   "game": {
-    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · ESC quit",
-    "startTouch": "PLAY MODE — buttons below · T challenge · G garage · X quits",
+    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · H help · ESC quit",
+    "startTouch": "PLAY MODE — buttons below · T challenge · G garage · ? help · X quits",
     "open": "E: open",
     "collected": "coins",
     "won": "GG! All coins collected in {time}.",
@@ -140,8 +143,8 @@
     "back": "E: go back",
     "pickHere": "E: play as {name}",
     "toTop": "Back to the top!",
-    "hintFree": "T: challenge · G: garage",
-    "hintFreeNoLevel": "G: garage · no challenge on this page",
+    "hintFree": "T: challenge · G: garage · H: help",
+    "hintFreeNoLevel": "G: garage · no challenge on this page · H: help",
     "levelOpen": "level open",
     "levelDone": "level done",
     "levelLocked": "level locked",
@@ -155,7 +158,7 @@
     "reward": "+{coins} coins for the garage.",
     "unlocked": "Unlocked: {level}.",
     "carHint": "E: get in",
-    "carStart": "SPACE / ↑ jump · ↓ slam down under drones · R restart · E get out",
+    "carStart": "SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps + stars · R restart · E get out · H help",
     "carOver": "CRASH! Score: {score} · SPACE again · E get out",
     "score": "score",
     "garage": "GARAGE",
@@ -180,7 +183,8 @@
     "next": "N: next level → {level}",
     "nextNone": "This is the last level — the finale awaits!",
     "nextLocked": "Complete the challenge here first (T).",
-    "bonus": "+{points}"
+    "bonus": "+{points}",
+    "shieldHit": "SHIELD!"
   },
   "errors": {
     "load": "Couldn't load the data files. If you opened index.html straight from disk, run a local server instead: python -m http.server and open http://localhost:8000"
@@ -218,7 +222,8 @@
     "variant": "Version",
     "modelMissing": "This 3D model isn't available right now.",
     "related": "Related projects",
-    "playFocused": "Game has the keyboard — click outside to scroll the page"
+    "playFocused": "Game has the keyboard — click outside to scroll the page",
+    "backJourney": "Back to the journey"
   },
   "notFound": {
     "title": "Page not found",

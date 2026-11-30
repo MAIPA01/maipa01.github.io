@@ -225,10 +225,8 @@
           "type": "integer"
         },
         "notice": {
-          "$ref": "common.schema.json#/definitions/text"
-        },
-        "pixelArt": {
-          "$ref": "common.schema.json#/definitions/text"
+          "$ref": "common.schema.json#/definitions/text",
+          "description": "Notka pod © w stopce (prawa autorskie, pixel art itd.)."
         }
       }
     }

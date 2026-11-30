@@ -75,7 +75,10 @@
       "work": "Doświadczenie",
       "present": "obecnie",
       "grade": "Ocena końcowa",
-      "draft": "SZKIC — widoczny tylko lokalnie"
+      "draft": "SZKIC — widoczny tylko lokalnie",
+      "specialization": "Specjalizacja",
+      "thesis": "Praca dyplomowa",
+      "thesisMore": "Więcej o pracy"
     },
     "beyond": {
       "title": "Poza kodem",
@@ -123,8 +126,8 @@
     "pixelArtShort": "Pixel art: ja"
   },
   "game": {
-    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · ESC wyjście",
-    "startTouch": "TRYB GRY — przyciski na dole · T wyzwanie · G garaż · X wychodzi",
+    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · H pomoc · ESC wyjście",
+    "startTouch": "TRYB GRY — przyciski na dole · T wyzwanie · G garaż · ? pomoc · X wychodzi",
     "open": "E: otwórz",
     "collected": "monet",
     "won": "GG! Wszystkie monety zebrane w {time}.",
@@ -140,8 +143,8 @@
     "back": "E: wróć",
     "pickHere": "E: graj jako {name}",
     "toTop": "Z powrotem na górę!",
-    "hintFree": "T: wyzwanie · G: garaż",
-    "hintFreeNoLevel": "G: garaż · tu nie ma wyzwania",
+    "hintFree": "T: wyzwanie · G: garaż · H: pomoc",
+    "hintFreeNoLevel": "G: garaż · tu nie ma wyzwania · H: pomoc",
     "levelOpen": "poziom otwarty",
     "levelDone": "poziom ukończony",
     "levelLocked": "poziom zablokowany",
@@ -155,7 +158,7 @@
     "reward": "+{coins} monet do garażu.",
     "unlocked": "Odblokowano: {level}.",
     "carHint": "E: wsiądź",
-    "carStart": "SPACJA / ↑ skok · ↓ docisk pod dronami · R od nowa · E wysiądź",
+    "carStart": "SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki + gwiazdki · R od nowa · E wysiądź · H pomoc",
     "carOver": "KRAKSA! Wynik: {score} · SPACJA jeszcze raz · E wysiądź",
     "score": "wynik",
     "garage": "GARAŻ",
@@ -180,7 +183,8 @@
     "next": "N: następny poziom → {level}",
     "nextNone": "To ostatni poziom — czeka finał!",
     "nextLocked": "Najpierw ukończ tu wyzwanie (T).",
-    "bonus": "+{points}"
+    "bonus": "+{points}",
+    "shieldHit": "TARCZA!"
   },
   "errors": {
     "load": "Nie udało się wczytać plików z danymi. Jeśli otworzyłeś index.html bezpośrednio z dysku, uruchom lokalny serwer: python -m http.server i wejdź na http://localhost:8000"
@@ -218,7 +222,8 @@
     "variant": "Wersja",
     "modelMissing": "Ten model 3D jest teraz niedostępny.",
     "related": "Powiązane projekty",
-    "playFocused": "Gra ma klawiaturę — kliknij poza grą, aby przewijać stronę"
+    "playFocused": "Gra ma klawiaturę — kliknij poza grą, aby przewijać stronę",
+    "backJourney": "Wróć do drogi"
   },
   "notFound": {
     "title": "Nie znaleziono strony",

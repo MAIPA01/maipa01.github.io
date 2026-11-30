@@ -2758,6 +2758,183 @@
           ]
         }
       ]
+    },
+    {
+      "id": "thesis-engineer",
+      "title": {
+        "en": "Engineering thesis",
+        "pl": "Praca inżynierska"
+      },
+      "category": "app",
+      "listed": false,
+      "year": "2025",
+      "summary": {
+        "en": "The mechanism of forgetting in neural networks.",
+        "pl": "Mechanizm zapominania w sieciach neuronowych."
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Abstract",
+            "pl": "Streszczenie"
+          },
+          "body": {
+            "en": [
+              "This thesis addresses the optimization of a neural network using reinforcement learning methods,",
+              "based on an architecture structured as a directed acyclic graph (DAG). The analysis focuses on",
+              "applying this architecture to a simple task: clustering elements within a two-dimensional space.",
+              "During the learning process, the network weakens—or \"forgets\"—certain connections, while",
+              "strengthening—or \"consolidating\"—others. Experimental results indicate that, given the established",
+              "constraints, this approach to network architecture optimization does not perform satisfactorily",
+              "when clustering more complex data; however, it does provide a clear visualization and interpretation",
+              "of the mechanisms underlying the process of forgetting."
+            ],
+            "pl": [
+              "Praca dyplomowa porusza zagadnienie optymalizacji sieci neuronowej z wykorzystaniem metod",
+              "uczenia ze wzmocnieniem (ang. reinforcement learning), przy założeniu architektury opartej na",
+              "grafie acyklicznym skierowanym (DAG). Analiza koncentruje się na zastosowaniu tej architek-",
+              "tury w kontekście prostego zadania grupowania elementów w przestrzeni dwuwymiarowej. Sieć",
+              "podczas nauki będzie osłabiała niektóre połączenia (zapominała o nich), a inne wzmacniała",
+              "(utrwalała je). Na podstawie eksperymentów można stwierdzić, że przedstawione podejście do",
+              "optymalizacji architektury sieci, przy przyjętych ograniczeniach, nie radzi sobie zadowalająco z",
+              "grupowaniem bardziej złożonych danych, umożliwia jednak czytelną wizualizację i interpretację",
+              "w kwestii modelowania podstawowych mechanizmów zapominania."
+            ]
+          }
+        },
+        {
+          "title":{
+            "en": "Keywords",
+            "pl": "Słowa kluczowe"
+          },
+          "body": {
+            "en": [
+              "- artificial neural network optimization",
+              "- reinforcement learning",
+              "- directed acyclic graph",
+              "- element clustering",
+              "- two-dimensional space"
+            ],
+            "pl": [
+              "- optymalizacja sztucznej sieci neuronowej",
+              "- uczenie ze wzmocnieniem",
+              "- graf acykliczny skierowany",
+              "- grupowanie elementów",
+              "- przestrzeń dwuwymiarowa"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "Python",
+        "Reinforcement Learning",
+        "Neural Network"
+      ]
+    },
+    {
+      "id": "thesis-master",
+      "title": {
+        "en": "Master thesis",
+        "pl": "Praca magisterska"
+      },
+      "category": "app",
+      "listed": false,
+      "year": "2026",
+      "summary": {
+        "en": "Adaptive mutation strategies in Metropolis methods for photorealistic rendering.",
+        "pl": "Adaptacyjne strategie mutacji w metodach Metropolisa dla renderingu fotorealistycznego."
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "Abstract",
+            "pl": "Streszczenie"
+          },
+          "body": {
+            "en": [
+              "This work investigates the impact of adaptive mutation parameter control on the efficiency",
+              "of the Primary Sample Space Metropolis Light Transport (PSSMLT) algorithm, addressing",
+              "its extreme sensitivity to the optimal selection of step size.",
+              "Two strategies were developed: an \"Acceptance-driven\" approach, which utilizes the history of local", 
+              "proposal acceptance, and a \"Convergence-driven\" approach, which employs a signal",
+              "derived from the contribution variance to detect stagnation.",
+              "These strategies were compared against a baseline version of PSSMLT—using a fixed mutation",
+              "kernel—across four diverse scenes, featuring elements such as complex architectural visibility",
+              "and sparse caustic phenomena. Experiments were conducted using identical",
+              "time budgets (ranging from 1 to 64 seconds) and 20 independent random seeds,",
+              "implemented on a custom GPU-based engine (built using Vulkan). Convergence quality was evaluated using",
+              "MSE, RMSE, and HDR-FLIP metrics, while chain behavior was assessed via acceptance rates.",
+              "The results demonstrate that the \"Convergence-driven\" method achieves the highest",
+              "local acceptance rate (up to 81.8%). However, the complex analysis of chain history introduced",
+              "significant memory and synchronization overhead; in the \"Acceptance-driven\" variant,",
+              "this resulted in up to a threefold reduction in the number of rays cast per second.",
+              "Ultimately, the static baseline outperformed the adaptive variants in all tests,",
+              "achieving the lowest final error (e.g., FLIP = 0.543 in the \"Veach Ajar\" scene).",
+              "The results indicate that on massively parallel graphics architectures (SIMT),",
+              "any benefits gained from improved sampling via classical PSS adaptation are entirely",
+              "negated by a drastic drop in raw throughput. A key limitation of these findings is",
+              "the specific interactive timeframe examined (up to 64 seconds), which disproportionately highlights",
+              "the initial cost of the calibration phase—a factor that would be less significant",
+              "in the context of the multi-hour, asynchronous renders typically performed on CPUs."
+            ],
+            "pl": [
+              "W pracy zbadano wpływ adaptacyjnego sterowania parametrami mutacji na efektywność al-",
+              "gorytmu Primary Sample Space Metropolis Light Transport (PSSMLT), adresując problem jego",
+              "skrajnej wrażliwości na optymalny dobór skali kroku. Opracowano dwie sprzętowe strategie:",
+              "Acceptance-driven, wykorzystującą historię lokalnej akceptacji propozycji, oraz Convergence-",
+              "driven, wykorzystującą sprzętowy sygnał rozbieżności wkładu do detekcji stagnacji.",
+              "Strategie porównano z bazowym wariantem PSSMLT o stałym jądrze mutacji (Baseline) na",
+              "4 zróżnicowanych scenach, reprezentujących m.in. skomplikowaną widoczność architektoniczną",
+              "oraz rzadkie zjawiska kaustyczne. Eksperymenty przeprowadzono dla jednakowych budżetów",
+              "czasowych (equal-time, od 1 do 64 s) przy użyciu 20 niezależnych ziaren losowości na autorskim",
+              "silniku GPU (Vulkan). Jakość zbieżności oceniano za pomocą miar MSE, RMSE i HDR-FLIP,",
+              "a zachowanie łańcuchów weryfikowano poprzez współczynnik akceptacji.",
+              "Wyniki udowadniają, że metoda Convergence-driven zapewnia najwyższy współczynnik ak-",
+              "ceptacji lokalnej (do 81,8%). Niemniej, skomplikowana analiza historii łańcucha wygenerowała",
+              "drastyczne koszty narzutu pamięciowego i synchronizacji, skutkując nawet 3-krotnym spad-",
+              "kiem ilości wyemitowanych promieni na sekundę w wariancie Acceptance-driven. W ostatecz-",
+              "nym rozrachunku, statyczny Baseline zdominował warianty adaptacyjne we wszystkich testach,",
+              "osiągając najniższy błąd końcowy (np. FLIP = 0.543 w scenie Veach Ajar).",
+              "Uzyskane wyniki wskazują, że na masowo równoległych układach graficznych (SIMT) ko-",
+              "rzyści z poprawy próbkowania za pomocą klasycznej adaptacji PSS są całkowicie niwelowane",
+              "przez drastyczny spadek surowej przepustowości. Głównym ograniczeniem zaprezentowanych",
+              "wniosków jest zbadane, interaktywne okno czasowe (do 64 sekund), które silnie eksponuje",
+              "początkowy koszt fazy kalibracyjnej względem wielogodzinnych renderów asynchronicznych na",
+              "układach CPU."
+            ]
+          }
+        },
+        {
+          "title":{
+            "en": "Keywords",
+            "pl": "Słowa kluczowe"
+          },
+          "body": {
+            "en": [
+              "- PSSMLT",
+              "- Metropolis Light Transport",
+              "- adaptive MCMC",
+              "- mutations",
+              "- photorealistic rendering"
+            ],
+            "pl": [
+              "- PSSMLT",
+              "- Metropolis Light Transport",
+              "- adaptive MCMC",
+              "- mutacje",
+              "- rendering fotorealistyczny"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "C++",
+        "Vulkan",
+        "PBR",
+        "PSSMLT",
+        "Rendering",
+        "Raytracing"
+      ]
     }
   ]
 }

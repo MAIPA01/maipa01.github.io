@@ -9,7 +9,7 @@ const KEY = {
   ' ': 'jump', z: 'jump', Z: 'jump', k: 'jump', K: 'jump',
   e: 'act', E: 'act', Enter: 'act', f: 'wave', F: 'wave', c: 'pick', C: 'pick',
   r: 'restart', R: 'restart', t: 'challenge', T: 'challenge', g: 'garage', G: 'garage', Escape: 'quit',
-  n: 'next', N: 'next',
+  n: 'next', N: 'next', h: 'help', H: 'help',
 };
 
 export function installInput(G) {
@@ -20,6 +20,7 @@ export function installInput(G) {
     if (G.menu === 'picker') { G.pickerKey(k); return; }
     if (G.menu === 'garage') { G.garageKey(k); return; }
     if (k === 'quit') { G.stop(); return; }
+    if (k === 'help') { G.toggleHelp(); return; }
     if (k in input) { input[k] = true; if (k !== 'down') G.markRun(); }
     if (G.mode === 'car') { G.carPress(k); return; }
 

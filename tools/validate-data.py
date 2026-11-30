@@ -63,6 +63,12 @@ for kind, key in (('bodies', 'sprite'), ('wheels', 'sprite'), ('upgrades', 'icon
         missing(it.get(key), f'game: car.{kind} {it["id"]}')
         if it.get('unlock') and it['unlock'] not in eggs: errors += 1; print(f'game: car.{kind} {it["id"]} → unknown easter egg "{it["unlock"]}"')
         if not it.get('unlock'): total += it.get('price', 0)
+# timeline: thesis pages must exist
+pids = {x['id'] for x in data['projects']['projects']}
+for e in data['timeline'].get('education', []):
+    th = e.get('thesis') or {}
+    if th.get('project') and th['project'] not in pids:
+        errors += 1; print(f'timeline: thesis → unknown project "{th["project"]}" in projects.json')
 print(f'info: everything in the garage costs {total} coins together (fixed prices)')
 print('OK — no problems found' if not errors else f'\n{errors} problem(s)')
 sys.exit(1 if errors else 0)

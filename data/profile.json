@@ -308,7 +308,7 @@
         "pl": "Game jamy"
       },
       "text": {
-        "en": "48 hours, one theme, a team and and many ideas — Global Game Jam and Komiks Game Jam.",
+        "en": "48 hours, one theme, a team and many ideas — Global Game Jam and Komiks Game Jam.",
         "pl": "48 godzin, jeden temat, zespół i dużo pomysłów — Global Game Jam i Komiks Game Jam."
       }
     },
@@ -362,12 +362,8 @@
     "holder": "Patryk Antosik",
     "since": 2016,
     "notice": {
-      "en": "All rights reserved. 3D models, renders, characters and pixel art on this page are my own work — please don't reuse them without permission.",
-      "pl": "Wszelkie prawa zastrzeżone. Modele 3D, rendery, postacie i pixel art na tej stronie to moja praca — nie wykorzystuj ich bez zgody."
-    },
-    "pixelArt": {
-      "en": "All pixel art (play-mode characters, cars, coins, obstacles) was drawn by me.",
-      "pl": "Cały pixel art (postacie z trybu gry, auta, monety, przeszkody) narysowałem sam."
+      "en": "All rights reserved. 3D models, renders, characters and all pixel art (play-mode characters, cars, coins, obstacles) are my own work — please don't reuse them without permission.",
+      "pl": "Wszelkie prawa zastrzeżone. Modele 3D, rendery, postacie i cały pixel art (postacie z trybu gry, auta, monety, przeszkody) to moja praca — nie wykorzystuj ich bez zgody."
     }
   }
 }

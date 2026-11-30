@@ -22,7 +22,7 @@ export function installUI(G) {
       <button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
     <div class="pad pad-right"><button class="small" data-k="act">E</button><button class="small" data-k="wave">F</button><button class="small" data-k="next">N</button>
       <button data-k="down" aria-label="Down">▼</button><button data-k="up" aria-label="Up">▲</button><button class="jump" data-k="jump" aria-label="Jump">A</button></div>
-    <button data-k="quit" class="quit" aria-label="Quit">X</button>`);
+    <button data-k="quit" class="quit" aria-label="Quit">X</button><button data-k="help" class="help" aria-label="Help">?</button>`);
   ui.picker = el('div', 'game-picker');
   ui.garage = el('div', 'game-garage');
   ui.isTouch = matchMedia('(pointer: coarse)').matches;
@@ -33,11 +33,22 @@ export function installUI(G) {
   let toastLeft = 0;
   G.showToast = (msg, secs = 3) => {
     if (!msg) return;
+    helpOpen = false;
     ui.toast.textContent = msg;
     ui.toast.classList.remove('hide');
     toastLeft = secs;
   };
-  G.hideToast = () => { ui.toast.classList.add('hide'); toastLeft = 0; };
+  G.hideToast = () => { ui.toast.classList.add('hide'); toastLeft = 0; helpOpen = false; };
+
+  /** H: the controls for the current mode (the same text as when the game starts) — H again hides it */
+  let helpOpen = false;
+  G.toggleHelp = () => {
+    if (helpOpen && !ui.toast.classList.contains('hide')) { G.hideToast(); return; }
+    const tx = G.T();
+    const text = G.mode === 'car' ? tx.carStart : ui.isTouch ? tx.startTouch : tx.start;
+    G.showToast(text, 12);
+    helpOpen = true;
+  };
   /** called every frame by the main loop (also while menus are open) */
   G.tickToast = (dt) => { if (toastLeft > 0 && toastLeft !== Infinity && (toastLeft -= dt) <= 0) G.hideToast(); };
 

@@ -42,9 +42,39 @@
           "location": {
             "$ref": "common.schema.json#/definitions/text"
           },
+          "specialization": {
+            "$ref": "common.schema.json#/definitions/text",
+            "description": "Specjalizacja (tylko edukacja) — osobna linia pod tytułem."
+          },
           "description": {
             "$ref": "common.schema.json#/definitions/text",
             "description": "Krótki opis (Markdown w linii)."
+          },
+          "thesis": {
+            "type": "object",
+            "description": "Praca dyplomowa (opcjonalnie).",
+            "additionalProperties": false,
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "$ref": "common.schema.json#/definitions/text",
+                "description": "Temat pracy."
+              },
+              "project": {
+                "type": "string",
+                "description": "Id projektu w data/projects.json ze stroną o pracy (opis, zdjęcia, linki). Zwykle z \"listed\": false."
+              },
+              "url": {
+                "type": "string",
+                "description": "Albo zewnętrzny link (PDF, repozytorium)."
+              },
+              "draft": {
+                "type": "boolean",
+                "description": "true = widoczne tylko lokalnie."
+              }
+            }
           },
           "grade": {
             "$ref": "common.schema.json#/definitions/text",
