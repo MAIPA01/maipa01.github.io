@@ -3,7 +3,7 @@
    Which blocks appear and in what order: PROJECT_LAYOUTS in js/core/levels.js
    (per category) or "layout" in the project's JSON.
    ========================================================= */
-import { $, esc, txt, tr, t, tf, icon, visible, markdown, projectVideos } from '../../core/index.js';
+import { esc, txt, tr, t, tf, icon, visible, markdown, projectVideos, galleryItems } from '../../core/index.js';
 
 /** Gallery items of the rendered project (used by the lightbox in events.js). */
 export const galleryState = { items: [] };
@@ -54,7 +54,7 @@ export const BLOCKS = {
     }).join('')}</div>`);
   },
   gallery(p) {
-    const items = (p.gallery || []).filter((g) => visible(g) && (g.src || (g.variants || []).length));
+    const items = galleryItems(p);
     galleryState.items = items;
     if (!items.length) return '';
     const title = tr(p.galleryTitle) || t(p.category === 'game' ? 'project.screenshots' : p.category === 'model' ? 'project.renders' : 'project.gallery');

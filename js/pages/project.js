@@ -8,7 +8,7 @@
      web-build.js  games in an iframe (virtual resolution, keyboard focus)
    ========================================================= */
 import {
-  bootPage, $, esc, txt, tr, t, tf, icon, visible, linksHTML, teamUrl, loadMarkdownFiles, mountModel,
+  bootPage, $, esc, txt, tr, t, tf, icon, visible, teamUrl, loadMarkdownFiles, mountModel, heroHTML, notFoundHTML,
   PROJECT_LAYOUTS, CATEGORY_ICONS, teamById, hydrateVideoCovers,
 } from '../core/index.js';
 import { BLOCKS, firstImage } from './project/blocks.js';
@@ -31,19 +31,7 @@ function render(d) {
   }
   const main = $('#main');
   state.viewer?.destroy(); state.viewer = null;
-  if (!p) {
-    document.title = `${t('project.notFound')} — MAIPA`;
-    main.innerHTML = `
-      <section class="pp-missing container">
-        <div class="nf-card reveal">
-          <p class="pixel-label">404</p>
-          <h1 class="title">${esc(t('project.notFound'))}</h1>
-          <p>${esc(t('project.notFoundText'))}</p>
-          <a class="btn-pixel btn-pixel-lg pp-back" href="index.html#projects">${esc(t('project.back'))}</a>
-        </div>
-      </section>`;
-    return;
-  }
+  if (!p) { main.innerHTML = notFoundHTML(t('project.notFound'), t('project.notFoundText')); return; }
   state.project = p;
   const cat = (cfg.categories || []).find((c) => c.id === p.category);
   const title = tr(p.title);
@@ -59,25 +47,12 @@ function render(d) {
     : p.category === 'model' ? ['index.html#models', t('project.backModels')] : ['index.html#projects', t('project.back')];
   const iconSrc = p.icon || p.image;
 
-  main.innerHTML = `
-    <header class="pp-hero${p.banner ? ' has-banner' : ''}" ${p.banner ? `style="--banner:url('${esc(new URL(p.banner, location.href).href)}')"` : ''}>
-      <div class="container pp-hero-inner">
-        <a class="pp-back" href="${back[0]}">${icon('back')}<span>${esc(back[1])}</span></a>
-        <div class="pp-head">
-          ${iconSrc ? `<img class="pp-icon" src="${esc(iconSrc)}" alt="">` : p.banner ? '' : `<div class="pp-icon pp-icon-placeholder">${icon((cat && cat.icon) || CATEGORY_ICONS[p.category] || 'cube')}</div>`}
-          <div class="pp-titles">
-            <div class="pp-badges">
-              ${cat ? `<span class="badge">${txt(cat.label)}</span>` : ''}
-              ${p.year ? `<span class="badge badge-ghost">${txt(p.year)}</span>` : ''}
-              ${teamBadge(p)}
-            </div>
-            <h1 class="pp-title">${esc(title)}</h1>
-            ${p.summary ? `<p class="pp-summary">${txt(p.summary)}</p>` : ''}
-          </div>
-        </div>
-        ${linksHTML(p.links, { cls: 'project-links pp-links' })}
-      </div>
-    </header>
+  main.innerHTML = `${heroHTML({
+    banner: p.banner, back,
+    media: iconSrc ? `<img class="pp-icon" src="${esc(iconSrc)}" alt="">` : p.banner ? '' : `<div class="pp-icon pp-icon-placeholder">${icon((cat && cat.icon) || CATEGORY_ICONS[p.category] || 'cube')}</div>`,
+    badges: `${cat ? `<span class="badge">${txt(cat.label)}</span>` : ''}${p.year ? `<span class="badge badge-ghost">${txt(p.year)}</span>` : ''}${teamBadge(p)}`,
+    title, summary: p.summary, links: p.links,
+  })}
     <div class="container pp-layout">
       <div class="pp-main">${blocks}</div>
       <aside class="pp-side">${sideHTML(p, cat)}</aside>

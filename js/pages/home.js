@@ -2,7 +2,7 @@
    MAIPA portfolio — home page. Everything comes from /data/*.json.
    ========================================================= */
 import {
-  bootPage, $, $$, esc, txt, tr, t, icon, visible, draftCls, tagsHTML, linksHTML, projectUrl,
+  bootPage, $, $$, esc, txt, tr, t, icon, visible, draftCls, newTab, tagsHTML, linksHTML, projectUrl,
   openLightbox, mountModel, playableCharacters, projectCardHTML, homeProjectOrder, inlineMD, currentLanguage,
 } from '../core/index.js';
 const home = { filter: '*', typeToken: 0, characters: [], viewers: new Map() };
@@ -16,7 +16,7 @@ function render(d) {
   renderJourney(d.timeline);
   renderBeyond(d.profile);
   renderProjects(d.projects);
-  renderModelTiles(d.projects);
+  renderModelTiles();
   renderCharacters(d.characters);
   renderSocials(d.socials);
 }
@@ -81,7 +81,7 @@ function renderJourney(tl = {}) {
     `<span class="legend-item legend-${k}"><i></i>${icon(k === 'education' ? 'school' : 'work')}${esc(t(`sections.journey.${k}`))}</span>`).join('');
   $('.roadmap').innerHTML = items.map((e) => {
     const place = tr(e.place);
-    const placeHTML = place ? (e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(place)}</a>` : esc(place)) : '';
+    const placeHTML = place ? (e.url ? `<a href="${esc(e.url)}" ${newTab(e.url)}>${esc(place)}</a>` : esc(place)) : '';
     return `
     <li class="tl-item tl-${e.kind}${e.end ? '' : ' tl-current'}${draftCls(e)}">
       <span class="tl-dot" aria-hidden="true">${icon(e.kind === 'education' ? 'school' : 'work')}</span>
@@ -193,11 +193,10 @@ function applyFilter() {
 }
 
 /* ---------- 3D models: project tiles ---------- */
-function renderModelTiles(cfg) {
-  const list = (cfg.projects || []).filter((p) => visible(p) && p.listed !== false && p.category === 'model');
-  $('#models').hidden = !list.length;
+function renderModelTiles() {
+  const list = homeProjectOrder().models;
+  showSection('models', list.length);
   $('.band-2').hidden = !list.length;
-  $('.nav-links a[href$="#models"]').hidden = !list.length;
   $('.models-grid').innerHTML = list.map((p) => {
     const img = p.banner || p.gallery?.[0]?.src || p.gallery?.[0]?.variants?.[0]?.src || p.icon || '';
     const variants = p.model?.variants?.filter((v) => !v.hidden) || [];
@@ -222,8 +221,7 @@ function renderModelTiles(cfg) {
 /* ---------- Characters ---------- */
 function renderCharacters(cfg) {
   const list = ((cfg && cfg.characters) || []).filter((c) => visible(c) && (c.images || []).length);
-  $('#characters').hidden = !list.length;
-  $('.nav-links a[href$="#characters"]').hidden = !list.length;
+  showSection('characters', list.length);
   home.characters = list;
   home.viewers.forEach((v) => v.destroy()); home.viewers.clear();
   // pixel-art version of the character (data/game.json → characters, "character": "<card id>")
@@ -270,9 +268,8 @@ function setPose(card, i) {
 /* ---------- Socials ---------- */
 function renderSocials(cfg) {
   const list = (cfg.socials || []).filter((s) => visible(s) && s.url);
-  const attrs = (s) => (s.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"');
   $('.socials').innerHTML = list.map((s) => `
-    <a class="social-link reveal" href="${esc(s.url)}" ${attrs(s)}>
+    <a class="social-link reveal" href="${esc(s.url)}" ${newTab(s.url)}>
       ${icon(s.icon)}
       <span><span class="social-label">${txt(s.label)}</span>${s.handle ? `<span class="social-handle">${txt(s.handle)}</span>` : ''}</span>
     </a>`).join('');

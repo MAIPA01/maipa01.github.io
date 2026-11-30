@@ -37,7 +37,6 @@ export function initEvents(getProject) {
       $$('.variant-btn', item).forEach((b) => b.setAttribute('aria-pressed', String(b === vb)));
       return;
     }
-    // gallery: lightbox with the currently selected variants
     // gallery → lightbox. Every variant is its own slide, so ← → goes through
     // Textured → Wireframe of one render first, then on to the next render.
     const open = e.target.closest('.pp-gallery-open');

@@ -5,20 +5,13 @@
    Characters with "unlock": "<easter egg>" are black silhouettes "???"
    in the picker until that easter egg is found.
    ========================================================= */
-import { loadImageOrNull, store, escapeHTML } from './util.js';
+import { cachedImage, spriteInfo, paintFrame, store, escapeHTML } from './util.js';
 
 export function installCharacters(G) {
   const { S, PL, ui, player } = G;
   /** [{ id, name, sprite, frameWidth?, …, locked }] — from js/core/play.js */
   const characters = () => (G.opts.characters ? G.opts.characters() : []);
-  const spriteCache = new Map();
-  const spriteFor = (c) => {
-    if (!c) return Promise.resolve(null);
-    if (!spriteCache.has(c.sprite)) spriteCache.set(c.sprite, loadImageOrNull(c.sprite));
-    return spriteCache.get(c.sprite);
-  };
-  const frameOf = (c) => ({ fw: c?.frameWidth || PL.frameWidth || 16, fh: c?.frameHeight || PL.frameHeight || 16 });
-  const animsOf = (c) => ({ ...(PL.animations || { idle: { frames: [0], fps: 1 } }), ...(c?.animations || {}) });
+  const spriteFor = (c) => (c ? cachedImage(c.sprite) : Promise.resolve(null));
   G.characters = characters;
   G.look = null;           // { img, fw, fh, hb, anims } of the current character
   G.charId = store.get('maipa-char');
@@ -27,12 +20,8 @@ export function installCharacters(G) {
     const list = characters().filter((x) => !x.locked);
     const c = list.find((x) => x.id === id) || list.find((x) => x.id === G.cfg.defaultCharacter) || list[0];
     const img = await spriteFor(c);
-    const { fw, fh } = frameOf(c);
-    G.look = {
-      img, fw, fh,
-      hb: { x: 0, y: 0, w: fw, h: fh, ...(PL.hitbox || {}), ...(c?.hitbox || {}) },
-      anims: animsOf(c),
-    };
+    const { fw, fh, anims } = spriteInfo(c, PL);
+    G.look = { img, fw, fh, anims, hb: { x: 0, y: 0, w: fw, h: fh, ...(PL.hitbox || {}), ...(c?.hitbox || {}) } };
     const oldBottom = player.y + player.h;
     player.w = G.look.hb.w * S; player.h = G.look.hb.h * S;
     player.y = oldBottom - player.h;
@@ -92,20 +81,9 @@ export function installCharacters(G) {
       const c = list[i];
       spriteFor(c).then((img) => {
         if (!img) return;
-        const { fw, fh } = frameOf(c);
-        const anims = animsOf(c);
-        const anim = (i === pickIndex && !c.locked && anims.wave) || anims.idle || { frames: [0], fps: 2 };
-        const fr = anim.frames[Math.floor(pickTimer * (anim.fps || 2)) % anim.frames.length];
-        const cols = Math.max(1, Math.floor(img.width / fw));
-        cv.width = fw; cv.height = fh;
-        const g = cv.getContext('2d');
-        g.imageSmoothingEnabled = false;
-        g.drawImage(img, (fr % cols) * fw, Math.floor(fr / cols) * fh, fw, fh, 0, 0, fw, fh);
-        if (c.locked) {
-          g.globalCompositeOperation = 'source-in';
-          g.fillStyle = '#000'; g.fillRect(0, 0, fw, fh);
-          g.globalCompositeOperation = 'source-over';
-        }
+        const { fw, fh, anims } = spriteInfo(c, PL);
+        const anim = (i === pickIndex && !c.locked && anims.wave) || anims.idle;
+        paintFrame(cv, img, anim.frames[Math.floor(pickTimer * (anim.fps || 2)) % anim.frames.length], fw, fh, c.locked);
       });
     });
   };

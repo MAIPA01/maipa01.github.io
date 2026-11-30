@@ -1,7 +1,6 @@
 /* =========================================================
    Lightbox (images) and video modal (YouTube / Vimeo).
    ========================================================= */
-/* ---------- Dialogs ---------- */
 /* The lightbox fills the whole screen, so the arrows and the close button stay in the same
    place for every picture, whatever its size. Click on the dark area closes it. */
 .lightbox {

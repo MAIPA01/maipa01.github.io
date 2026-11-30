@@ -90,8 +90,7 @@
 .character-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .3s var(--ease), box-shadow .3s; }
 .character-card:hover, .character-card.game-hover { transform: translateY(-6px); box-shadow: 0 20px 40px var(--shadow); }
 .character-stage { position: relative; aspect-ratio: 3 / 4; overflow: hidden;
-  background: linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%) 0 0 / 24px 24px,
-              linear-gradient(45deg, #151515 25%, #101010 25%, #101010 75%, #151515 75%) 12px 12px / 24px 24px; }
+  background: var(--checker); }
 .character-stage::before { content: ""; position: absolute; left: 14%; right: 14%; top: 16%; bottom: 0; background: var(--red);
   clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% 100%, 0 100%); }
 .character-img { position: absolute; inset: 0; cursor: zoom-in; display: block; width: 100%; }
@@ -120,20 +119,6 @@
 .social-link:hover .icon { fill: var(--red); }
 .social-label { display: block; color: var(--text-strong); font-weight: 700; font-size: 16px; line-height: 1.2; }
 .social-handle { display: block; font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
-
-@media (max-width: 1000px) {
-  .skills { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-avatar img { max-height: 380px; }
-}
-@media (max-width: 520px) {
-  .skills { grid-template-columns: 1fr; }
-  .hero-name::before, .hero-name::after { width: 24px; }
-  .social-link { flex: 1 1 100%; }
-  .models-grid { grid-template-columns: 1fr; }
-}
 
 /* =========================================================
    Toolbox (data/profile.json → toolbox)
@@ -203,23 +188,10 @@
 .tl-grade b { font-family: var(--font-pixel); font-size: 9px; font-weight: 400; color: #111; background: #ffd34d; padding: 5px 7px; }
 .tl-kind { display: none; }
 
-@media (max-width: 800px) {
-  .roadmap::before, .roadmap::after { left: 22px; }
-  .tl-item { grid-template-columns: 44px 1fr; gap: 0 16px; }
-  .tl-dot { grid-column: 1; }
-  .tl-education .tl-card, .tl-work .tl-card { grid-column: 2; text-align: left; }
-  .tl-education .tl-place { justify-content: flex-start; }
-  .tl-education .tl-card { border-right: 1px solid #2a2a2e; border-left: 3px solid var(--red); }
-  .tl-education .tl-card::after { left: -9px; right: auto; border: 0; border-left: 3px solid var(--red); border-bottom: 1px solid #2a2a2e; }
-  .tl-education + .tl-work, .tl-work + .tl-education { margin-top: 0; }
-  .tl-kind { display: inline-block; position: absolute; top: 10px; right: 10px; font-family: var(--font-pixel); font-size: 7px; color: #777; }
-}
-
 /* =========================================================
    Beyond code: languages + hobbies
    ========================================================= */
 .beyond-grid { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 34px; align-items: start; }
-.beyond-col[hidden] { display: none; }
 .beyond-grid:has(.beyond-col[hidden]) { grid-template-columns: 1fr; }
 .beyond-title { font-family: var(--font-pixel); font-size: 11px; color: var(--red-bright); margin-bottom: 18px; font-weight: 400; }
 .langs { display: grid; gap: 14px; }
@@ -249,10 +221,6 @@
 .tool.is-draft { outline-width: 1px; outline-offset: 1px; }
 .tool .draft-badge { margin-left: 2px; }
 
-@media (max-width: 900px) {
-  .beyond-grid { grid-template-columns: 1fr; }
-}
-
 /* specialization + diploma thesis (education entries) */
 .tl-spec { margin: 6px 0 12px; }
 .tl-spec-label { display: inline-block; font-family: var(--font-pixel); font-size: 7px; line-height: 1.6; color: #fff; background: var(--red); padding: 4px 7px; text-transform: uppercase; box-shadow: inset 0 -2px 0 var(--red-dark); }
@@ -265,4 +233,31 @@
 .tl-thesis-link:hover { background: var(--red-bright); }
 .tl-thesis.is-draft { outline: 2px dashed #ffb300; outline-offset: 2px; }
 .tl-education .tl-thesis-label { justify-content: flex-end; }
-@media (max-width: 800px) { .tl-education .tl-thesis-label { justify-content: flex-start; } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .skills { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-avatar img { max-height: 380px; }
+  .beyond-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .roadmap::before, .roadmap::after { left: 22px; }
+  .tl-item { grid-template-columns: 44px 1fr; gap: 0 16px; }
+  .tl-dot { grid-column: 1; }
+  .tl-education .tl-card, .tl-work .tl-card { grid-column: 2; text-align: left; }
+  .tl-education .tl-place { justify-content: flex-start; }
+  .tl-education .tl-card { border-right: 1px solid #2a2a2e; border-left: 3px solid var(--red); }
+  .tl-education .tl-card::after { left: -9px; right: auto; border: 0; border-left: 3px solid var(--red); border-bottom: 1px solid #2a2a2e; }
+  .tl-education + .tl-work, .tl-work + .tl-education { margin-top: 0; }
+  .tl-kind { display: inline-block; position: absolute; top: 10px; right: 10px; font-family: var(--font-pixel); font-size: 7px; color: #777; }
+  .tl-education .tl-thesis-label { justify-content: flex-start; }
+}
+@media (max-width: 520px) {
+  .skills { grid-template-columns: 1fr; }
+  .hero-name::before, .hero-name::after { width: 24px; }
+  .social-link { flex: 1 1 100%; }
+  .models-grid { grid-template-columns: 1fr; }
+}

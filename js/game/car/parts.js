@@ -24,13 +24,15 @@ export async function installCarParts(G) {
     upgrades,
     bonus: bonusImg ? { ...CAR.bonus, img: bonusImg } : null,
   };
+  /** pixel scale of a car part: its own "pixelScale" → car.pixelScale → global pixelScale */
+  G.scaleOf = (part) => part?.pixelScale || CAR.pixelScale || S;
   G.carReady = () => CAR.enabled && G.carParts.bodies.length > 0;
   /** the car is yours after finding the car easter egg */
   G.hasCar = () => G.carReady() && G.eggs().some((e) => e.action === 'car-game' && G.eggFound(e.id));
 
   /* ---------- owning / equipping ---------- */
-  const available = (it) => G.isUnlockedBy(it);                       // not hidden behind an easter egg
-  G.partOwned = (kind, it, p = G.progress()) => available(it) && (!it.price || !!it.unlock || p.owned.includes(`${kind}:${it.id}`));
+  /** free, unlocked by an easter egg, or bought */
+  G.partOwned = (kind, it, p = G.progress()) => G.isUnlockedBy(it) && (!it.price || !!it.unlock || p.owned.includes(`${kind}:${it.id}`));
   const pick = (list, kind, id) => {
     const p = G.progress();
     return list.find((i) => i.id === id && G.partOwned(kind, i, p)) || list.find((i) => !i.price && !i.unlock) || list[0];
@@ -76,8 +78,7 @@ export async function installCarParts(G) {
    * All values in page px, relative to the top-left corner of the body sprite ("origin").
    */
   G.carLayout = (body, wheels) => {
-    const bs = body?.pixelScale || CAR.pixelScale || S;
-    const ws = wheels?.pixelScale || CAR.pixelScale || S;
+    const bs = G.scaleOf(body), ws = G.scaleOf(wheels);
     const frames = body?.frames || 1;
     const fw = body?.size?.w || (body?.img ? body.img.width / frames : 32);
     const fh = body?.size?.h || (body?.img ? body.img.height : 16);

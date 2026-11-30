@@ -1,7 +1,6 @@
 /* =========================================================
    Buttons: .btn (outline) and .btn-pixel (pixel-art red button) + the mini sprite in PLAY.
    ========================================================= */
-/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 14px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;

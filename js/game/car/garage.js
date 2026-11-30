@@ -6,7 +6,7 @@
    - parts with "unlock": "<easter egg>" are secret ("???") until that
      egg is found — then they are yours for free
    ========================================================= */
-import { escapeHTML, fill } from '../util.js';
+import { escapeHTML, fill, blackout } from '../util.js';
 
 export function installGarage(G) {
   const { ui } = G;
@@ -43,8 +43,7 @@ export function installGarage(G) {
     const cv = ui.garage.querySelector('canvas');
     const { body, wheels } = G.carEquip();
     G.paintCarPreview(cv, body, wheels);
-    const c = cv.getContext('2d');
-    c.globalCompositeOperation = 'source-in'; c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
+    blackout(cv.getContext('2d'), cv.width, cv.height);
   }
 
   const isEquipped = (it, eq) => (it.kind === 'body' && eq.body?.id === it.part.id) || (it.kind === 'wheels' && eq.wheels?.id === it.part.id);

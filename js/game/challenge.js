@@ -4,7 +4,7 @@
    coins for the garage and the next level unlocked. When the last
    level is done the finale page (finale.html) is unlocked.
    ========================================================= */
-import { fill, fmtTime, store } from './util.js';
+import { fill, fmtTime, overlaps, store } from './util.js';
 
 export function installChallenge(G) {
   const { run, player, S } = G;
@@ -65,7 +65,7 @@ export function installChallenge(G) {
     for (const c of G.coins) {
       if (c.taken || !c.alive) continue;
       const cy = c.y + Math.sin(G.t * 3 + c.phase) * 4;
-      if (player.x < c.x + cw && player.x + player.w > c.x && player.y < cy + ch && player.y + player.h > cy) {
+      if (overlaps(player, { x: c.x, y: cy, w: cw, h: ch })) {
         c.taken = true; G.markRun();
         G.coinSound();
         G.burst(c.x + cw / 2, cy + ch / 2, 10);

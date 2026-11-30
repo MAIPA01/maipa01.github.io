@@ -3,103 +3,54 @@
   "$id": "game.schema.json",
   "title": "MAIPA portfolio — tryb gry (data/game.json)",
   "type": "object",
-  "properties": {
-    "$schema": {
-      "type": "string"
-    },
-    "_info": {
-      "type": "string"
-    },
-    "enabled": {
-      "type": "boolean",
-      "description": "false = wyłącz tryb gry i przycisk GRAJ."
-    },
-    "sound": {
-      "type": "boolean"
-    },
-    "pixelScale": {
-      "type": "number",
-      "description": "Powiększenie pikseli sprite'ów (4 = 16 px → 64 px)."
-    },
-    "defaultCharacter": {
+  "definitions": {
+    "unlock": {
       "type": "string",
-      "description": "Id postaci z \"characters\"."
+      "description": "Id easter egga z \"easterEggs\": do jego znalezienia przedmiot/postać jest zablokowany (czarny / ???), potem darmowy."
     },
+    "price": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Cena w monetach (stała — nie zmienia się po dodaniu projektów). 0 = darmowe od początku."
+    },
+    "pixelScale": {"type": "number", "description": "Nadpisuje pixelScale tylko dla tego elementu."},
+    "hitbox": {
+      "type": "object",
+      "description": "Prostokąt kolizji w pikselach sprite'a.",
+      "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "w": {"type": "number"}, "h": {"type": "number"}},
+      "additionalProperties": false
+    },
+    "animation": {"type": "object", "properties": {"frames": {"type": "array", "items": {"type": "integer"}}, "fps": {"type": "number"}}},
+    "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+  },
+  "properties": {
+    "$schema": {"type": "string"},
+    "_info": {"type": "string"},
+    "enabled": {"type": "boolean", "description": "false = wyłącz tryb gry i przycisk GRAJ."},
+    "sound": {"type": "boolean"},
+    "pixelScale": {"type": "number", "description": "Powiększenie pikseli sprite'ów (4 = 16 px → 64 px)."},
+    "defaultCharacter": {"type": "string", "description": "Id postaci z \"characters\"."},
     "characters": {
       "type": "array",
       "description": "Grywalne postacie (wybór klawiszem C).",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "sprite"
-        ],
+        "required": ["id", "sprite"],
         "additionalProperties": false,
         "properties": {
-          "id": {
-            "type": "string"
-          },
+          "id": {"type": "string"},
           "name": {
             "$ref": "common.schema.json#/definitions/text",
             "description": "Nazwa; bez niej — nazwa z data/characters.json (pole \"character\")."
           },
-          "character": {
-            "type": "string",
-            "description": "Id karty w data/characters.json (np. model VRM). E na tej karcie wybiera tę postać."
-          },
-          "sprite": {
-            "type": "string",
-            "description": "Poziomy pasek klatek (układ: \"player\")."
-          },
-          "frameWidth": {
-            "type": "number"
-          },
-          "frameHeight": {
-            "type": "number"
-          },
-          "hitbox": {
-            "type": "object",
-            "description": "Prostokąt kolizji w pikselach sprite'a.",
-            "properties": {
-              "x": {
-                "type": "number"
-              },
-              "y": {
-                "type": "number"
-              },
-              "w": {
-                "type": "number"
-              },
-              "h": {
-                "type": "number"
-              }
-            },
-            "additionalProperties": false
-          },
-          "animations": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object",
-              "properties": {
-                "frames": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer"
-                  }
-                },
-                "fps": {
-                  "type": "number"
-                }
-              }
-            }
-          },
-          "unlock": {
-            "type": "string",
-            "description": "Id easter egga z \"easterEggs\": do jego znalezienia przedmiot/postać jest zablokowany (czarny / ???), potem darmowy."
-          },
-          "hidden": {
-            "type": "boolean"
-          }
+          "character": {"type": "string", "description": "Id karty w data/characters.json (np. model VRM). E na tej karcie wybiera tę postać."},
+          "sprite": {"type": "string", "description": "Poziomy pasek klatek (układ: \"player\")."},
+          "frameWidth": {"type": "number"},
+          "frameHeight": {"type": "number"},
+          "hitbox": {"$ref": "#/definitions/hitbox"},
+          "animations": {"type": "object", "additionalProperties": {"$ref": "#/definitions/animation"}},
+          "unlock": {"$ref": "#/definitions/unlock"},
+          "hidden": {"type": "boolean"}
         }
       }
     },
@@ -107,86 +58,30 @@
       "type": "object",
       "description": "Domyślny układ klatek sprite'ów postaci.",
       "properties": {
-        "frameWidth": {
-          "type": "number"
-        },
-        "frameHeight": {
-          "type": "number"
-        },
-        "hitbox": {
-          "type": "object",
-          "properties": {
-            "x": {
-              "type": "number"
-            },
-            "y": {
-              "type": "number"
-            },
-            "w": {
-              "type": "number"
-            },
-            "h": {
-              "type": "number"
-            }
-          }
-        },
+        "frameWidth": {"type": "number"},
+        "frameHeight": {"type": "number"},
+        "hitbox": {"$ref": "#/definitions/hitbox"},
         "animations": {
           "type": "object",
           "description": "idle, run, jump, fall, wave, climb, wallslide → { frames: [...], fps }",
-          "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "frames": {
-                "type": "array",
-                "items": {
-                  "type": "integer"
-                }
-              },
-              "fps": {
-                "type": "number"
-              }
-            }
-          }
+          "additionalProperties": {"$ref": "#/definitions/animation"}
         }
       }
     },
-    "collectible": {
-      "type": "object"
-    },
+    "collectible": {"type": "object"},
     "physics": {
       "type": "object",
       "properties": {
-        "gravity": {
-          "type": "number"
-        },
-        "moveSpeed": {
-          "type": "number"
-        },
-        "jumpVelocity": {
-          "type": "number"
-        },
-        "doubleJump": {
-          "type": "boolean"
-        },
-        "maxFallSpeed": {
-          "type": "number"
-        },
-        "wallSlideSpeed": {
-          "type": "number"
-        },
-        "climbSpeed": {
-          "type": "number"
-        },
-        "climbStamina": {
-          "type": "number"
-        },
-        "wallJumpPush": {
-          "type": "number"
-        },
-        "elementWalls": {
-          "type": "boolean",
-          "description": "true = boki elementów też są ścianami (domyślnie tylko boki strony)."
-        }
+        "gravity": {"type": "number"},
+        "moveSpeed": {"type": "number"},
+        "jumpVelocity": {"type": "number"},
+        "doubleJump": {"type": "boolean"},
+        "maxFallSpeed": {"type": "number"},
+        "wallSlideSpeed": {"type": "number"},
+        "climbSpeed": {"type": "number"},
+        "climbStamina": {"type": "number"},
+        "wallJumpPush": {"type": "number"},
+        "elementWalls": {"type": "boolean", "description": "true = boki elementów też są ścianami (domyślnie tylko boki strony)."}
       }
     },
     "easterEggs": {
@@ -194,234 +89,74 @@
       "description": "Sekretne miejsca: stań tam i wciśnij E. Licznik znalezionych jest w HUD i na stronie finału.",
       "items": {
         "type": "object",
-        "required": [
-          "id",
-          "at"
-        ],
+        "required": ["id", "at"],
         "additionalProperties": false,
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Id (postacie i części auta odwołują się do niego polem \"unlock\")."
-          },
-          "name": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "at": {
-            "type": "string",
-            "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać)."
-          },
+          "id": {"type": "string", "description": "Id (postacie i części auta odwołują się do niego polem \"unlock\")."},
+          "name": {"$ref": "common.schema.json#/definitions/text"},
+          "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać)."},
           "action": {
             "type": "string",
-            "enum": [
-              "unlock",
-              "car-game"
-            ],
+            "enum": ["unlock", "car-game"],
             "description": "unlock (domyślne) = tylko odblokowanie; car-game = start gry autem."
           },
-          "hint": {
-            "$ref": "common.schema.json#/definitions/text",
-            "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."
-          },
-          "message": {
-            "$ref": "common.schema.json#/definitions/text",
-            "description": "Komunikat przy pierwszym znalezieniu."
-          },
-          "hidden": {
-            "type": "boolean"
-          }
+          "hint": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."},
+          "message": {"$ref": "common.schema.json#/definitions/text", "description": "Komunikat przy pierwszym znalezieniu."},
+          "hidden": {"type": "boolean"}
         }
       }
     },
-    "platforms": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Selektory CSS elementów, których górne krawędzie są platformami."
-    },
-    "coinsOn": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Selektory CSS elementów, nad którymi pojawiają się monety w wyzwaniu."
-    },
+    "platforms": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, których górne krawędzie są platformami."},
+    "coinsOn": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, nad którymi pojawiają się monety w wyzwaniu."},
     "interact": {
       "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "enum": [
-          "open-project",
-          "open-team",
-          "back",
-          "click",
-          "select-character"
-        ]
-      },
+      "additionalProperties": {"type": "string", "enum": ["open-project", "open-team", "back", "click", "select-character"]},
       "description": "Selektor → akcja pod klawiszem E."
     },
     "car": {
       "type": "object",
       "description": "Sekretna gra z autem (runner) i garaż.",
       "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "hitbox": {
-          "type": "object",
-          "description": "Opcjonalny hitbox auta; bez niego liczy się sam z karoserii i kół.",
-          "properties": {
-            "x": {
-              "type": "number"
-            },
-            "y": {
-              "type": "number"
-            },
-            "w": {
-              "type": "number"
-            },
-            "h": {
-              "type": "number"
-            }
-          },
-          "additionalProperties": false
-        },
-        "wheelSize": {
-          "type": "number",
-          "description": "Domyślny rozmiar klatki koła w px (kwadrat); koło może mieć własne \"size\"."
-        },
-        "wheelFrames": {
-          "type": "integer",
-          "description": "Domyślna liczba klatek obrotu koła."
-        },
+        "enabled": {"type": "boolean"},
+        "hitbox": {"$ref": "#/definitions/hitbox", "description": "Opcjonalny hitbox auta; bez niego liczy się sam z karoserii i kół."},
+        "wheelSize": {"type": "number", "description": "Domyślny rozmiar klatki koła w px (kwadrat); koło może mieć własne \"size\"."},
+        "wheelFrames": {"type": "integer", "description": "Domyślna liczba klatek obrotu koła."},
         "wheelAnchors": {
           "type": "array",
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "minItems": 2,
-            "maxItems": 2
-          },
+          "items": {"$ref": "#/definitions/point"},
           "description": "ŚRODEK każdego koła na karoserii [x, y] w pikselach sprite'a karoserii — niezależny od rozmiaru koła i skali."
         },
-        "speed": {
-          "type": "number"
-        },
-        "speedUp": {
-          "type": "number"
-        },
-        "maxSpeed": {
-          "type": "number"
-        },
-        "gravity": {
-          "type": "number"
-        },
-        "jumpVelocity": {
-          "type": "number"
-        },
-        "slamSpeed": {
-          "type": "number",
-          "description": "Prędkość docisku do ziemi (↓)."
-        },
-        "rampVelocity": {
-          "type": "number",
-          "description": "Wybicie z rampy."
-        },
+        "speed": {"type": "number"},
+        "speedUp": {"type": "number"},
+        "maxSpeed": {"type": "number"},
+        "gravity": {"type": "number"},
+        "jumpVelocity": {"type": "number"},
+        "slamSpeed": {"type": "number", "description": "Prędkość docisku do ziemi (↓)."},
+        "rampVelocity": {"type": "number", "description": "Wybicie z rampy."},
         "bodies": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "id"
-            ],
+            "required": ["id"],
             "additionalProperties": false,
             "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "$ref": "common.schema.json#/definitions/text"
-              },
-              "sprite": {
-                "type": "string"
-              },
-              "price": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Cena w monetach (stała — nie zmienia się po dodaniu projektów). 0 = darmowe od początku."
-              },
-              "unlock": {
-                "type": "string",
-                "description": "Id easter egga z \"easterEggs\": do jego znalezienia przedmiot/postać jest zablokowany (czarny / ???), potem darmowy."
-              },
+              "id": {"type": "string"},
+              "name": {"$ref": "common.schema.json#/definitions/text"},
+              "sprite": {"type": "string"},
+              "price": {"$ref": "#/definitions/price"},
+              "unlock": {"$ref": "#/definitions/unlock"},
               "size": {
                 "type": "object",
-                "properties": {
-                  "w": {
-                    "type": "number"
-                  },
-                  "h": {
-                    "type": "number"
-                  }
-                },
+                "properties": {"w": {"type": "number"}, "h": {"type": "number"}},
                 "description": "Rozmiar klatki karoserii (domyślnie rozmiar obrazka / liczba klatek)."
               },
-              "frames": {
-                "type": "integer",
-                "description": "Animowana karoseria: liczba klatek obok siebie."
-              },
-              "fps": {
-                "type": "number"
-              },
-              "wheelAnchors": {
-                "type": "array",
-                "items": {
-                  "type": "array",
-                  "items": {
-                    "type": "number"
-                  },
-                  "minItems": 2,
-                  "maxItems": 2
-                },
-                "description": "Środki kół tylko dla tej karoserii."
-              },
-              "exhaust": {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                },
-                "minItems": 2,
-                "maxItems": 2
-              },
-              "hitbox": {
-                "type": "object",
-                "description": "Prostokąt kolizji w pikselach sprite'a.",
-                "properties": {
-                  "x": {
-                    "type": "number"
-                  },
-                  "y": {
-                    "type": "number"
-                  },
-                  "w": {
-                    "type": "number"
-                  },
-                  "h": {
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "pixelScale": {
-                "type": "number",
-                "description": "Nadpisuje pixelScale tylko dla tego elementu."
-              },
-              "hidden": {
-                "type": "boolean"
-              }
+              "frames": {"type": "integer", "description": "Animowana karoseria: liczba klatek obok siebie."},
+              "fps": {"type": "number"},
+              "wheelAnchors": {"type": "array", "items": {"$ref": "#/definitions/point"}, "description": "Środki kół tylko dla tej karoserii."},
+              "exhaust": {"$ref": "#/definitions/point"},
+              "hitbox": {"$ref": "#/definitions/hitbox"},
+              "pixelScale": {"$ref": "#/definitions/pixelScale"},
+              "hidden": {"type": "boolean"}
             }
           },
           "description": "Karoserie (bez kół)."
@@ -430,55 +165,21 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "id"
-            ],
+            "required": ["id"],
             "additionalProperties": false,
             "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "$ref": "common.schema.json#/definitions/text"
-              },
-              "sprite": {
-                "type": "string",
-                "description": "Poziomy pasek klatek obrotu."
-              },
-              "price": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Cena w monetach (stała — nie zmienia się po dodaniu projektów). 0 = darmowe od początku."
-              },
-              "unlock": {
-                "type": "string",
-                "description": "Id easter egga z \"easterEggs\": do jego znalezienia przedmiot/postać jest zablokowany (czarny / ???), potem darmowy."
-              },
-              "size": {
-                "type": "number",
-                "description": "Rozmiar klatki tego koła w px (np. 16 dla dużych kół)."
-              },
+              "id": {"type": "string"},
+              "name": {"$ref": "common.schema.json#/definitions/text"},
+              "sprite": {"type": "string", "description": "Poziomy pasek klatek obrotu."},
+              "price": {"$ref": "#/definitions/price"},
+              "unlock": {"$ref": "#/definitions/unlock"},
+              "size": {"type": "number", "description": "Rozmiar klatki tego koła w px (np. 16 dla dużych kół)."},
               "frames": {
-                "oneOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  }
-                ],
+                "oneOf": [{"type": "integer"}, {"type": "array", "items": {"type": "integer"}}],
                 "description": "Liczba klatek albo kolejność klatek obrotu, np. [0, 1, 2, 3]."
               },
-              "pixelScale": {
-                "type": "number",
-                "description": "Nadpisuje pixelScale tylko dla tego elementu."
-              },
-              "hidden": {
-                "type": "boolean"
-              }
+              "pixelScale": {"$ref": "#/definitions/pixelScale"},
+              "hidden": {"type": "boolean"}
             }
           },
           "description": "Koła (wspólna animacja obrotu dla każdej karoserii)."
@@ -487,52 +188,24 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "id"
-            ],
+            "required": ["id"],
             "additionalProperties": false,
             "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "$ref": "common.schema.json#/definitions/text"
-              },
-              "description": {
-                "$ref": "common.schema.json#/definitions/text"
-              },
-              "icon": {
-                "type": "string"
-              },
-              "price": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Cena w monetach (stała — nie zmienia się po dodaniu projektów). 0 = darmowe od początku."
-              },
-              "unlock": {
-                "type": "string",
-                "description": "Id easter egga z \"easterEggs\": do jego znalezienia przedmiot/postać jest zablokowany (czarny / ???), potem darmowy."
-              },
-              "hidden": {
-                "type": "boolean"
-              },
+              "id": {"type": "string"},
+              "name": {"$ref": "common.schema.json#/definitions/text"},
+              "description": {"$ref": "common.schema.json#/definitions/text"},
+              "icon": {"type": "string"},
+              "price": {"$ref": "#/definitions/price"},
+              "unlock": {"$ref": "#/definitions/unlock"},
+              "hidden": {"type": "boolean"},
               "effect": {
                 "type": "object",
                 "additionalProperties": false,
                 "description": "Co daje tuning (efekty kupionych przedmiotów się sumują).",
                 "properties": {
-                  "jumpMultiplier": {
-                    "type": "number",
-                    "description": "Mnożnik skoku, np. 1.22."
-                  },
-                  "airJumps": {
-                    "type": "integer",
-                    "description": "Dodatkowe skoki w powietrzu."
-                  },
-                  "shields": {
-                    "type": "integer",
-                    "description": "Ile kraks przetrwasz w jednym przejeździe."
-                  }
+                  "jumpMultiplier": {"type": "number", "description": "Mnożnik skoku, np. 1.22."},
+                  "airJumps": {"type": "integer", "description": "Dodatkowe skoki w powietrzu."},
+                  "shields": {"type": "integer", "description": "Ile kraks przetrwasz w jednym przejeździe."}
                 }
               }
             }
@@ -543,55 +216,28 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "id"
-            ],
+            "required": ["id"],
             "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "$ref": "common.schema.json#/definitions/text"
-              },
-              "sprite": {
-                "type": "string"
-              },
-              "frames": {
-                "type": "integer"
-              },
-              "fps": {
-                "type": "number"
-              },
+              "id": {"type": "string"},
+              "name": {"$ref": "common.schema.json#/definitions/text"},
+              "sprite": {"type": "string"},
+              "frames": {"type": "integer"},
+              "fps": {"type": "number"},
               "kind": {
                 "type": "string",
-                "enum": [
-                  "ground",
-                  "air",
-                  "ramp"
-                ],
+                "enum": ["ground", "air", "ramp"],
                 "description": "ground = przeskocz; air = lata nad drogą, dociśnij ↓; ramp = wybija w górę."
               },
-              "chance": {
-                "type": "number",
-                "description": "Względna częstość."
-              },
-              "pixelScale": {
-                "type": "number",
-                "description": "Nadpisuje pixelScale tylko dla tego elementu."
-              }
+              "chance": {"type": "number", "description": "Względna częstość."},
+              "pixelScale": {"$ref": "#/definitions/pixelScale"}
             }
           },
           "description": "Przeszkody (obrazki)."
         },
-        "pixelScale": {
-          "type": "number",
-          "description": "Nadpisuje pixelScale tylko dla tego elementu."
-        },
+        "pixelScale": {"$ref": "#/definitions/pixelScale"},
         "exhaust": {
           "type": "array",
-          "items": {
-            "type": "number"
-          },
+          "items": {"type": "number"},
           "minItems": 2,
           "maxItems": 2,
           "description": "Rura wydechowa [x, y] w pikselach karoserii."
@@ -600,25 +246,12 @@
           "type": "object",
           "description": "Gwiazdki w powietrzu za rampą (punkty do wyniku).",
           "properties": {
-            "sprite": {
-              "type": "string"
-            },
-            "frames": {
-              "type": "integer"
-            },
-            "fps": {
-              "type": "number"
-            },
-            "points": {
-              "type": "integer"
-            },
-            "perRamp": {
-              "type": "integer"
-            },
-            "pixelScale": {
-              "type": "number",
-              "description": "Nadpisuje pixelScale tylko dla tego elementu."
-            }
+            "sprite": {"type": "string"},
+            "frames": {"type": "integer"},
+            "fps": {"type": "number"},
+            "points": {"type": "integer"},
+            "perRamp": {"type": "integer"},
+            "pixelScale": {"$ref": "#/definitions/pixelScale"}
           }
         }
       }

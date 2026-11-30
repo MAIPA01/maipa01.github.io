@@ -1,7 +1,7 @@
 /* =========================================================
    Project page — right column (details, team with roles, what I did) + related projects.
    ========================================================= */
-import { esc, txt, tr, t, icon, tagsHTML, markdown, projectUrl, teamUrl, CATEGORY_ICONS, teamById, projectMembers, personLink, teamLogoHTML } from '../../core/index.js';
+import { esc, txt, tr, t, icon, tagsHTML, inlineMD, projectUrl, teamUrl, CATEGORY_ICONS, teamById, projectMembers, personLink, teamLogoHTML } from '../../core/index.js';
 
 export function sideHTML(p, cat) {
   const rows = [
@@ -33,7 +33,7 @@ export function sideHTML(p, cat) {
     html += `
     <div class="pp-side-card pp-role reveal">
       <h3>${esc(t('project.myRole'))}</h3>
-      <ul class="pp-role-list">${did.map((it) => `<li>${markdown(tr(it)).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>
+      <ul class="pp-role-list">${did.map((it) => `<li>${inlineMD(tr(it))}</li>`).join('')}</ul>
     </div>`;
   }
   return html;

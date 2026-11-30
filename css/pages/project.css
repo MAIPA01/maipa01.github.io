@@ -14,8 +14,7 @@
 .pp-side-card dl div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 15px; }
 .pp-side-card dt { color: var(--text-muted); }
 .pp-side-card dd { color: var(--text-strong); font-weight: 500; text-align: right; }
-.pp-team-name { font-weight: 700; color: var(--text-strong); font-size: 17px; }
-.pp-team-name a:hover { color: var(--red); }
+.pp-main { min-width: 0; }
 .pp-members { list-style: none; margin-top: 12px; display: grid; gap: 8px; }
 .pp-members li { display: flex; flex-direction: column; padding: 8px 10px; background: var(--surface-2); border-left: 3px solid transparent; }
 .pp-members li.me { border-left-color: var(--red); }

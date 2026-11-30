@@ -10,20 +10,11 @@
    exist while the play mode is on — normal visitors can browse everything.
    ========================================================= */
 import { store, fill } from './util.js';
-import { PROGRESS_KEY, isPortfolioComplete } from '../core/levels.js';
+import { PROGRESS_KEY, readProgress, isPortfolioComplete } from '../core/levels.js';
 
 export function installProgress(G) {
-  G.progress = () => {
-    const p = { done: {}, wallet: 0, owned: [], equip: {}, ...(store.get(PROGRESS_KEY, {}) || {}) };
-    // saves from older versions had car colours ("color:…") — they no longer exist
-    p.owned = (p.owned || []).filter((id) => !id.startsWith('color:'))
-      .map((id) => (id === 'upgrade:doubleJump' ? 'upgrade:double-jump' : id));   // renamed in data/game.json
-    p.equip = { ...(p.equip || {}) };
-    delete p.equip.color;
-    return p;
-  };
+  G.progress = readProgress;
   G.saveProgress = (p) => store.set(PROGRESS_KEY, p);
-  G.owns = (id) => G.progress().owned.includes(id);
   G.isPortfolioComplete = () => isPortfolioComplete();
 
   G.levels = () => (G.opts.levels ? G.opts.levels() : [{ key: 'home', coins: 0 }]);

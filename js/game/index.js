@@ -40,21 +40,8 @@ import { installGarage } from './car/garage.js';
 
 export async function createPlayMode(cfg = {}, opts = {}) {
   const G = createContext(cfg, opts);
-  installAudio(G);
-  installUI(G);
-  installProgress(G);
-  installLevel(G);
-  installPhysics(G);
-  installCharacters(G);
-  installPlayer(G);
-  installEggs(G);
-  installInteract(G);
-  installChallenge(G);
-  installHud(G);
-  installRender(G);
-  installInput(G);
-  installCarRunner(G);
-  installGarage(G);
+  [installAudio, installUI, installProgress, installLevel, installPhysics, installCharacters, installPlayer, installEggs,
+    installInteract, installChallenge, installHud, installRender, installInput, installCarRunner, installGarage].forEach((install) => install(G));
   const [coinImg] = await Promise.all([loadImageOrNull(G.C.sprite), installCarParts(G)]);
   G.coinImg = coinImg;
 

@@ -19,20 +19,20 @@
    ========================================================= */
 export { icon } from './icons.js';
 export { t, tf, tObj, tr, onLanguageChange, currentLanguage } from './i18n.js';
-export { $, $$, esc, txt, visible, isLocalPreview, draftCls, isExternal, projectUrl, teamUrl } from './dom.js';
+export { $, $$, esc, txt, visible, isLocalPreview, draftCls, isExternal, newTab, fmtTime, projectUrl, teamUrl } from './dom.js';
 export { store, session } from './storage.js';
 export { site, loadJSON } from './site.js';
 export { bootPage } from './boot.js';
 export { initReveal, currentTheme } from './chrome.js';
 export {
-  LINK_ICONS, CATEGORY_ICONS, tagsHTML, linksHTML, personById, teamById, projectMembers, projectsOfTeam, listed,
+  LINK_ICONS, CATEGORY_ICONS, tagsHTML, linksHTML, personById, teamById, projectMembers, projectsOfTeam, listed, heroHTML, notFoundHTML,
   personLink, teamLogoHTML, categoryOf, projectCardHTML, homeProjectOrder,
 } from './content.js';
 export { markdown, inlineMD, loadMarkdownFiles } from './markdown.js';
 export { openLightbox, parseVideo, openVideo, hydrateVideoCovers } from './media.js';
 export { loadModelViewer, resolveModelUrl, mountModel } from './viewer3d.js';
 export {
-  PROJECT_LAYOUTS, projectVideos, projectBlocks, levelList, readProgress, isPortfolioComplete,
+  PROJECT_LAYOUTS, projectVideos, projectBlocks, galleryItems, levelList, readProgress, isPortfolioComplete,
   SECRETS_KEY, eggList, foundEggs, isEggFound, markEggFound, eggCount,
 } from './levels.js';
 export { playableCharacters, togglePlay, currentPageKey } from './play.js';

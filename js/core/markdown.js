@@ -3,9 +3,6 @@
    ========================================================= */
 import { esc } from './dom.js';
 
-/* =========================================================
-   Markdown (small & safe subset) for long descriptions
-   ========================================================= */
 const mdFiles = new Map();
 /** Loads every {"file": "..."} referenced in the given values (call before rendering, then render again). */
 export async function loadMarkdownFiles(values) {

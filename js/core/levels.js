@@ -33,6 +33,8 @@ export function projectVideos(p) {
   (p.links || []).filter(visible).forEach((l) => add(l.url, tr(l.label), l.cover));
   return list;
 }
+/** gallery entries that have something to show */
+export const galleryItems = (p) => (p.gallery || []).filter((g) => visible(g) && (g.src || (g.variants || []).length));
 export function projectBlocks(p) {
   const layout = p.layout || PROJECT_LAYOUTS[p.category] || PROJECT_LAYOUTS.default;
   const has = {
@@ -40,7 +42,7 @@ export function projectBlocks(p) {
     sections: (p.sections || []).filter(visible).length,
     play: !!p.webBuild?.url,
     videos: projectVideos(p).length > 0,
-    gallery: (p.gallery || []).filter((g) => visible(g) && (g.src || (g.variants || []).length)).length > 0,
+    gallery: galleryItems(p).length > 0,
     model: !!(p.model && ((p.model.variants || []).length || p.model.src)),
   };
   return layout.flatMap((b) => (b === 'sections' ? Array(has.sections).fill('sections') : has[b] ? [b] : []));
@@ -53,12 +55,10 @@ export function levelList(data = site.data) {
   const hobbies = (data.profile.hobbies || []).filter(visible).length;
   const levels = [{ key: 'home', title: t('nav.home'), url: 'index.html', coins: grid.length + models.length + chars + skills + timeline + hobbies }];
   [...grid, ...models].forEach((p) => {
-    const gallery = (p.gallery || []).filter((g) => visible(g) && (g.src || (g.variants || []).length)).length;
-    levels.push({ key: `project:${p.id}`, id: p.id, title: tr(p.title), url: projectUrl(p.id), coins: projectBlocks(p).length + gallery });
+    levels.push({ key: `project:${p.id}`, id: p.id, title: tr(p.title), url: projectUrl(p.id), coins: projectBlocks(p).length + galleryItems(p).length });
   });
   return levels;
 }
-
 
 /* ---------- Progress of the play mode (localStorage "maipa-progress") ---------- */
 export const PROGRESS_KEY = 'maipa-progress';

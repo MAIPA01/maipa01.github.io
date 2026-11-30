@@ -4,7 +4,7 @@
    ========================================================= */
 import { icon } from './icons.js';
 import { t, languages, currentLanguage, setLanguage } from './i18n.js';
-import { $, $$, esc, txt, visible } from './dom.js';
+import { $, $$, esc, txt, visible, newTab } from './dom.js';
 import { store } from './storage.js';
 import { site } from './site.js';
 import { isPortfolioComplete } from './levels.js';
@@ -60,9 +60,8 @@ export function renderChrome(page) {
 
 export function renderFooter(cfg) {
   const list = (cfg.socials || []).filter((s) => visible(s) && s.url);
-  const attrs = (s) => (s.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"');
   $('.footer-socials').innerHTML = list.map((s) =>
-    `<a href="${esc(s.url)}" ${attrs(s)} aria-label="${txt(s.label)}" title="${txt(s.label)}">${icon(s.icon)}</a>`).join('');
+    `<a href="${esc(s.url)}" ${newTab(s.url)} aria-label="${txt(s.label)}" title="${txt(s.label)}">${icon(s.icon)}</a>`).join('');
   // after finishing every level of the play mode, the finale page stays reachable from the footer
   const note = $('.footer-note');
   $('.footer-finale')?.remove();

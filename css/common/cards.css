@@ -19,9 +19,7 @@
 .project-media-inner.contain::before { content: ""; position: absolute; inset: -20px; background: var(--img) center / cover; filter: blur(18px) brightness(.75); }
 .project-media-inner.contain img { position: relative; object-fit: contain; padding: 14px; filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
 .project-card:hover .project-media-inner img { transform: scale(1.05); }
-.project-placeholder { width: 100%; height: 100%; display: grid; place-items: center;
-  background: linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%) 0 0 / 24px 24px,
-              linear-gradient(45deg, #151515 25%, #101010 25%, #101010 75%, #151515 75%) 12px 12px / 24px 24px; }
+.project-placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: var(--checker); }
 .project-placeholder .icon { width: 56px; height: 56px; fill: var(--red); filter: drop-shadow(4px 4px 0 var(--red-dark)); }
 .project-badges { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 1; }
 .badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-pixel); font-size: 8px; line-height: 1; text-transform: uppercase; padding: 6px 7px; background: rgba(0,0,0,.78); color: #fff; }
@@ -56,6 +54,5 @@
 /* ---------- cards: visible edges in day mode ---------- */
 .project-card, .skill-card, .social-link, .character-card, .pp-block, .pp-side-card, .nf-card, .pp-related-card { box-shadow: var(--card-shadow); }
 .badge-link:hover { background: var(--red); }
-/* ---------- 404: label must stand out from the title ---------- */
-/* the label must stand out from the title */
+/* ---------- 404: the label must stand out from the title ---------- */
 .nf-card .pixel-label, .nf-label { display: inline-block; color: var(--bg); background: var(--text-strong); padding: 6px 10px; }

@@ -3,7 +3,6 @@
    :root = day mode, [data-theme="dark"] = night mode — every colour that changes lives here.
    Colours from the original site: red #d11717, black, white, dark gray.
    ========================================================= */
-/* ---------- Tokens ---------- */
 :root {
   /* brand (same in both modes) */
   --red: #d11717;
@@ -37,6 +36,9 @@
   --nav-h: 64px;
   --max: 1200px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  /* dark checkerboard behind images / characters */
+  --checker: linear-gradient(45deg, #151515 25%, transparent 25%, transparent 75%, #151515 75%) 0 0 / 24px 24px,
+             linear-gradient(45deg, #151515 25%, #101010 25%, #101010 75%, #151515 75%) 12px 12px / 24px 24px;
 }
 [data-theme="dark"] {
   --bg: #0f0f10;

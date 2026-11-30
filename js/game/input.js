@@ -4,13 +4,12 @@
    and the car game get the keys first when they are open.
    ========================================================= */
 const KEY = {
-  ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
-  ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down',
-  ' ': 'jump', z: 'jump', Z: 'jump', k: 'jump', K: 'jump',
-  e: 'act', E: 'act', Enter: 'act', f: 'wave', F: 'wave', c: 'pick', C: 'pick',
-  r: 'restart', R: 'restart', t: 'challenge', T: 'challenge', g: 'garage', G: 'garage', Escape: 'quit',
-  n: 'next', N: 'next', h: 'help', H: 'help',
+  ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down',
+  ' ': 'jump', z: 'jump', k: 'jump', e: 'act', Enter: 'act', f: 'wave', c: 'pick',
+  r: 'restart', t: 'challenge', g: 'garage', n: 'next', h: 'help', Escape: 'quit',
 };
+/** letters work with Caps Lock / Shift too */
+const keyOf = (e) => KEY[e.key.length === 1 ? e.key.toLowerCase() : e.key];
 
 export function installInput(G) {
   const { input, player, ui } = G;
@@ -47,12 +46,12 @@ export function installInput(G) {
   addEventListener('keydown', (e) => {
     if (!G.active || document.querySelector('dialog[open]')) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-    const k = KEY[e.key];
+    const k = keyOf(e);
     if (!k) return;
     e.preventDefault();
     if (!e.repeat) G.press(k);
   });
-  addEventListener('keyup', (e) => { const k = KEY[e.key]; if (G.active && k) G.release(k); });
+  addEventListener('keyup', (e) => { const k = keyOf(e); if (G.active && k) G.release(k); });
   addEventListener('wheel', (e) => { if (G.active) e.preventDefault(); }, { passive: false });
   addEventListener('blur', G.releaseAll);
   addEventListener('resize', () => { if (G.active) { G.resizeCanvas(); G.scanPlatforms(); } });

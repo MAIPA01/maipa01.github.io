@@ -4,6 +4,7 @@
    - Content texts in data/*.json: a string OR {"en": "...", "pl": "..."} → tr(value).
    - Missing translations fall back to the default language and are listed in the console.
    ========================================================= */
+import { loadJSON } from './site.js';
 
 const LANG_FILE = 'data/i18n/languages.json';
 const STORAGE_KEY = 'maipa-lang';
@@ -11,12 +12,6 @@ const STORAGE_KEY = 'maipa-lang';
 const state = { def: 'en', lang: 'en', languages: [], codes: [], strings: {}, listeners: [] };
 
 const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
-
-async function loadJSON(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
-}
 
 async function loadStrings(code) {
   if (!state.strings[code]) {
@@ -64,7 +59,6 @@ export async function setLanguage(code) {
 
 export const onLanguageChange = (fn) => state.listeners.push(fn);
 export const currentLanguage = () => state.lang;
-export const defaultLanguage = () => state.def;
 export const languages = () => state.languages;
 
 /** Interface string from data/i18n/<lang>.json */

@@ -14,5 +14,9 @@ export const visible = (item) => !!item && !item.hidden && (!item.draft || isLoc
 /** extra class + label for draft items (only ever visible locally) */
 export const draftCls = (item) => (item?.draft ? ' is-draft' : '');
 export const isExternal = (url) => /^(https?:)?\/\//.test(url) || /^mailto:/.test(url);
+/** attributes for an outside link: new tab (but not for e-mail) */
+export const newTab = (url) => (url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"');
+/** seconds → "m:ss.cc" */
+export const fmtTime = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`;
 export const projectUrl = (id) => `project.html?id=${encodeURIComponent(id)}`;
 export const teamUrl = (id) => `team.html?id=${encodeURIComponent(id)}`;

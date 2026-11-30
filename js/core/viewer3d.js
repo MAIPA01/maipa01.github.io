@@ -1,14 +1,11 @@
 /* =========================================================
    3D viewer: .glb/.gltf → <model-viewer>, .vrm → js/core/vrm.js (three-vrm).
+   Supports several versions of one model (e.g. HighPoly / LowPoly / 250)
+   and obfuscated files (*.obf, made with tools/obfuscate-model.py).
    ========================================================= */
 import { t } from './i18n.js';
 import { $, $$, esc, txt } from './dom.js';
 
-/* =========================================================
-   3D viewer: .glb/.gltf → <model-viewer>, .vrm → three-vrm.
-   Supports several versions of one model (e.g. HighPoly / LowPoly / 250)
-   and obfuscated files (*.obf, made with tools/obfuscate-model.py).
-   ========================================================= */
 let modelViewerLib = null;
 export function loadModelViewer() {
   // decoders for compressed models are served from this site (no Google CDN needed)

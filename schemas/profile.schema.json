@@ -4,60 +4,26 @@
   "title": "MAIPA portfolio — profil (data/profile.json)",
   "type": "object",
   "properties": {
-    "$schema": {
-      "type": "string"
-    },
-    "_info": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "brand": {
-      "type": "string"
-    },
-    "roles": {
-      "$ref": "common.schema.json#/definitions/textList",
-      "description": "Role wypisywane w hero (animacja pisania)."
-    },
-    "tagline": {
-      "$ref": "common.schema.json#/definitions/text"
-    },
+    "$schema": {"type": "string"},
+    "_info": {"type": "string"},
+    "name": {"type": "string"},
+    "brand": {"type": "string"},
+    "roles": {"$ref": "common.schema.json#/definitions/textList", "description": "Role wypisywane w hero (animacja pisania)."},
+    "tagline": {"$ref": "common.schema.json#/definitions/text"},
     "about": {
       "type": "object",
       "properties": {
-        "paragraphs": {
-          "type": "array",
-          "items": {
-            "$ref": "common.schema.json#/definitions/text"
-          }
-        },
-        "avatar": {
-          "type": "string"
-        },
-        "avatarAlt": {
-          "$ref": "common.schema.json#/definitions/text"
-        },
-        "avatarCaption": {
-          "$ref": "common.schema.json#/definitions/text"
-        }
+        "paragraphs": {"type": "array", "items": {"$ref": "common.schema.json#/definitions/text"}},
+        "avatar": {"type": "string"},
+        "avatarAlt": {"$ref": "common.schema.json#/definitions/text"},
+        "avatarCaption": {"$ref": "common.schema.json#/definitions/text"}
       }
     },
     "stats": {
       "type": "array",
       "items": {
         "type": "object",
-        "properties": {
-          "value": {
-            "type": "string"
-          },
-          "label": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "hidden": {
-            "type": "boolean"
-          }
-        }
+        "properties": {"value": {"type": "string"}, "label": {"$ref": "common.schema.json#/definitions/text"}, "hidden": {"type": "boolean"}}
       }
     },
     "skills": {
@@ -65,21 +31,11 @@
       "items": {
         "type": "object",
         "properties": {
-          "icon": {
-            "$ref": "common.schema.json#/definitions/icon"
-          },
-          "title": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "text": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "tags": {
-            "$ref": "common.schema.json#/definitions/textList"
-          },
-          "hidden": {
-            "type": "boolean"
-          }
+          "icon": {"$ref": "common.schema.json#/definitions/icon"},
+          "title": {"$ref": "common.schema.json#/definitions/text"},
+          "text": {"$ref": "common.schema.json#/definitions/text"},
+          "tags": {"$ref": "common.schema.json#/definitions/textList"},
+          "hidden": {"type": "boolean"}
         }
       }
     },
@@ -88,47 +44,22 @@
       "description": "Sekcja „Narzędzia”: grupy (języki programowania, IDE, kontrola wersji…).",
       "items": {
         "type": "object",
-        "required": [
-          "title",
-          "items"
-        ],
+        "required": ["title", "items"],
         "properties": {
-          "icon": {
-            "type": "string",
-            "description": "Nazwa ikony z js/core/icons.js (np. code, engine, wrench, branch, brush)."
-          },
-          "title": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "hidden": {
-            "type": "boolean"
-          },
-          "draft": {
-            "type": "boolean",
-            "description": "true = widoczne tylko lokalnie (localhost) z etykietą SZKIC."
-          },
+          "icon": {"type": "string", "description": "Nazwa ikony z js/core/icons.js (np. code, engine, wrench, branch, brush)."},
+          "title": {"$ref": "common.schema.json#/definitions/text"},
+          "hidden": {"type": "boolean"},
+          "draft": {"$ref": "common.schema.json#/definitions/draft"},
           "items": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": [
-                "name"
-              ],
+              "required": ["name"],
               "properties": {
-                "name": {
-                  "$ref": "common.schema.json#/definitions/text"
-                },
-                "note": {
-                  "$ref": "common.schema.json#/definitions/text",
-                  "description": "Mały dopisek, np. wersja."
-                },
-                "hidden": {
-                  "type": "boolean"
-                },
-                "draft": {
-                  "type": "boolean",
-                  "description": "true = widoczne tylko lokalnie (localhost) z etykietą SZKIC."
-                }
+                "name": {"$ref": "common.schema.json#/definitions/text"},
+                "note": {"$ref": "common.schema.json#/definitions/text", "description": "Mały dopisek, np. wersja."},
+                "hidden": {"type": "boolean"},
+                "draft": {"$ref": "common.schema.json#/definitions/draft"}
               }
             }
           }
@@ -140,38 +71,13 @@
       "description": "Języki, którymi mówisz.",
       "items": {
         "type": "object",
-        "required": [
-          "name",
-          "level"
-        ],
+        "required": ["name", "level"],
         "properties": {
-          "name": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "level": {
-            "type": "string",
-            "enum": [
-              "A1",
-              "A2",
-              "B1",
-              "B2",
-              "C1",
-              "C2",
-              "native"
-            ],
-            "description": "Poziom CEFR albo native (ojczysty)."
-          },
-          "label": {
-            "$ref": "common.schema.json#/definitions/text",
-            "description": "Opis poziomu, np. Advanced."
-          },
-          "hidden": {
-            "type": "boolean"
-          },
-          "draft": {
-            "type": "boolean",
-            "description": "true = widoczne tylko lokalnie (localhost) z etykietą SZKIC."
-          }
+          "name": {"$ref": "common.schema.json#/definitions/text"},
+          "level": {"type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "native"], "description": "Poziom CEFR albo native (ojczysty)."},
+          "label": {"$ref": "common.schema.json#/definitions/text", "description": "Opis poziomu, np. Advanced."},
+          "hidden": {"type": "boolean"},
+          "draft": {"$ref": "common.schema.json#/definitions/draft"}
         }
       }
     },
@@ -180,37 +86,15 @@
       "description": "Hobby (sekcja „Poza kodem”).",
       "items": {
         "type": "object",
-        "required": [
-          "title"
-        ],
+        "required": ["title"],
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Id — można go użyć w easter eggu: .hobby-card[data-hobby=\"<id>\"]."
-          },
-          "icon": {
-            "type": "string"
-          },
-          "accent": {
-            "type": "string",
-            "enum": [
-              "folk"
-            ],
-            "description": "Dodatkowy motyw karty."
-          },
-          "title": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "text": {
-            "$ref": "common.schema.json#/definitions/text"
-          },
-          "hidden": {
-            "type": "boolean"
-          },
-          "draft": {
-            "type": "boolean",
-            "description": "true = widoczne tylko lokalnie (localhost) z etykietą SZKIC."
-          }
+          "id": {"type": "string", "description": "Id — można go użyć w easter eggu: .hobby-card[data-hobby=\"<id>\"]."},
+          "icon": {"type": "string"},
+          "accent": {"type": "string", "enum": ["folk"], "description": "Dodatkowy motyw karty."},
+          "title": {"$ref": "common.schema.json#/definitions/text"},
+          "text": {"$ref": "common.schema.json#/definitions/text"},
+          "hidden": {"type": "boolean"},
+          "draft": {"$ref": "common.schema.json#/definitions/draft"}
         }
       }
     },
@@ -218,16 +102,9 @@
       "type": "object",
       "description": "Prawa autorskie w stopce.",
       "properties": {
-        "holder": {
-          "type": "string"
-        },
-        "since": {
-          "type": "integer"
-        },
-        "notice": {
-          "$ref": "common.schema.json#/definitions/text",
-          "description": "Notka pod © w stopce (prawa autorskie, pixel art itd.)."
-        }
+        "holder": {"type": "string"},
+        "since": {"type": "integer"},
+        "notice": {"$ref": "common.schema.json#/definitions/text", "description": "Notka pod © w stopce (prawa autorskie, pixel art itd.)."}
       }
     }
   }

@@ -8,7 +8,7 @@
                bonus stars hang along the jump → extra points
    R = restart, E = get out, ESC = quit the play mode.
    ========================================================= */
-import { clamp, fill, pickWeighted, store } from '../util.js';
+import { clamp, fill, overlaps, pickWeighted, store } from '../util.js';
 
 export function installCarRunner(G) {
   const { CAR, input, player, ui } = G;
@@ -94,7 +94,7 @@ export function installCarRunner(G) {
 
   /* ---------- obstacles ---------- */
   function addObstacle(def, x) {
-    const s = def.pixelScale || CAR.pixelScale || G.S;
+    const s = G.scaleOf(def);
     const frames = def.frames || 1;
     const pw = (def.img.width / frames) * s, ph = def.img.height * s;
     const o = { def, kind: def.kind || 'ground', x, pw, ph, s, frames, phase: Math.random() * 6 };
@@ -128,7 +128,7 @@ export function installCarRunner(G) {
     const B = G.carParts.bonus;
     if (!B) return;
     const n = B.perRamp || 5, g = CAR.gravity, air = (2 * -vy0) / g;
-    const s = B.pixelScale || CAR.pixelScale || G.S;
+    const s = G.scaleOf(B);
     const fw = B.img.width / (B.frames || 1), size = fw * s;
     const cx = cg.ox + (cg.L.bounds.minX + cg.L.bounds.maxX) / 2, cy = cg.oy + cg.L.hitbox.y + cg.L.hitbox.h / 2;
     for (let i = 1; i <= n; i++) {
@@ -215,7 +215,7 @@ export function installCarRunner(G) {
   function collectStars() {
     const b = box(), B = G.carParts.bonus;
     for (const q of cg.stars) {
-      if (q.taken || b.x >= q.x + q.size || b.x + b.w <= q.x || b.y >= q.y + q.size || b.y + b.h <= q.y) continue;
+      if (q.taken || !overlaps(b, { x: q.x, y: q.y, w: q.size, h: q.size })) continue;
       q.taken = true;
       const pts = B?.points || 25;
       cg.bonus += pts;
@@ -226,11 +226,11 @@ export function installCarRunner(G) {
   }
 
   function collide() {
-    const b = box(), pad = 6;
+    const b = box();
     for (const o of cg.obstacles) {
-      if (o.kind === 'ramp') continue;
-      const hit = b.x + pad < o.x + o.pw - pad && b.x + b.w - pad > o.x + pad && b.y + pad < o.y + o.ph && b.y + b.h - pad > o.y + pad;
-      if (!hit || cg.inv > 0) continue;
+      if (o.kind === 'ramp' || cg.inv > 0) continue;
+      // 6 px of mercy around the car (the bottom edge of drones counts in full)
+      if (!(b.x + 6 < o.x + o.pw - 6 && b.x + b.w - 6 > o.x + 6 && b.y + 6 < o.y + o.ph && b.y + b.h - 6 > o.y + 6)) continue;
       if (cg.shields > 0) {
         cg.shields -= 1; cg.inv = 1.2; o.x = -9999;
         shieldPop();

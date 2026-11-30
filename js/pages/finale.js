@@ -9,15 +9,11 @@
      - or in the console (F12): maipa.completeAll()  → open finale.html
        and maipa.resetProgress() to start over.
    ========================================================= */
-import { bootPage, $, esc, t, store, icon, isPortfolioComplete, levelList, playableCharacters, eggCount } from '../core/index.js';
+import { bootPage, $, esc, t, store, icon, fmtTime, isLocalPreview, isPortfolioComplete, levelList, playableCharacters, eggCount } from '../core/index.js';
 import { startFireworks } from './finale/fireworks.js';
 import { startWaving } from './finale/wave.js';
 
-const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]', ''];
-const previewAllowed = () => new URLSearchParams(location.search).has('preview')
-  && (LOCAL_HOSTS.includes(location.hostname) || location.hostname.endsWith('.local'));
-
-const fmtTime = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+const previewAllowed = () => new URLSearchParams(location.search).has('preview') && isLocalPreview();
 
 /** "Congratulations!" → one <span> per letter (they drop in one by one, then wave) */
 const animatedTitle = (text) => [...text].map((ch, i) => (ch === ' '

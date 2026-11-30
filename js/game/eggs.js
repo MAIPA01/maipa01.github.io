@@ -6,7 +6,7 @@
    available: characters (C) and car parts in the garage (free).
    action "car-game" also starts the secret car game (every time).
    ========================================================= */
-import { fill } from './util.js';
+import { fill, overlaps } from './util.js';
 import { isEggFound, markEggFound } from '../core/levels.js';
 
 export function installEggs(G) {
@@ -17,7 +17,6 @@ export function installEggs(G) {
     const list = G.eggs();
     return { found: list.filter((e) => isEggFound(e.id)).length, total: list.length };
   };
-  G.eggById = (id) => G.eggs().find((e) => e.id === id);
   /** for characters / car parts: locked until their easter egg is found */
   G.isUnlockedBy = (item) => !item?.unlock || isEggFound(item.unlock);
 
@@ -31,8 +30,7 @@ export function installEggs(G) {
         const r = G.rectOf(node);
         if (!r) continue;
         const standing = p.ground && (p.ground === node || node.contains?.(p.ground));
-        const touching = p.x + p.w > r.x && p.x < r.x + r.w && p.y + p.h > r.y && p.y < r.y + r.h;
-        if (standing || touching) return { egg, el: node };
+        if (standing || overlaps(p, r)) return { egg, el: node };
       }
     }
     return null;

@@ -1,7 +1,6 @@
 /* =========================================================
    Footer (all pages).
    ========================================================= */
-/* ---------- Footer ---------- */
 .site-footer { background: var(--footer); color: #bdbdbd; text-align: center; padding: 56px 20px 40px; }
 .footer-socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
 .footer-socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #1f1f1f; transition: background-color .2s, transform .2s; }

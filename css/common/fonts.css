@@ -1,7 +1,6 @@
 /* =========================================================
    Self-hosted fonts (folder Fonts/). Change the families in tokens.css.
    ========================================================= */
-/* ---------- Fonts (self-hosted) ---------- */
 @font-face {
   font-family: "Viper";
   src: url("../../Fonts/vipessi_-webfont.woff2") format("woff2"), url("../../Fonts/vipessi_-webfont.woff") format("woff");

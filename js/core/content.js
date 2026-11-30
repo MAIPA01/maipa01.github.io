@@ -4,7 +4,7 @@
    ========================================================= */
 import { icon } from './icons.js';
 import { t, tr } from './i18n.js';
-import { esc, txt, visible, isExternal, projectUrl } from './dom.js';
+import { esc, txt, visible, isExternal, newTab, projectUrl } from './dom.js';
 import { site } from './site.js';
 import { parseVideo } from './media.js';
 
@@ -24,7 +24,7 @@ export function linksHTML(links, { cls = 'project-links', primaryFirst = true } 
   return `<div class="${cls}">${list.map((l, i) => {
     const ext = isExternal(l.url);
     const video = parseVideo(l.url);
-    const attrs = ext ? (l.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"') : (l.type === 'download' ? 'download' : '');
+    const attrs = ext ? newTab(l.url) : (l.type === 'download' ? 'download' : '');
     const label = tr(l.label) || t(`links.${l.type}`, t('links.link'));
     const href = ext ? l.url : encodeURI(l.url);
     return `<a class="project-link${primaryFirst && i === 0 ? ' primary' : ''}" href="${esc(href)}" ${attrs}${video ? ` data-video="${esc(l.url)}" data-video-title="${esc(label)}"` : ''}${l.cover ? ` data-video-cover="${esc(l.cover)}"` : ''}>${icon(l.icon || LINK_ICONS[l.type] || 'link')}${esc(label)}</a>`;
@@ -107,3 +107,34 @@ export function homeProjectOrder(data = site.data) {
   return { grid, models };
 }
 
+/* =========================================================
+   Detail pages (project.html, team.html): dark hero + "not found" card
+   ========================================================= */
+export function heroHTML({ cls = '', banner, back, media = '', badges = '', title, summary, links }) {
+  return `
+    <header class="pp-hero${cls}${banner ? ' has-banner' : ''}" ${banner ? `style="--banner:url('${esc(new URL(banner, location.href).href)}')"` : ''}>
+      <div class="container pp-hero-inner">
+        <a class="pp-back" href="${back[0]}">${icon('back')}<span>${esc(back[1])}</span></a>
+        <div class="pp-head">
+          ${media}
+          <div class="pp-titles">
+            <div class="pp-badges">${badges}</div>
+            <h1 class="pp-title">${esc(title)}</h1>
+            ${summary ? `<p class="pp-summary">${txt(summary)}</p>` : ''}
+          </div>
+        </div>
+        ${linksHTML(links, { cls: 'project-links pp-links' })}
+      </div>
+    </header>`;
+}
+/** the id in the address doesn't exist: title + text + back to the projects */
+export function notFoundHTML(title, text) {
+  document.title = `${title} — MAIPA`;
+  return `
+    <section class="pp-missing container"><div class="nf-card reveal">
+      <p class="pixel-label nf-label">404</p>
+      <h1 class="title">${esc(title)}</h1>
+      <p>${esc(text)}</p>
+      <a class="btn-pixel btn-pixel-lg pp-back" href="index.html#projects">${esc(t('project.back'))}</a>
+    </div></section>`;
+}

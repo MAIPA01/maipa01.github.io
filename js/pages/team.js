@@ -3,7 +3,7 @@
    Logo, description, members (with their roles across the team's projects) and projects.
    ========================================================= */
 import {
-  bootPage, $, esc, txt, tr, t, tf, icon, visible, linksHTML, markdown, loadMarkdownFiles,
+  bootPage, $, esc, txt, tr, t, tf, icon, markdown, loadMarkdownFiles, heroHTML, notFoundHTML,
   teamById, projectsOfTeam, personById, personLink, teamLogoHTML, projectCardHTML,
 } from '../core/index.js';
 
@@ -13,17 +13,7 @@ bootPage({ page: 'team', render });
 function render() {
   const team = teamById(id);
   const main = $('#main');
-  if (!team) {
-    document.title = `${t('team.notFound')} — MAIPA`;
-    main.innerHTML = `
-      <section class="pp-missing container"><div class="nf-card reveal">
-        <p class="pixel-label nf-label">404</p>
-        <h1 class="title">${esc(t('team.notFound'))}</h1>
-        <p>${esc(t('team.notFoundText'))}</p>
-        <a class="btn-pixel btn-pixel-lg pp-back" href="index.html#projects">${esc(t('project.back'))}</a>
-      </div></section>`;
-    return;
-  }
+  if (!team) { main.innerHTML = notFoundHTML(t('team.notFound'), t('team.notFoundText')); return; }
   loadMarkdownFiles([team.description]).then((loaded) => { if (loaded) render(); });
   const name = tr(team.name);
   document.title = tf('meta.projectTitle', { title: name });
@@ -41,22 +31,12 @@ function render() {
     return { person, roles };
   });
 
-  main.innerHTML = `
-    <header class="pp-hero tp-hero${team.banner ? ' has-banner' : ''}" ${team.banner ? `style="--banner:url('${esc(new URL(team.banner, location.href).href)}')"` : ''}>
-      <div class="container pp-hero-inner">
-        <a class="pp-back" href="index.html#projects">${icon('back')}<span>${esc(t('project.back'))}</span></a>
-        <div class="pp-head">
-          ${teamLogoHTML(team, 'pp-icon tp-logo')}
-          <div class="pp-titles">
-            <div class="pp-badges"><span class="badge">${icon('users')}${esc(t('team.label'))}</span>
-              <span class="badge badge-ghost">${esc(tf('team.counts', { members: members.length, projects: projects.length }))}</span></div>
-            <h1 class="pp-title">${esc(name)}</h1>
-            ${team.summary ? `<p class="pp-summary">${txt(team.summary)}</p>` : ''}
-          </div>
-        </div>
-        ${linksHTML(team.links, { cls: 'project-links pp-links' })}
-      </div>
-    </header>
+  main.innerHTML = `${heroHTML({
+    cls: ' tp-hero', banner: team.banner, back: ['index.html#projects', t('project.back')], media: teamLogoHTML(team, 'pp-icon tp-logo'),
+    badges: `<span class="badge">${icon('users')}${esc(t('team.label'))}</span>
+      <span class="badge badge-ghost">${esc(tf('team.counts', { members: members.length, projects: projects.length }))}</span>`,
+    title: name, summary: team.summary, links: team.links,
+  })}
     <div class="container tp-layout">
       ${team.description ? `<section class="pp-block reveal"><h2 class="pp-block-title">${esc(t('team.about'))}</h2><div class="md">${markdown(tr(team.description))}</div></section>` : ''}
       <section class="pp-block reveal">
