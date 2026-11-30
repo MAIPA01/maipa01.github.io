@@ -51,10 +51,24 @@ export async function bootPage({ page, render }) {
     reportMissing(content);
   };
   renderAll();
+  jumpToHash();
   onLanguageChange(renderAll);
   document.dispatchEvent(new CustomEvent('portfolio:ready', { detail: site.data }));
   installDevTools();
   resumePlayIfActive();
+}
+
+/** index.html#journey etc.: the browser jumps to the section before the content above it exists —
+    jump again once it is rendered, and once more after the images load (unless the visitor scrolled meanwhile) */
+function jumpToHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  const go = () => target.scrollIntoView({ behavior: 'instant' });
+  requestAnimationFrame(go);
+  let moved = false;
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  if (document.readyState !== 'complete') addEventListener('load', () => { if (!moved) go(); }, { once: true });
 }
 
 function renderBindings(p) {

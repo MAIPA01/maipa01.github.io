@@ -125,12 +125,21 @@ export function initNav() {
   addEventListener('resize', () => { if (innerWidth > 800) setOpen(false); });
 
   if (site.page !== 'home') return;
-  const links = $$('.nav-links a[href^="#"]');
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'toolbox', 'projects', 'models', 'characters', 'beyond', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  // highlight the section you are in: the last one whose top has passed the middle of the screen.
+  // The sections come from the nav links themselves, so a new link needs no second list here.
+  const links = $$('.nav-links a[href^="#"]').map((a) => [a, document.getElementById(a.hash.slice(1))]).filter(([, s]) => s);
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const shown = links.filter(([a, s]) => !s.hidden && !a.hidden);
+    const atBottom = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;  // short last section
+    const current = atBottom ? shown.at(-1) : shown.filter(([, s]) => s.getBoundingClientRect().top <= innerHeight * 0.5).at(-1);
+    links.forEach(([a]) => a.classList.toggle('active', a === current?.[0]));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new ResizeObserver(queue).observe(document.body);  // sections appear / grow after the data is rendered
 }
 
 export function initLanguageSwitch() {
