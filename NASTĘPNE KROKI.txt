@@ -1,0 +1,5 @@
+- Na urządzeniu mobilnym jak najwięcej przycisków by było piktogramami na przykłąd zamiast H zrobić ? i tak dalej.
+- Do tancerki dodać podpowiedź jak się kliknie jej wybór w menu postaci taką samą podpowiedź jak jest w garażu dla auta i tą samą podpowiedź dać do folkowego auta.
+- Napis że nie można wybrać postaci jest mało widoczny bo jest za przyciemnieniem tak samo napis jak ma się za mało pięniędzy na kupno czego kolwiek w sklepie.
+- W wersji mobilnej collidery platform są przesunięte chyba w dół czy coś.
+- Chciałem dodać easter egg który jest na innej stronie niż główna więc fajnie by było by easter eggi miały jeszcze może rodzaj strony i id projektu czy czegoś innego w zależności od strony

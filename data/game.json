@@ -29,6 +29,15 @@
       },
       "sprite": "assets/game/characters/folk-dancer/folk-dancer.png",
       "unlock": "folk-dance"
+    },
+    {
+      "id": "red-wizard",
+      "name": {
+        "en": "Red Wizard",
+        "pl": "Czerwony Czarownik"
+      },
+      "sprite": "assets/game/characters/red-wizard/red-wizard.png",
+      "unlock": "red-wizard"
     }
   ],
   "player": {
@@ -143,6 +152,22 @@
       "message": {
         "en": "The folk dancer joins the game (C) — and her car body and wheels wait in the garage, free!",
         "pl": "Tancerka ludowa dołącza do gry (C) — a jej karoseria i koła czekają w garażu, za darmo!"
+      }
+    },
+    {
+      "id": "red-wizard",
+      "name": {
+        "en": "Red Wizard",
+        "pl": "Czerwony Czarownik"
+      },
+      "at": "",
+      "hint": {
+        "en": "E: use magic!",
+        "pl": "E: użyj magii!"
+      },
+      "message": {
+        "en": "Red wizard joins the game (C) — and his dragon waits in the garage, free!",
+        "pl": "Czerwony czarownik dołącza do gry (C) — a jego smok czeka w garażu, za darmo!"
       }
     }
   ],
@@ -295,6 +320,29 @@
         "price": 10
       },
       {
+        "id": "pink-rover",
+        "name": {
+          "en": "Pink Rover",
+          "pl": "Różowy Rover"
+        },
+        "sprite": "assets/game/car/bodies/pink-rover/pink-rover.png",
+        "price": 15,
+        "wheelAnchors": [
+          [
+            7.45,
+            13
+          ],
+          [
+            25.45,
+            13
+          ]
+        ],
+        "exhaust": [
+          1,
+          12
+        ]
+      },
+      {
         "id": "monster-truck",
         "name": "Monster Truck",
         "sprite": "assets/game/car/bodies/monster-truck/monster-truck.png",
@@ -323,6 +371,30 @@
         "sprite": "assets/game/car/bodies/folk-dancer/folk-dancer.png",
         "price": 0,
         "unlock": "folk-dance"
+      },
+      {
+        "id": "dragon",
+        "name": {
+          "en": "Dragon",
+          "pl": "Smok"
+        },
+        "sprite": "assets/game/car/bodies/dragon/dragon.png",
+        "price": 0,
+        "unlock": "red-wizard",
+        "wheelAnchors": [
+          [
+            7,
+            13
+          ],
+          [
+            20,
+            13
+          ]
+        ],
+        "exhaust": [
+          7,
+          16
+        ]
       }
     ],
     "wheels": [
@@ -336,13 +408,22 @@
         "price": 0
       },
       {
+        "id": "pink-small",
+        "name": {
+          "en": "Small pink wheels",
+          "pl": "Małe różowe koła"
+        },
+        "sprite": "assets/game/car/wheels/pink/pink-small.png",
+        "price": 2
+      },
+      {
         "id": "sport-small",
         "name": {
           "en": "Small sport rims",
           "pl": "Małe sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport-small.png",
-        "price": 4
+        "price": 3
       },
       {
         "id": "gold-small",
@@ -351,7 +432,7 @@
           "pl": "Małe złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold-small.png",
-        "price": 6
+        "price": 5
       },
       {
         "id": "standard",
@@ -363,13 +444,22 @@
         "price": 0
       },
       {
+        "id": "pink",
+        "name": {
+          "en": "Pink wheels",
+          "pl": "Różowe koła"
+        },
+        "sprite": "assets/game/car/wheels/pink/pink.png",
+        "price": 2
+      },
+      {
         "id": "sport",
         "name": {
           "en": "Sport rims",
           "pl": "Sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport.png",
-        "price": 4
+        "price": 3
       },
       {
         "id": "gold",
@@ -378,7 +468,7 @@
           "pl": "Złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold.png",
-        "price": 6
+        "price": 5
       },
       {
         "id": "standard-big",
@@ -388,6 +478,16 @@
         },
         "sprite": "assets/game/car/wheels/standard/standard-big.png",
         "price": 0,
+        "size": 16
+      },
+      {
+        "id": "pink-big",
+        "name": {
+          "en": "Big pink wheels",
+          "pl": "Duże różowe koła"
+        },
+        "sprite": "assets/game/car/wheels/pink/pink-small.png",
+        "price": 2,
         "size": 16
       },
       {
@@ -419,6 +519,16 @@
         "sprite": "assets/game/car/wheels/folk/folk.png",
         "price": 0,
         "unlock": "folk-dance"
+      },
+      {
+        "id": "dragon",
+        "name": {
+          "en": "Dragon legs",
+          "pl": "Smocze nogi"
+        },
+        "sprite": "assets/game/car/wheels/dragon/dragon.png",
+        "price": 0,
+        "unlock": "red-wizard"
       }
     ],
     "upgrades": [
