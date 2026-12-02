@@ -29,8 +29,6 @@
 .key-icon { display: inline-block; width: 1.6em; height: 1.6em; margin: 0 .1em; vertical-align: -.5em; fill: currentColor; }
 .game-touch .key-icon { display: block; width: 22px; height: 22px; margin: auto; }
 body.game-car .game-touch [data-k="act"] .key-icon { width: 28px; height: 28px; }
-.game-touch .key-icon.car-only, body.game-car .game-touch .key-icon.walk-only { display: none; }   /* E: hand ↔ car door */
-body.game-car .game-touch .key-icon.car-only { display: block; }
 .game-touch button.help { position: fixed; top: calc(var(--nav-h) + 10px); right: 62px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 .game-touch button.quit { position: fixed; top: calc(var(--nav-h) + 10px); right: 12px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 body.play-mode .game-touch.enabled { display: flex; }
@@ -125,13 +123,18 @@ body.game-car .game-touch { bottom: max(14px, env(safe-area-inset-bottom)); padd
 /* full view (car game on phones): no page bar, no scrolling, the game covers the screen */
 html.game-full { overflow: hidden; }
 html.game-full .site-nav, html.game-full .skip-link { display: none; }
-html.game-full .game-hud { top: 8px; left: max(12px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 150px); overflow: hidden; }
+/* status bar across the whole top, ✕ / ? and messages under it (nothing covers the score or the car) */
+html.game-full { --full-top: max(8px, env(safe-area-inset-top)); --full-under: calc(var(--full-top) + 50px); }
+html.game-full .game-hud { top: var(--full-top); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); transform: none; max-width: none; justify-content: center; overflow: hidden; }
+html.game-full .game-hud .hud-best { display: inline; }
 html.game-full .game-canvas { pointer-events: auto; touch-action: none; }   /* taps don't reach the page below */
-html.game-full .game-toast { top: 52px; bottom: auto; }
-html.game-full .game-touch button.quit, html.game-full .game-touch button.help { top: 8px; }
+html.game-full .game-toast { top: calc(var(--full-under) + 54px); bottom: auto; }   /* under the ✕ / ? row */
+html.game-full:has(.game-rotate:not([hidden])) .game-toast { top: calc(var(--full-under) + 84px); }   /* the (taller) "turn your phone" box is in that row */
+html.game-full .game-touch button.quit, html.game-full .game-touch button.help { top: var(--full-under); }
 .game-rotate {
   position: fixed; left: 50%; top: 128px; transform: translateX(-50%); z-index: 62; width: max-content; max-width: 92vw;
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-family: var(--font-pixel); font-size: 8px; line-height: 1.6;
   color: #fff; background: rgba(11,11,11,.9); border: 2px solid #ffd34d;
 }
 .game-rotate button { font-family: inherit; font-size: 8px; color: #111; background: #ffd34d; padding: 8px; white-space: nowrap; }
+html.game-full .game-rotate { top: var(--full-under); left: max(8px, env(safe-area-inset-left)); right: 118px; transform: none; width: auto; max-width: none; min-height: 44px; }   /* next to ✕ / ? */

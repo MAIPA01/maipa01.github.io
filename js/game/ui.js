@@ -18,6 +18,9 @@ const KEY_ICONS = {
   // wave: the hand tilted 45° with two motion lines, like 👋
   wave: '<g transform="translate(14 13) rotate(-45) scale(.74) translate(-12 -12)"><path d="M13 24c-3.26 0-6.19-1.99-7.4-5.02l-3.03-7.61a1 1 0 0 1 1.27-1.3l.79.26c.56.18 1.02.61 1.24 1.16L7.25 15H8V3.25a1.25 1.25 0 0 1 2.5 0V12h1V1.25a1.25 1.25 0 0 1 2.5 0V12h1V2.75a1.25 1.25 0 0 1 2.5 0V12h1V5.75a1.25 1.25 0 0 1 2.5 0V16c0 4.42-3.58 8-8 8z"/></g>'
     + '<path d="M16.8 2.6a8.5 8.5 0 0 1 4.6 6.6M15.8 5.7a5.4 5.4 0 0 1 2.9 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  // dance: a dancer in a skirt + a note — E on the folk card
+  dance: '<circle cx="12" cy="3.4" r="2.3"/><path d="M12 7.2v4.6M12 8.6l4.8-3.4M12 8.6l-4.4 2.6M10 18.4v3.8M14 18.4l3 3.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>'
+    + '<path d="M12 10.8c-2 0-5.6 6.6-5.6 7.4h11.2c0-.8-3.6-7.4-5.6-7.4z"/><path d="M19.6 10.2v4.6a1.3 1.3 0 1 1-1-1.3V10l2.6-.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
   // car: an open car door (get in / get out) — E in the car game
   door: '<path d="M2.5 3h1.6v18H2.5z"/><path fill-rule="evenodd" transform="translate(5.6 2) skewY(-9) scale(.9 1)" '
     + 'd="M1 3.2h9.2a1 1 0 0 1 .8.4L17 10v8.6a1.4 1.4 0 0 1-1.4 1.4H2.4A1.4 1.4 0 0 1 1 18.6zM3 5.2V10h11.3l-3.9-4.8zM11.4 12v1.5h3.6V12z"/>',
@@ -41,7 +44,7 @@ export function installUI(G) {
     <div class="pad pad-left"><button class="small" data-k="pick" aria-label="Character">${keyIcon('pick')}</button><button class="small" data-k="restart" aria-label="Restart">${keyIcon('restart')}</button>
       <button class="small" data-k="challenge" aria-label="Challenge">${keyIcon('challenge')}</button><button class="small" data-k="garage" aria-label="Garage">${keyIcon('garage')}</button>
       <button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
-    <div class="pad pad-right"><button class="small" data-k="act" aria-label="Use">${keyIcon('act', 'walk-only')}${keyIcon('door', 'car-only')}</button><button class="small" data-k="wave" aria-label="Wave">${keyIcon('wave')}</button><button class="small" data-k="next" aria-label="Next level">${keyIcon('next')}</button>
+    <div class="pad pad-right"><button class="small" data-k="act" aria-label="Use">${keyIcon('act')}</button><button class="small" data-k="wave" aria-label="Wave">${keyIcon('wave')}</button><button class="small" data-k="next" aria-label="Next level">${keyIcon('next')}</button>
       <button data-k="down" aria-label="Down">▼</button><button data-k="up" aria-label="Up">▲</button><button class="jump" data-k="jump" aria-label="Jump">A</button></div>
     <button data-k="quit" class="quit" aria-label="Quit">${keyIcon('quit')}</button><button data-k="help" class="help" aria-label="Help">?</button>`);
   ui.picker = el('div', 'game-picker');
@@ -57,15 +60,14 @@ export function installUI(G) {
     menu.addEventListener('pointerdown', (e) => { if (e.target === menu) G.press('quit'); });
   });
   /** text → safe HTML; on touch screens key letters become the pictograms of the buttons (E → hand / car door, H → ?, X / ESC → ✕ icon) */
-  G.keysHTML = (text, carDoor = G.mode === 'car') => {
+  G.keysHTML = (text, eIcon = G.mode === 'car' ? 'door' : 'act') => {
     const safe = escapeHTML(text ?? '');
     if (!ui.isTouch) return safe;
     return safe.replace(KEY_RE, (m, pre, key) => {   // the ":" after the key goes too
       if (key === 'H') return `${pre}?`;
       if (key === 'X' || key === 'ESC') return pre + keyIcon('quit');
       // "E: open" → [hand] open; getting in / out of the car → [car door]
-      if (key === 'E' && carDoor) return pre + keyIcon('door');
-      return pre + keyIcon(LETTER_KEYS[key]);
+      return pre + keyIcon(key === 'E' ? eIcon : LETTER_KEYS[key]);
     });
   };
   /** the ✕ button of the character picker / garage */
@@ -95,10 +97,18 @@ export function installUI(G) {
   G.tickToast = (dt) => { if (toastLeft > 0 && toastLeft !== Infinity && (toastLeft -= dt) <= 0) G.hideToast(); };
 
   let bubbleText = null;
-  G.setBubble = (text, carDoor = false) => {
+  G.setBubble = (text, eIcon = 'act') => {
     ui.bubble.hidden = !text;
-    if (text && text !== bubbleText) ui.bubble.innerHTML = G.keysHTML(text, carDoor);
+    if (text && text !== bubbleText) ui.bubble.innerHTML = G.keysHTML(text, eIcon);
     bubbleText = text;
+  };
+  /** the E button shows what E does right here: hand (use), car door (get in / out), dancer (dance) */
+  let actIcon = 'act';
+  G.setActIcon = (kind = 'act') => {
+    if (kind === actIcon || !ui.isTouch) return;
+    actIcon = kind;
+    const b = ui.touch.querySelector('[data-k="act"]');
+    if (b) b.innerHTML = keyIcon(kind);
   };
   G.positionBubble = (x, y) => {
     if (ui.bubble.hidden) return;

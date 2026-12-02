@@ -18,6 +18,20 @@ export function installRender(G) {
     c.restore();
   };
 
+  /* A faint light rim around the character, so dark pixel art doesn't vanish on the dark page:
+     the frame's silhouette in translucent white, 1 px out in four directions, under the sprite.
+     Generated from the sprite itself (no outline in the pixel art) and nearly invisible on light backgrounds. */
+  const RIM = 'rgba(255, 255, 255, .3)';
+  const rim = document.createElement('canvas'), rimCtx = rim.getContext('2d');
+  function drawRim(img, fr, fw, fh, dx, dy, flip) {
+    const w = fw * S + 2, h = fh * S + 2;
+    if (rim.width !== w || rim.height !== h) { rim.width = w; rim.height = h; } else rimCtx.clearRect(0, 0, w, h);
+    rimCtx.globalCompositeOperation = 'source-over'; rimCtx.imageSmoothingEnabled = false;
+    G.drawSpriteFrame(img, fr, fw, fh, 1, 1, flip, S, rimCtx);
+    rimCtx.globalCompositeOperation = 'source-in'; rimCtx.fillStyle = RIM; rimCtx.fillRect(0, 0, w, h);
+    for (const [x, y] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.drawImage(rim, dx - 1 + x, dy - 1 + y);
+  }
+
   function drawCoins(ox, oy) {
     const { C } = G, cw = G.coinW(), ch = G.coinH(), H = innerHeight;
     const frames = C.frames || [0];
@@ -49,8 +63,17 @@ export function installRender(G) {
     if (p.ground) { ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(Math.round(p.x - ox) + 3, Math.round(p.y - oy + p.h) - 2, p.w - 6, 3); }
     const tired = p.wall && p.stamina < 1 && Math.floor(G.t * 10) % 2 === 0;   // blinking = no stamina
     ctx.globalAlpha = tired ? 0.45 : 1;
-    if (look.img) G.drawSpriteFrame(look.img, fr, look.fw, look.fh, dx, dy, p.facing < 0);
+    const fx = p.danceFx;   // dancing: offset / squash / spin around the feet
+    if (fx) {
+      const cx = dx + (look.fw * S) / 2, by = dy + look.fh * S;
+      ctx.save(); ctx.translate(cx + fx.dx, by + fx.dy); ctx.scale(fx.sx, fx.sy); ctx.translate(-cx, -by);
+    }
+    if (look.img) {
+      drawRim(look.img, fr, look.fw, look.fh, dx, dy, p.facing < 0);
+      G.drawSpriteFrame(look.img, fr, look.fw, look.fh, dx, dy, p.facing < 0);
+    }
     else { ctx.fillStyle = '#d11717'; ctx.fillRect(Math.round(p.x - ox), Math.round(p.y - oy), p.w, p.h); }
+    if (fx) ctx.restore();
     ctx.globalAlpha = 1;
   }
 

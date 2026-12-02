@@ -49,7 +49,10 @@ export function installInteract(G) {
     document.querySelectorAll('.game-hover').forEach((n) => { if (!it || n !== it.el) n.classList.remove('game-hover'); });
     const label = it ? bubbleText(it) : '';
     if (it && label && it.action !== 'egg') it.el?.classList.add('game-hover');
-    G.setBubble(label, it?.egg?.action === 'car-game');   // getting into the car: E = car door on phones
+    // E = car door at the car, dancer at the folk card, hand elsewhere — on the bubble and on the touch button
+    const eIcon = (label && { 'car-game': 'door', dance: 'dance' }[it?.egg?.action]) || 'act';   // a secret stays secret until found
+    G.setBubble(label, eIcon);
+    G.setActIcon(eIcon);
   };
 
   G.interact = () => {

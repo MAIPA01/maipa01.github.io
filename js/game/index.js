@@ -32,6 +32,7 @@ import { installInteract } from './interact.js';
 import { installChallenge } from './challenge.js';
 import { installHud } from './hud.js';
 import { installEggs } from './eggs.js';
+import { installDance } from './dance.js';
 import { installInput } from './input.js';
 import { installRender } from './render.js';
 import { installCarParts } from './car/parts.js';
@@ -40,7 +41,7 @@ import { installGarage } from './car/garage.js';
 
 export async function createPlayMode(cfg = {}, opts = {}) {
   const G = createContext(cfg, opts);
-  [installAudio, installUI, installProgress, installLevel, installPhysics, installCharacters, installPlayer, installEggs,
+  [installAudio, installUI, installProgress, installLevel, installPhysics, installCharacters, installPlayer, installEggs, installDance,
     installInteract, installChallenge, installHud, installRender, installInput, installCarRunner, installGarage].forEach((install) => install(G));
   const [coinImg] = await Promise.all([loadImageOrNull(G.C.sprite), installCarParts(G)]);
   G.coinImg = coinImg;

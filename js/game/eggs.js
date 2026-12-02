@@ -5,7 +5,8 @@
    = only on project.html?id=the-wizards; without "page" it works wherever "at" exists. The first time it is "found" (saved in localStorage
    "maipa-secrets") and everything with "unlock": "<egg id>" becomes
    available: characters (C) and car parts in the garage (free).
-   action "car-game" also starts the secret car game (every time).
+   action "car-game" also starts the secret car game (every time),
+   action "dance" makes the character dance (dance.js; E again stops it).
    ========================================================= */
 import { fill, overlaps } from './util.js';
 import { isEggFound, markEggFound } from '../core/levels.js';
@@ -56,6 +57,7 @@ export function installEggs(G) {
       G.updateHud(true);
     }
     if (egg.action === 'car-game') { G.startCarGame({ first }); return; }
+    if (egg.action === 'dance') { if (player.dance && !first) G.stopDance(); else G.startDance(); return; }
     if (!first) {
       const c = G.eggCount();
       player.emote = 1.6; G.blip(880, 0.05);

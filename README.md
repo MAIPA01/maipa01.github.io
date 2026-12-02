@@ -291,6 +291,7 @@ zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 
   "message": {...},   // komunikat przy pierwszym znalezieniu
   "clue": {...} }     // podpowiedź, GDZIE szukać — przy zablokowanej postaci (C) i zablokowanych częściach w garażu
 { "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
+{ "id": "folk-dance", ..., "action": "dance" }            // postać tańczy (za każdym razem; ruch albo E przerywa)
 { "id": "red-wizard", "page": "project", "pageId": "the-wizards", "at": ".pp-icon", ... }   // tylko na project.html?id=the-wizards
 ```
 `page` = rodzaj strony: `home`, `project`, `team`, `notfound`, `finale`; `pageId` = id projektu / zespołu (przy `project` / `team`).
@@ -398,8 +399,20 @@ i jedno wywołanie w `js/game/index.js`.
 
 **Na telefonie:** przyciski na dole ekranu są **piktogramami** (postać, od nowa, stoper = wyzwanie, auto = garaż, dłoń = użyj,
 machanie, ⏭ następny poziom, ✕ wyjście, ? pomoc); tymi samymi piktogramami są zastąpione litery klawiszy w napisach
-(„E: otwórz” → [dłoń] otwórz). Strzałki i **A** (skok) zostają. Menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
+(„E: otwórz” → [dłoń] otwórz). Przycisk E pokazuje, co E zrobi w tym miejscu: dłoń, **drzwi auta** (wsiadanie / wysiadanie)
+albo **tancerkę** (pole folkowe) — dopiero po znalezieniu danego easter egga. Strzałki i **A** (skok) zostają. Menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
 Gra autem włącza się na **cały ekran**: znika pasek strony, widok jest przeskalowany tak, by zmieściły się skoki z rampy,
 droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **▲** (skok) po prawej,
 **✕** i **?** u góry. Telefon obraca się poziomo, jeśli przeglądarka na to pozwala (Android/Chrome — pełny ekran);
 na iPhonie pojawia się prośba „Obróć telefon poziomo” z przyciskiem pełnego ekranu.
+
+**Taniec** (`js/game/dance.js`): na polu folkowym E = taniec dowolnej postaci z jej własnych klatek (idle / run / jump / wave),
+bez dodatkowego pixel-artu — 8 taktów à la krakowiak: hołubiec (podskok ze stuknięciem obcasami), kroki na boki, obrót
+(postać „zwęża się” i odwraca), ręce w górę; wstążki w kolorach pasiaka łowickiego i krótka melodia. Trwa 2 pętle.
+
+**Widoczność postaci:** wokół postaci jest rysowana automatycznie cieniutka (1 px), półprzezroczysta biała obwódka
+z jej własnej sylwetki (`RIM` w `js/game/render.js`) — ciemne postacie nie znikają na ciemnej stronie, na jasnej prawie jej nie widać.
+
+**Pasek nawigacji:** burger włącza się nie od stałej szerokości, tylko gdy linki nie mieszczą się w jednym rzędzie
+(najpierw próbuje ciaśniejszego odstępu) — działa przy każdej liczbie linków i każdym języku. Menu burgera przewija się,
+gdy się nie mieści, a na niskim ekranie (telefon poziomo) linki są w dwóch kolumnach.

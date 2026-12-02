@@ -99,8 +99,8 @@
           "pageId": {"type": "string", "description": "Przy page project / team: id projektu / zespołu (np. the-wizards = project.html?id=the-wizards)."},
           "action": {
             "type": "string",
-            "enum": ["unlock", "car-game"],
-            "description": "unlock (domyślne) = tylko odblokowanie; car-game = start gry autem."
+            "enum": ["unlock", "car-game", "dance"],
+            "description": "unlock (domyślne) = tylko odblokowanie; car-game = start gry autem; dance = postać tańczy (za każdym razem, E jeszcze raz przerywa)."
           },
           "hint": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."},
           "message": {"$ref": "common.schema.json#/definitions/text", "description": "Komunikat przy pierwszym znalezieniu."},

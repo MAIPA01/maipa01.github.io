@@ -17,6 +17,7 @@ import { cachedImage, clamp, fill, overlaps, pickWeighted, store } from '../util
 const VIEW_ABOVE = 430;   // full view: world px above the road (the highest ramp jump fits)
 const VIEW_MIN_W = 720;   // … and at least this much road ahead (portrait phones)
 const GROUND_PX = 108;    // screen px of asphalt below the road line: the touch buttons sit there, not on the road
+const TOP_PX = 50;        // screen px of the status bar at the top (the scene starts below it)
 
 export function installCarRunner(G) {
   const { CAR, input, player, ui } = G;
@@ -81,7 +82,7 @@ export function installCarRunner(G) {
   G.layoutCarGame = () => {
     let r;
     if (view.on) {
-      view.zoom = Math.min((innerHeight - GROUND_PX) / VIEW_ABOVE, innerWidth / VIEW_MIN_W);
+      view.zoom = Math.min((innerHeight - GROUND_PX - TOP_PX) / VIEW_ABOVE, innerWidth / VIEW_MIN_W);
       r = { x: 0, y: 0, w: innerWidth / view.zoom, h: innerHeight / view.zoom };
     } else r = carSpot() && G.rectOf(carSpot());
     if (!r || !cg.L) return;
@@ -101,7 +102,7 @@ export function installCarRunner(G) {
     if (G.mode !== 'free' || !G.carReady()) return;
     G.mode = 'car';
     document.body.classList.add('game-car');
-    G.setBubble('');
+    G.setBubble(''); G.setActIcon('door');   // E = get out
     if (G.ui.isTouch) setView(true);
     cg.road = 0;
     resetCarGame();

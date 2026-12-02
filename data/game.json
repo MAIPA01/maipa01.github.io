@@ -145,6 +145,7 @@
         "pl": "Tancerka ludowa"
       },
       "at": ".hobby-card[data-hobby=\"folk-dance\"]",
+      "action": "dance",
       "hint": {
         "en": "E: dance!",
         "pl": "E: tańczymy!"
