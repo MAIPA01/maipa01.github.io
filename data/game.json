@@ -149,6 +149,10 @@
         "en": "E: dance!",
         "pl": "E: tańczymy!"
       },
+      "clue": {
+        "en": "Rumour has it someone is folk dancing somewhere in the “Beyond code” section…",
+        "pl": "Podobno ktoś tańczy ludowo gdzieś w sekcji „Poza kodem”…"
+      },
       "message": {
         "en": "The folk dancer joins the game (C) — and her car body and wheels wait in the garage, free!",
         "pl": "Tancerka ludowa dołącza do gry (C) — a jej karoseria i koła czekają w garażu, za darmo!"
@@ -160,10 +164,16 @@
         "en": "Red Wizard",
         "pl": "Czerwony Czarownik"
       },
-      "at": "",
+      "page": "project",
+      "pageId": "the-wizards",
+      "at": ".pp-icon",
       "hint": {
         "en": "E: use magic!",
         "pl": "E: użyj magii!"
+      },
+      "clue": {
+        "en": "Rumour has it a red wizard is hiding on the page of one of my games — the one full of wizards…",
+        "pl": "Podobno czerwony czarownik ukrywa się na stronie jednej z moich gier — tej pełnej czarodziejów…"
       },
       "message": {
         "en": "Red wizard joins the game (C) — and his dragon waits in the garage, free!",
@@ -486,7 +496,7 @@
           "en": "Big pink wheels",
           "pl": "Duże różowe koła"
         },
-        "sprite": "assets/game/car/wheels/pink/pink-small.png",
+        "sprite": "assets/game/car/wheels/pink/pink-big.png",
         "price": 2,
         "size": 16
       },

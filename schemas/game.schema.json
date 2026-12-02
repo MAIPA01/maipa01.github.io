@@ -94,7 +94,9 @@
         "properties": {
           "id": {"type": "string", "description": "Id (postacie i części auta odwołują się do niego polem \"unlock\")."},
           "name": {"$ref": "common.schema.json#/definitions/text"},
-          "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać)."},
+          "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać). Pusty = jajko jeszcze nie działa i nie jest liczone."},
+          "page": {"type": "string", "enum": ["home", "project", "team", "notfound", "finale"], "description": "Na jakiej stronie jest jajko (brak = na każdej, na której istnieje \"at\")."},
+          "pageId": {"type": "string", "description": "Przy page project / team: id projektu / zespołu (np. the-wizards = project.html?id=the-wizards)."},
           "action": {
             "type": "string",
             "enum": ["unlock", "car-game"],
@@ -102,6 +104,7 @@
           },
           "hint": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."},
           "message": {"$ref": "common.schema.json#/definitions/text", "description": "Komunikat przy pierwszym znalezieniu."},
+          "clue": {"$ref": "common.schema.json#/definitions/text", "description": "Podpowiedź, gdzie szukać — przy zablokowanej postaci (C) i zablokowanych częściach auta w garażu, które odblokowuje to jajko."},
           "hidden": {"type": "boolean"}
         }
       }

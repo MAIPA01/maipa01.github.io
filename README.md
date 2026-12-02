@@ -288,9 +288,14 @@ zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 
 ```jsonc
 { "id": "folk-dance", "name": {...}, "at": ".hobby-card[data-hobby=\"folk-dance\"]",
   "hint": {...},      // dymek nad postacią — pokazuje się dopiero PO znalezieniu (przed znalezieniem nic nie zdradza)
-  "message": {...} }  // komunikat przy pierwszym znalezieniu
+  "message": {...},   // komunikat przy pierwszym znalezieniu
+  "clue": {...} }     // podpowiedź, GDZIE szukać — przy zablokowanej postaci (C) i zablokowanych częściach w garażu
 { "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
+{ "id": "red-wizard", "page": "project", "pageId": "the-wizards", "at": ".pp-icon", ... }   // tylko na project.html?id=the-wizards
 ```
+`page` = rodzaj strony: `home`, `project`, `team`, `notfound`, `finale`; `pageId` = id projektu / zespołu (przy `project` / `team`).
+Bez `page` egg działa na każdej stronie, na której istnieje `at`. Pusty `at` = egg jeszcze nie działa i nie wlicza się do licznika.
+`tools/validate-data.py` sprawdza, czy `pageId` istnieje.
 Wszystko, co ma `"unlock": "<id egga>"` (postacie w `characters`, karoserie/koła/tuning w `car`), jest zablokowane
 (czarne / „???”) do znalezienia egga, a potem darmowe. Licznik znalezionych jest w HUD, pod **C** i na stronie finału
 (aktualizuje się też po przejściu gry). Nowy egg = nowy wpis w JSON, bez zmian w kodzie.
@@ -391,7 +396,9 @@ tools/                  optimize-images.py, obfuscate-model.py, validate-data.py
 **Nowa funkcja gry:** nowy plik w `js/game/` z `export function installCośTam(G) { G.mojaFunkcja = … }`
 i jedno wywołanie w `js/game/index.js`.
 
-**Na telefonie:** przyciski na dole ekranu, menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
+**Na telefonie:** przyciski na dole ekranu są **piktogramami** (postać, od nowa, stoper = wyzwanie, auto = garaż, dłoń = użyj,
+machanie, ⏭ następny poziom, ✕ wyjście, ? pomoc); tymi samymi piktogramami są zastąpione litery klawiszy w napisach
+(„E: otwórz” → [dłoń] otwórz). Strzałki i **A** (skok) zostają. Menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
 Gra autem włącza się na **cały ekran**: znika pasek strony, widok jest przeskalowany tak, by zmieściły się skoki z rampy,
 droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **▲** (skok) po prawej,
 **✕** i **?** u góry. Telefon obraca się poziomo, jeśli przeglądarka na to pozwala (Android/Chrome — pełny ekran);

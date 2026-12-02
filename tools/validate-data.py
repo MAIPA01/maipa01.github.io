@@ -70,6 +70,11 @@ for c in chars:
     if c.get('character') and c['character'] not in cards: err(f'game: character {c["id"]} → unknown card "{c["character"]}" in characters.json')
 if game.get('defaultCharacter') and game['defaultCharacter'] not in {c['id'] for c in chars}:
     err(f'game: defaultCharacter "{game["defaultCharacter"]}" is not in "characters"')
+for e in game.get('easterEggs', []):
+    if not e.get('at'): print(f'warn: game: easter egg {e["id"]} has no "at" yet (not counted, cannot be found)')
+    if e.get('pageId') and e.get('page') not in ('project', 'team'): err(f'game: easter egg {e["id"]} → "pageId" needs "page": "project" or "team"')
+    known = projects if e.get('page') == 'project' else teams
+    if e.get('pageId') and e.get('page') in ('project', 'team') and e['pageId'] not in known: err(f'game: easter egg {e["id"]} → unknown {e["page"]} "{e["pageId"]}"')
 missing(game.get('collectible', {}).get('sprite'), 'game: collectible')
 missing(car.get('bonus', {}).get('sprite'), 'game: car.bonus')
 total = 0

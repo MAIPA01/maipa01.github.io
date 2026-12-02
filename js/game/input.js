@@ -55,6 +55,8 @@ export function installInput(G) {
   addEventListener('wheel', (e) => { if (G.active) e.preventDefault(); }, { passive: false });
   addEventListener('blur', G.releaseAll);
   addEventListener('resize', () => { if (G.active) { G.resizeCanvas(); G.scanPlatforms(); } });
+  // phones: the address bar shows / hides → the visible area changes size (not always with a resize event)
+  new ResizeObserver(() => { if (G.active) G.resizeCanvas(); }).observe(G.ui.canvas);
   document.addEventListener('portfolio:layout', () => { if (G.active) requestAnimationFrame(() => { G.scanPlatforms(); G.applyLocks(); }); });
 
   ui.touch.querySelectorAll('button').forEach((b) => {

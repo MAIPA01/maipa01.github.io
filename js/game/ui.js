@@ -6,7 +6,23 @@
    seconds = Infinity keeps it until hideToast() (used for "game over").
    Every mode change hides the previous message.
    ========================================================= */
-import { el } from './util.js';
+import { el, escapeHTML } from './util.js';
+
+/* pictograms for the touch buttons (Material Icons paths, 24×24) — the same ones replace key letters in texts on phones */
+const KEY_ICONS = {
+  pick: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  restart: 'M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',
+  challenge: 'M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z',
+  garage: 'M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z',
+  act: 'M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74a4.5 4.5 0 0 0-9 0c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z',
+  wave: 'M13 24c-3.26 0-6.19-1.99-7.4-5.02l-3.03-7.61a1 1 0 0 1 1.27-1.3l.79.26c.56.18 1.02.61 1.24 1.16L7.25 15H8V3.25a1.25 1.25 0 0 1 2.5 0V12h1V1.25a1.25 1.25 0 0 1 2.5 0V12h1V2.75a1.25 1.25 0 0 1 2.5 0V12h1V5.75a1.25 1.25 0 0 1 2.5 0V16c0 4.42-3.58 8-8 8z',
+  next: 'M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z',
+  quit: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+};
+const keyIcon = (k) => `<svg class="key-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${KEY_ICONS[k]}"/></svg>`;
+const LETTER_KEYS = { C: 'pick', R: 'restart', T: 'challenge', G: 'garage', E: 'act', F: 'wave', N: 'next' };
+/** a key letter standing on its own ("E: open", "R restart", "(C)") — never part of a word */
+const KEY_RE = /(^|[^\p{L}\p{N}])(ESC|[CRTGEFNHX])(?![\p{L}\p{N}])(:?)/gu;
 
 export function installUI(G) {
   const ui = G.ui = {};
@@ -17,12 +33,12 @@ export function installUI(G) {
   ui.toast = el('div', 'game-toast hide');
   ui.bubble = el('div', 'game-bubble');
   ui.touch = el('div', 'game-touch', `
-    <div class="pad pad-left"><button class="small" data-k="pick">C</button><button class="small" data-k="restart">R</button>
-      <button class="small" data-k="challenge">T</button><button class="small" data-k="garage">G</button>
+    <div class="pad pad-left"><button class="small" data-k="pick" aria-label="Character">${keyIcon('pick')}</button><button class="small" data-k="restart" aria-label="Restart">${keyIcon('restart')}</button>
+      <button class="small" data-k="challenge" aria-label="Challenge">${keyIcon('challenge')}</button><button class="small" data-k="garage" aria-label="Garage">${keyIcon('garage')}</button>
       <button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div>
-    <div class="pad pad-right"><button class="small" data-k="act">E</button><button class="small" data-k="wave">F</button><button class="small" data-k="next">N</button>
+    <div class="pad pad-right"><button class="small" data-k="act" aria-label="Use">${keyIcon('act')}</button><button class="small" data-k="wave" aria-label="Wave">${keyIcon('wave')}</button><button class="small" data-k="next" aria-label="Next level">${keyIcon('next')}</button>
       <button data-k="down" aria-label="Down">▼</button><button data-k="up" aria-label="Up">▲</button><button class="jump" data-k="jump" aria-label="Jump">A</button></div>
-    <button data-k="quit" class="quit" aria-label="Quit">X</button><button data-k="help" class="help" aria-label="Help">?</button>`);
+    <button data-k="quit" class="quit" aria-label="Quit">${keyIcon('quit')}</button><button data-k="help" class="help" aria-label="Help">?</button>`);
   ui.picker = el('div', 'game-picker');
   ui.garage = el('div', 'game-garage');
   ui.isTouch = matchMedia('(pointer: coarse)').matches;
@@ -35,6 +51,16 @@ export function installUI(G) {
     menu.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) G.press('quit'); });
     menu.addEventListener('pointerdown', (e) => { if (e.target === menu) G.press('quit'); });
   });
+  /** text → safe HTML; on touch screens key letters become the pictograms of the buttons (E → hand, H → ?, X / ESC → ✕ icon) */
+  G.keysHTML = (text) => {
+    const safe = escapeHTML(text ?? '');
+    if (!ui.isTouch) return safe;
+    return safe.replace(KEY_RE, (m, pre, key) => {   // the ":" after the key goes too
+      if (key === 'H') return `${pre}?`;
+      if (key === 'X' || key === 'ESC') return pre + keyIcon('quit');
+      return pre + keyIcon(LETTER_KEYS[key]);   // "E: open" → [hand] open
+    });
+  };
   /** the ✕ button of the character picker / garage */
   G.closeButton = () => `<button type="button" class="game-menu-close" data-close aria-label="${G.T().close || 'Close'}">✕</button>`;
 
@@ -42,7 +68,7 @@ export function installUI(G) {
   G.showToast = (msg, secs = 3) => {
     if (!msg) return;
     helpOpen = false;
-    ui.toast.textContent = msg;
+    ui.toast.innerHTML = G.keysHTML(msg);
     ui.toast.classList.remove('hide');
     toastLeft = secs;
   };
@@ -61,9 +87,11 @@ export function installUI(G) {
   /** called every frame by the main loop (also while menus are open) */
   G.tickToast = (dt) => { if (toastLeft > 0 && toastLeft !== Infinity && (toastLeft -= dt) <= 0) G.hideToast(); };
 
+  let bubbleText = null;
   G.setBubble = (text) => {
     ui.bubble.hidden = !text;
-    if (text) ui.bubble.textContent = text;
+    if (text && text !== bubbleText) ui.bubble.innerHTML = G.keysHTML(text);
+    bubbleText = text;
   };
   G.positionBubble = (x, y) => {
     if (ui.bubble.hidden) return;
@@ -73,7 +101,9 @@ export function installUI(G) {
 
   G.resizeCanvas = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    ui.canvas.width = Math.round(innerWidth * dpr); ui.canvas.height = Math.round(innerHeight * dpr);
+    // the drawing buffer = the real size of the canvas on screen (1 canvas px = 1 page px, otherwise everything is offset)
+    const w = ui.canvas.clientWidth || innerWidth, h = ui.canvas.clientHeight || innerHeight;
+    ui.canvas.width = Math.round(w * dpr); ui.canvas.height = Math.round(h * dpr);
     ui.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ui.ctx.imageSmoothingEnabled = false;
   };

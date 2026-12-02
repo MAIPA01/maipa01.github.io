@@ -74,7 +74,7 @@ export function isPortfolioComplete(data = site.data) {
 
 /* ---------- Easter eggs (data/game.json → easterEggs, found ones in localStorage "maipa-secrets") ---------- */
 export const SECRETS_KEY = 'maipa-secrets';
-export const eggList = (data = site.data) => (data?.game?.easterEggs || []).filter(visible);
+export const eggList = (data = site.data) => (data?.game?.easterEggs || []).filter((e) => visible(e) && e.at);  // no place yet = not counted
 export const foundEggs = () => store.get(SECRETS_KEY, {}) || {};
 export const isEggFound = (id) => !!foundEggs()[id];
 /** marks an easter egg as found; returns true the first time */

@@ -36,7 +36,7 @@ export function installCarRunner(G) {
   const groundY = () => cg.road - cg.L.contactY;   // origin y when the wheels touch the road
   const jumpPower = () => CAR.jumpVelocity * cg.fx.jumpMultiplier;
   const carSpot = () => {
-    const egg = G.eggs().find((e) => e.action === 'car-game');
+    const egg = G.pageEggs().find((e) => e.action === 'car-game');
     return egg && document.querySelector(egg.at);
   };
 

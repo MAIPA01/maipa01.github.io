@@ -40,7 +40,7 @@ export function installHud(G) {
       const level = G.isLevel() ? (p.done[G.pageKey] ? tx.levelDone : G.isUnlocked(G.pageKey) ? tx.levelOpen : tx.levelLocked) : '';
       hud.innerHTML = `<span class="hud-wallet"><span class="coin-icon"></span>${p.wallet}</span>
         ${level ? `<span class="hud-sep"></span><span>${escapeHTML(level)}</span>` : ''}
-        <span class="hud-sep"></span><span class="hud-hint">${escapeHTML(G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel)}${G.isLevel() && p.done[G.pageKey] ? ' · N →' : ''}</span>
+        <span class="hud-sep"></span><span class="hud-hint">${G.keysHTML(`${G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel}${G.isLevel() && p.done[G.pageKey] ? ' · N →' : ''}`)}</span>
         ${eggs.total ? `<span class="hud-sep"></span><span class="hud-eggs" title="Easter eggs"><i class="egg-icon"></i>${eggs.found}/${eggs.total}</span>` : ''}
         ${G.hasCar() ? carIcon : ''}`;
     }

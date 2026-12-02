@@ -1,7 +1,8 @@
 /* =========================================================
    EASTER EGGS — data/game.json → "easterEggs".
    Each egg is a place on a page (CSS selector "at"): stand on it / touch it
-   and press E. The first time it is "found" (saved in localStorage
+   and press E. "page" (+ "pageId") limits it to one page: "project" + "the-wizards"
+   = only on project.html?id=the-wizards; without "page" it works wherever "at" exists. The first time it is "found" (saved in localStorage
    "maipa-secrets") and everything with "unlock": "<egg id>" becomes
    available: characters (C) and car parts in the garage (free).
    action "car-game" also starts the secret car game (every time).
@@ -11,7 +12,10 @@ import { isEggFound, markEggFound } from '../core/levels.js';
 
 export function installEggs(G) {
   const { player } = G;
-  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && e.at);
+  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && e.at);   // all of them (counter, car)
+  const [pageType, pageId] = String(G.pageKey).split(':');
+  const onThisPage = (e) => !e.page || (e.page === pageType && (!e.pageId || e.pageId === pageId));
+  G.pageEggs = () => G.eggs().filter(onThisPage);
   G.eggFound = (id) => isEggFound(id);
   G.eggCount = () => {
     const list = G.eggs();
@@ -19,12 +23,14 @@ export function installEggs(G) {
   };
   /** for characters / car parts: locked until their easter egg is found */
   G.isUnlockedBy = (item) => !item?.unlock || isEggFound(item.unlock);
+  /** where to look for a locked character / car part: its egg's "clue" (or the general hint) */
+  G.clueFor = (item) => G.tr((G.cfg.easterEggs || []).find((e) => e.id === item?.unlock)?.clue) || G.T().lockedCharHint;
 
   /** the egg the player is standing on / touching right now */
   G.eggHere = () => {
     if (G.mode !== 'free') return null;
     const p = player;
-    for (const egg of G.eggs()) {
+    for (const egg of G.pageEggs()) {
       if (egg.action === 'car-game' && !G.carReady()) continue;
       for (const node of document.querySelectorAll(egg.at)) {
         const r = G.rectOf(node);
