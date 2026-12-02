@@ -49,7 +49,7 @@ export function installInteract(G) {
     document.querySelectorAll('.game-hover').forEach((n) => { if (!it || n !== it.el) n.classList.remove('game-hover'); });
     const label = it ? bubbleText(it) : '';
     if (it && label && it.action !== 'egg') it.el?.classList.add('game-hover');
-    G.setBubble(label);
+    G.setBubble(label, it?.egg?.action === 'car-game');   // getting into the car: E = car door on phones
   };
 
   G.interact = () => {

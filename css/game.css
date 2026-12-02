@@ -29,6 +29,8 @@
 .key-icon { display: inline-block; width: 1.6em; height: 1.6em; margin: 0 .1em; vertical-align: -.5em; fill: currentColor; }
 .game-touch .key-icon { display: block; width: 22px; height: 22px; margin: auto; }
 body.game-car .game-touch [data-k="act"] .key-icon { width: 28px; height: 28px; }
+.game-touch .key-icon.car-only, body.game-car .game-touch .key-icon.walk-only { display: none; }   /* E: hand ↔ car door */
+body.game-car .game-touch .key-icon.car-only { display: block; }
 .game-touch button.help { position: fixed; top: calc(var(--nav-h) + 10px); right: 62px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 .game-touch button.quit { position: fixed; top: calc(var(--nav-h) + 10px); right: 12px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
 body.play-mode .game-touch.enabled { display: flex; }
