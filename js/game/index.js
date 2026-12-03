@@ -59,7 +59,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     G.resizeCanvas(); G.scanPlatforms();
     if (!G.look) await G.setCharacter(G.charId, { save: false });
     G.applyLocks(); G.scanPlatforms();      // locks change the layout (hidden cards, notes) — before placing the player
-    G.spawn({ top: resumed && !session.get('maipa-spawn'), entry: resumed });
+    G.spawn({ top: resumed && !session.get('maipa-spawn'), entry: true });
     G.updateHud(true);
     G.showToast(G.text('start'), 8);
     G.blip(440, 0.1, 'square', 2);
