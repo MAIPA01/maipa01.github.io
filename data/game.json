@@ -346,12 +346,12 @@
         "price": 9
       },
       {
-        "id": "pink-rover",
+        "id": "pink-bubu-rover",
         "name": {
-          "en": "Pink Rover",
-          "pl": "Różowy Rover"
+          "en": "Pink Bubu Rover",
+          "pl": "Różowy Bubu Rover"
         },
-        "sprite": "assets/game/car/bodies/pink-rover/pink-rover.png",
+        "sprite": "assets/game/car/bodies/pink-bubu-rover/pink-bubu-rover.png",
         "price": 13,
         "wheelAnchors": [
           [
