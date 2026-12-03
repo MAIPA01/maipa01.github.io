@@ -31,7 +31,7 @@ export function installPlayer(G) {
   /** ↓ on a platform: fall through it (hold ↓ to keep falling through the next ones) */
   G.dropDown = () => {
     if (!p.ground || p.ground === document.documentElement) return;
-    G.dropEl = p.ground; G.dropTimer = 0.25; p.ground = null; p.vy = 60;
+    G.dropY = p.y + p.h; G.dropTimer = 0.25; p.ground = null; p.vy = 60;
   };
 
   G.updatePlayer = (dt) => {
@@ -76,7 +76,7 @@ export function installPlayer(G) {
     }
     if (!p.ground) {
       const vyBefore = p.vy;
-      const landed = G.fall(p, dt, G.dropEl);
+      const landed = G.fall(p, dt, G.dropY);
       if (landed) { p.jumps = 0; if (vyBefore > 500) G.burst(p.x + p.w / 2, landed.y, 4); }
     }
     animate(dt);

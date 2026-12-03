@@ -45,7 +45,7 @@ export function createContext(cfg = {}, opts = {}) {
     t: 0, frame: 0,          // seconds since start, frame counter
     platforms: [], walls: [], coins: [], particles: [],
     input: { left: false, right: false, up: false, down: false },
-    jumpBuffer: 0, coyote: 0, dropTimer: 0, dropEl: null,
+    jumpBuffer: 0, coyote: 0, dropTimer: 0, dropY: null,
     player: {
       x: 0, y: 0, vx: 0, vy: 0, w: 11 * S, h: 16 * S, facing: 1, ground: null, jumps: 0,
       anim: 'idle', animT: 0, wall: null, climbing: false, stamina: phys.climbStamina, lockT: 0, emote: 0,

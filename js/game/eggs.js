@@ -43,6 +43,23 @@ export function installEggs(G) {
     return null;
   };
 
+  /** an egg not found yet within `radius` px of the player — for the "you can hear … nearby" hint */
+  G.eggNear = (radius = 320) => {
+    if (G.mode !== 'free') return null;
+    const cx = player.x + player.w / 2, cy = player.y + player.h / 2;
+    let best = null, bestD = radius;
+    for (const egg of G.pageEggs()) {
+      if (G.eggFound(egg.id) || !egg.nearby || (egg.action === 'car-game' && !G.carReady())) continue;
+      for (const node of document.querySelectorAll(egg.at)) {
+        const r = G.rectOf(node);
+        if (!r) continue;
+        const d = Math.hypot(Math.max(r.x - cx, 0, cx - r.x - r.w), Math.max(r.y - cy, 0, cy - r.y - r.h));
+        if (d < bestD) { bestD = d; best = egg; }
+      }
+    }
+    return best;
+  };
+
   /** E on an egg */
   G.useEgg = (egg) => {
     const tx = G.T();

@@ -273,21 +273,28 @@ Strona jest poziomem: górne krawędzie elementów to platformy, a **boki strony
 | **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
 | Esc | zamyka garaż / wybór postaci, poza tym wyjście z trybu gry |
 
-**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma.
+**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma. W trybie gry nie otwierają się obrazki (galerie, postacie) ani filmy.
+Komunikaty i pomoc (H / ?) pokazują się u góry, pod paskiem statusu.
 
 **Wyzwanie (T):** teleport na górę strony, pojawiają się monety, czas rusza przy pierwszym ruchu. Zbierz wszystkie →
-rekord czasu, monety do garażu (tylko za pierwsze ukończenie) i odblokowanie następnego poziomu.
+rekord czasu, monety do garażu (tylko za pierwsze ukończenie) i odblokowanie następnego poziomu. Na koniec wyskakuje okienko
+**„Poziom ukończony”**: czas (+ rekord), monety, nazwa odblokowanego poziomu, przycisk **Następny poziom** (N / E) i **✕** (ESC).
+Po ostatnim poziomie zamiast „Następny poziom” jest „Zobacz finał”.
 W trakcie wyzwania nie da się przejść na inną stronę (ani E, ani kliknięciem), filtry projektów są wyłączone, auto jest niedostępne.
 Wyjście z trybu gry (Esc) przerywa wyzwanie.
 
 **Poziomy:** strona główna to hub. Podstrony projektów odblokowują się po kolei, w kolejności kart na stronie głównej
-(najpierw siatka projektów, potem modele 3D). Zablokowane mają kłódkę, ukończone — ptaszka. Blokady działają **tylko w trybie gry** —
+(najpierw siatka projektów, potem modele 3D). **W trybie gry zablokowane projekty są ukryte** (karty, kafelki 3D, „podobne projekty”),
+a na końcu siatki stoi karta „ZABLOKOWANE” z informacją, które wyzwanie odblokuje kolejny („ukończ wyzwanie na tej stronie” na stronie głównej).
+Odblokowany projekt „wskakuje” z animacją, gdy pojawi się na ekranie. Ukończone mają ptaszka. Na kartach projektów **nie ma monet**.
+Blokady działają **tylko w trybie gry** —
 zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 nie są poziomami (można po nich chodzić, ale nie ma wyzwania).
 
 **Easter eggi** (`data/game.json` → `easterEggs`): miejsce na stronie (selektor CSS `at`) — stań na nim / dotknij go i wciśnij **E**.
 ```jsonc
 { "id": "folk-dance", "name": {...}, "at": ".hobby-card[data-hobby=\"folk-dance\"]",
-  "hint": {...},      // dymek nad postacią — pokazuje się dopiero PO znalezieniu (przed znalezieniem nic nie zdradza)
+  "nearby": {...},    // dymek, gdy jesteś BLISKO nieznalezionego egga („Słychać w pobliżu odgłos silnika…”); na nim: „E: sprawdź”
+  "hint": {...},      // dymek nad postacią — pokazuje się PO znalezieniu
   "message": {...},   // komunikat przy pierwszym znalezieniu
   "clue": {...} }     // podpowiedź, GDZIE szukać — przy zablokowanej postaci (C) i zablokowanych częściach w garażu
 { "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
@@ -304,7 +311,8 @@ Wszystko, co ma `"unlock": "<id egga>"` (postacie w `characters`, karoserie/koł
 **Garaż (G):** zamknięty, dopóki nie znajdziesz auta („nie masz jeszcze auta”). Auto składa się z **karoserii** i **kół**
 (każde osobno do kupienia, koła mają wspólną animację obrotu) oraz **tuningu**. **Ceny są stałe** (`"price"` w monetach,
 0 = darmowe od początku) — dodanie projektów nie zmienia trudności, najwyżej zostanie graczowi trochę monet.
-Teraz wszystko kosztuje razem 173, a do zdobycia jest 187 (`python tools/validate-data.py` pokazuje sumę cen).
+Teraz do zdobycia jest **166** monet (strona główna 17 + projekty) i tyle samo kosztuje razem wszystko w garażu
+(`python tools/validate-data.py` pokazuje sumę cen).
 Domyślnie założona jest pierwsza darmowa karoseria i pierwsze darmowe koła z listy.
 
 W grze autem: przeszkody na ziemi przeskakujesz, **drony** latają tuż nad dachem — przelatują nad autem na ziemi,

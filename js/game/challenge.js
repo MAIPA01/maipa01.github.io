@@ -3,8 +3,10 @@
    on the first move. Collect all = level completed: best time,
    coins for the garage and the next level unlocked. When the last
    level is done the finale page (finale.html) is unlocked.
+   A popup sums it up: time (+ record), coins, the unlocked level,
+   "Next level" (N / E) and ✕ (ESC).
    ========================================================= */
-import { fill, fmtTime, overlaps, store } from './util.js';
+import { fill, fmtTime, overlaps, store, escapeHTML } from './util.js';
 
 export function installChallenge(G) {
   const { run, player, S } = G;
@@ -21,6 +23,51 @@ export function installChallenge(G) {
   G.challengeWon = () => G.mode === 'challenge' && run.done;
   /** R after winning: no restart — end the challenge and go to the top */
   G.finishWonChallenge = () => { if (G.challengeWon()) endChallenge(); };
+
+  /* ---------- the "level complete" popup ---------- */
+  const won = document.createElement('div');
+  won.className = 'game-won'; won.hidden = true;
+  document.body.appendChild(won);
+  let wonInfo = null;
+  won.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) G.closeWon();
+    else if (e.target.closest('[data-go]')) goOn();
+  });
+  won.addEventListener('pointerdown', (e) => { if (e.target === won) G.closeWon(); });
+
+  G.openWon = (info) => {
+    const tx = G.T();
+    wonInfo = info;
+    G.menu = 'won'; G.releaseAll();
+    const level = G.levels()[G.levelIndex(G.pageKey)];
+    const go = info.next ? `${escapeHTML(tx.wonNext)} ›` : info.finished ? `${escapeHTML(tx.wonFinale)} ›` : '';
+    won.innerHTML = `<div class="game-won-box" role="dialog" aria-label="${escapeHTML(tx.wonTitle)}">
+      ${G.closeButton()}
+      <h2>${escapeHTML(tx.wonTitle)}</h2>
+      <p class="game-won-level">${escapeHTML(level?.title || '')}</p>
+      <p class="game-won-time">${escapeHTML(fill(tx.wonTime, { time: fmtTime(info.time) }))}${info.record ? ` <b>${escapeHTML(tx.newRecord)}</b>` : ''}</p>
+      ${!info.record && info.best ? `<p class="game-won-best">${escapeHTML(fill(tx.wonBest, { time: fmtTime(info.best) }))}</p>` : ''}
+      ${info.reward ? `<p class="game-won-reward"><i class="coin-icon"></i>${escapeHTML(fill(tx.reward, { coins: info.reward }))}</p>` : ''}
+      ${info.next && info.firstTime ? `<p class="game-won-unlocked">${escapeHTML(tx.wonUnlocked)}<strong>${escapeHTML(info.next.title)}</strong></p>` : ''}
+      ${info.finished && !info.next ? `<p class="game-won-unlocked"><strong>${escapeHTML(tx.wonAllDone)}</strong></p>` : ''}
+      <div class="game-won-actions">${go ? `<button type="button" class="btn-pixel" data-go>${go}</button>` : ''}</div>
+      <small>${G.keysHTML(go ? tx.wonKeys : tx.wonKeysClose)}</small>
+    </div>`;
+    won.hidden = false;
+    won.querySelector('[data-go]')?.focus({ preventScroll: true });
+  };
+  G.closeWon = () => { if (G.menu === 'won') G.menu = null; won.hidden = true; won.innerHTML = ''; };
+  const goOn = () => {
+    const info = wonInfo;
+    G.closeWon();
+    if (info?.next) G.nextLevel();
+    else if (info?.finished) location.href = 'finale.html';
+  };
+  /** keys while the popup is open: N / E = next level, ESC = close */
+  G.wonKey = (k) => {
+    if (k === 'quit') G.closeWon();
+    else if (k === 'next' || k === 'act') goOn();
+  };
 
   /** N: go straight to the next level (in free mode — the challenge there starts only with T) */
   G.nextLevel = () => {
@@ -96,21 +143,16 @@ export function installChallenge(G) {
     }
     const next = G.levels()[G.levelIndex(G.pageKey) + 1];
     const finished = reward > 0 && G.isPortfolioComplete();
-    const parts = [fill(tx.won, { time: fmtTime(run.time) })];
-    if (record) parts.push(tx.newRecord);
-    if (reward) parts.push(fill(tx.reward, { coins: reward }));
-    if (next && reward) parts.push(fill(tx.unlocked, { level: next.title }));
-    if (finished) parts.push(tx.allDone);
-    else if (next) parts.push(fill(tx.next, { level: next.title }));
-    G.showToast(parts.join('  '), finished ? 6 : 10);
+    const info = { time: run.time, record, best: record ? run.time : best, reward, next, finished: G.isPortfolioComplete(), firstTime: reward > 0 };
+    G.hideToast();
+    setTimeout(() => { if (G.active) G.openWon(info); }, 1200);   // first a moment of fireworks
 
     player.emote = 3;
     for (let i = 0; i < 6; i++) {
       setTimeout(() => { G.burst(scrollX + Math.random() * innerWidth, scrollY + innerHeight * 0.3, 18); G.blip(523 * (1 + i / 6), 0.1); }, i * 140);
     }
     setTimeout(() => { if (G.mode === 'challenge' && run.done) endChallenge(); }, 3500);
-    // last level done → the finale page
-    if (finished) setTimeout(() => { if (G.active) location.href = 'finale.html'; }, 4200);
+    if (finished) G.blip(880, 0.3, 'square', 2);
     G.applyLocks();
     G.updateHud(true);
   }

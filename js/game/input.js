@@ -18,6 +18,7 @@ export function installInput(G) {
     // menus first: ESC closes the menu instead of quitting the game
     if (G.menu === 'picker') { G.pickerKey(k); return; }
     if (G.menu === 'garage') { G.garageKey(k); return; }
+    if (G.menu === 'won') { G.wonKey(k); return; }
     if (k === 'quit') { G.stop(); return; }
     if (k === 'help') { G.toggleHelp(); return; }
     if (k in input) { input[k] = true; if (k !== 'down') G.markRun(); }

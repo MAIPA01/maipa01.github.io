@@ -50,7 +50,7 @@ export function installUI(G) {
   ui.picker = el('div', 'game-picker');
   ui.garage = el('div', 'game-garage');
   ui.isTouch = matchMedia('(pointer: coarse)').matches;
-  if (ui.isTouch) { ui.touch.classList.add('enabled'); ui.toast.classList.add('touch'); }
+  if (ui.isTouch) { ui.touch.classList.add('enabled'); document.documentElement.classList.add('game-touchui'); }
   ui.playNodes = [ui.canvas, ui.hud, ui.toast, ui.bubble, ui.touch];
   [...ui.playNodes, ui.picker, ui.garage].forEach((n) => { n.hidden = true; document.body.appendChild(n); });
   // menus close with their ✕ button or a tap on the dark background (phones have no ESC)
@@ -97,9 +97,10 @@ export function installUI(G) {
   G.tickToast = (dt) => { if (toastLeft > 0 && toastLeft !== Infinity && (toastLeft -= dt) <= 0) G.hideToast(); };
 
   let bubbleText = null;
-  G.setBubble = (text, eIcon = 'act') => {
+  G.setBubble = (text, eIcon = 'act', near = false) => {
     ui.bubble.hidden = !text;
     if (text && text !== bubbleText) ui.bubble.innerHTML = G.keysHTML(text, eIcon);
+    ui.bubble.classList.toggle('near', near);   // a hint, not an action (dashed, yellow)
     bubbleText = text;
   };
   /** the E button shows what E does right here: hand (use), car door (get in / out), dancer (dance) */

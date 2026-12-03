@@ -38,7 +38,7 @@ export function installInteract(G) {
       case 'open-team': return tx.openProject;
       case 'back': return tx.back;
       case 'select-character': return fill(tx.pickHere, { name: characterForCard(it.el.dataset.char)?.name || '' });
-      case 'egg': return G.eggFound(it.egg.id) ? G.tr(it.egg.hint) || tx.open : '';   // stays secret until found
+      case 'egg': return G.eggFound(it.egg.id) ? G.tr(it.egg.hint) || tx.open : tx.eggCheck;   // not found yet: just "E: check"
       default: return tx.open;
     }
   };
@@ -50,7 +50,11 @@ export function installInteract(G) {
     const label = it ? bubbleText(it) : '';
     if (it && label && it.action !== 'egg') it.el?.classList.add('game-hover');
     // E = car door at the car, dancer at the folk card, hand elsewhere — on the bubble and on the touch button
-    const eIcon = (label && { 'car-game': 'door', dance: 'dance' }[it?.egg?.action]) || 'act';   // a secret stays secret until found
+    const found = it?.action === 'egg' && G.eggFound(it.egg.id);
+    const eIcon = (found && { 'car-game': 'door', dance: 'dance' }[it.egg.action]) || 'act';   // a secret stays secret until found
+    // nothing to do here, but an egg not found yet is close: "you can hear an engine nearby…"
+    const near = !label && G.eggNear();
+    if (near) { G.setBubble(G.tr(near.nearby), 'act', true); G.setActIcon('act'); return; }
     G.setBubble(label, eIcon);
     G.setActIcon(eIcon);
   };

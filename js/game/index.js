@@ -74,7 +74,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     G.active = false;
     cancelAnimationFrame(raf);
     opts.onActiveChange?.(false);
-    G.closePicker(); G.closeGarage(); G.hideToast(); G.setBubble('');
+    G.closePicker(); G.closeGarage(); G.closeWon(); G.hideToast(); G.setBubble('');
     G.mode = 'free'; G.coins = []; G.particles = []; G.run.start = null; G.run.done = false;
     document.body.classList.remove('play-mode', 'game-challenge', 'game-car');
     G.ui.playNodes.forEach((n) => { n.hidden = true; });
@@ -101,7 +101,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     if (G.frame % 20 === 0) G.scanPlatforms();
     G.tickToast(dt);                       // messages disappear even while a menu is open
     if (G.menu === 'picker') G.drawPicker(dt);
-    else if (!G.menu) update(dt);
+    else if (!G.menu || G.menu === 'won') update(dt);   // the fireworks go on behind the "level complete" popup
     if (G.mode === 'car') G.carCamera(dt); else G.camera(dt);
     G.draw();
     raf = requestAnimationFrame(loop);
@@ -109,7 +109,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
 
   function update(dt) {
     G.jumpBuffer -= dt; G.coyote -= dt; G.dropTimer -= dt;
-    if (G.dropTimer <= 0) G.dropEl = null;
+    if (G.dropTimer <= 0) G.dropY = null;
     if (G.mode === 'car') G.updateCarGame(dt);
     else {
       G.updatePlayer(dt);

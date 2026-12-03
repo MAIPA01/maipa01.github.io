@@ -104,6 +104,7 @@
           },
           "hint": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."},
           "message": {"$ref": "common.schema.json#/definitions/text", "description": "Komunikat przy pierwszym znalezieniu."},
+          "nearby": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek, gdy postać jest blisko nieznalezionego jajka (np. „Słychać w pobliżu odgłos silnika…”). Na samym jajku: „E: sprawdź”."},
           "clue": {"$ref": "common.schema.json#/definitions/text", "description": "Podpowiedź, gdzie szukać — przy zablokowanej postaci (C) i zablokowanych częściach auta w garażu, które odblokowuje to jajko."},
           "hidden": {"type": "boolean"}
         }

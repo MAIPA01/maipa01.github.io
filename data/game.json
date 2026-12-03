@@ -132,6 +132,10 @@
         "pl": "Sekretne auto"
       },
       "at": ".band-1",
+      "nearby": {
+        "en": "You can hear an engine running nearby…",
+        "pl": "Słychać w pobliżu odgłos silnika…"
+      },
       "action": "car-game",
       "hint": {
         "en": "E: drive",
@@ -145,6 +149,10 @@
         "pl": "Tancerka ludowa"
       },
       "at": ".hobby-card[data-hobby=\"folk-dance\"]",
+      "nearby": {
+        "en": "You can hear folk music nearby…",
+        "pl": "Słychać w pobliżu muzykę ludową…"
+      },
       "action": "dance",
       "hint": {
         "en": "E: dance!",
@@ -168,6 +176,10 @@
       "page": "project",
       "pageId": "the-wizards",
       "at": ".pp-icon",
+      "nearby": {
+        "en": "You can sense magic nearby…",
+        "pl": "Czuć w pobliżu magię…"
+      },
       "hint": {
         "en": "E: use magic!",
         "pl": "E: użyj magii!"
@@ -218,12 +230,11 @@
     ".tool-group",
     ".lang-card",
     ".hobby-card",
-    ".journey-head"
+    ".journey-head",
+    ".game-lock-card"
   ],
   "coinsOn": [
-    ".project-card",
     ".skill-card",
-    ".model-tile",
     ".character-card",
     ".pp-block",
     ".pp-gallery-item",
@@ -236,9 +247,7 @@
     ".model-tile": "open-project",
     ".pp-back": "back",
     ".social-link": "click",
-    ".render-tile": "click",
     ".filter-chip": "click",
-    ".pp-gallery-item": "click",
     ".character-card": "select-character",
     ".pp-team-head": "open-team",
     ".pp-related-card": "open-project"
@@ -292,7 +301,7 @@
           "pl": "Północ"
         },
         "sprite": "assets/game/car/bodies/midnight/midnight.png",
-        "price": 8
+        "price": 7
       },
       {
         "id": "sunset",
@@ -301,7 +310,7 @@
           "pl": "Zachód słońca"
         },
         "sprite": "assets/game/car/bodies/sunset/sunset.png",
-        "price": 8
+        "price": 7
       },
       {
         "id": "mint",
@@ -310,25 +319,25 @@
           "pl": "Mięta"
         },
         "sprite": "assets/game/car/bodies/mint/mint.png",
-        "price": 8
+        "price": 7
       },
       {
         "id": "maipa-chan",
         "name": "Maipa-Chan",
         "sprite": "assets/game/car/bodies/maipa-chan/maipa-chan.png",
-        "price": 10
+        "price": 9
       },
       {
         "id": "remi",
         "name": "Remi",
         "sprite": "assets/game/car/bodies/remi/remi.png",
-        "price": 10
+        "price": 9
       },
       {
         "id": "maipa-senpai",
         "name": "Maipa-Senpai",
         "sprite": "assets/game/car/bodies/maipa-senpai/maipa-senpai.png",
-        "price": 10
+        "price": 9
       },
       {
         "id": "pink-rover",
@@ -337,7 +346,7 @@
           "pl": "Różowy Rover"
         },
         "sprite": "assets/game/car/bodies/pink-rover/pink-rover.png",
-        "price": 15,
+        "price": 13,
         "wheelAnchors": [
           [
             7.45,
@@ -357,7 +366,7 @@
         "id": "monster-truck",
         "name": "Monster Truck",
         "sprite": "assets/game/car/bodies/monster-truck/monster-truck.png",
-        "price": 20,
+        "price": 16,
         "wheelAnchors": [
           [
             7,
@@ -443,7 +452,7 @@
           "pl": "Małe złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold-small.png",
-        "price": 5
+        "price": 4
       },
       {
         "id": "standard",
@@ -479,7 +488,7 @@
           "pl": "Złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold.png",
-        "price": 5
+        "price": 4
       },
       {
         "id": "standard-big",
@@ -508,7 +517,7 @@
           "pl": "Duże sportowe felgi"
         },
         "sprite": "assets/game/car/wheels/sport/sport-big.png",
-        "price": 6,
+        "price": 5,
         "size": 16
       },
       {
@@ -518,7 +527,7 @@
           "pl": "Duże złote felgi"
         },
         "sprite": "assets/game/car/wheels/gold/gold-big.png",
-        "price": 8,
+        "price": 7,
         "size": 16
       },
       {
@@ -554,7 +563,7 @@
           "pl": "Auto skacze o 22% wyżej."
         },
         "icon": "assets/game/car/upgrades/springs/springs.png",
-        "price": 15,
+        "price": 13,
         "effect": {
           "jumpMultiplier": 1.22
         }
@@ -570,7 +579,7 @@
           "pl": "Drugi skok w powietrzu."
         },
         "icon": "assets/game/car/upgrades/double-jump/double-jump.png",
-        "price": 25,
+        "price": 22,
         "effect": {
           "airJumps": 1
         }
@@ -586,7 +595,7 @@
           "pl": "Przetrwaj jedną kraksę na przejazd."
         },
         "icon": "assets/game/car/upgrades/shield/shield.png",
-        "price": 25,
+        "price": 22,
         "effect": {
           "shields": 1
         }
