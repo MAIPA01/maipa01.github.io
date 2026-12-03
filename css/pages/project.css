@@ -29,6 +29,12 @@
 .pp-play-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #ccc;
   background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.75)), var(--poster, none) center / cover, repeating-linear-gradient(45deg, #121212 0 12px, #0d0d0d 12px 24px); }
 .pp-play-start small { font-size: 13px; max-width: 80%; }
+/* play mode (P): the web build can't be started — a note instead of the button */
+.pp-play-blocked { display: none; }
+body.play-mode .pp-play-start { cursor: not-allowed; }
+body.play-mode .pp-play-start .btn-pixel, body.play-mode .pp-play-start small:not(.pp-play-blocked) { display: none; }
+body.play-mode .pp-play-blocked { display: block; padding: 10px 14px; font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; color: #ffd34d; background: rgba(0,0,0,.75); }
+body.play-mode :is(.pp-fullscreen, .pp-newtab) { opacity: .4; cursor: not-allowed; }
 .pp-play-start:hover .btn-pixel { background: #e52222; transform: translateY(-2px); }
 .pp-play-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pp-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }

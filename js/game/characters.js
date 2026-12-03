@@ -48,18 +48,27 @@ export function installCharacters(G) {
     const eggs = G.eggCount();
     ui.picker.innerHTML = `<div class="game-picker-box" role="dialog" aria-label="${escapeHTML(tx.pick)}">
       ${G.closeButton()}<h2>${escapeHTML(tx.pick)}</h2>
-      <div class="game-picker-list">${list.map((c, i) => `<button type="button" class="game-picker-item${c.locked ? ' locked' : ''}" data-i="${i}" aria-pressed="${i === pickIndex}"${c.locked ? ` title="${escapeHTML(tx.lockedCharHint)}"` : ''}>
+      <div class="game-picker-list">${list.map((c, i) => `<button type="button" class="game-picker-item${c.locked ? ' locked' : ''}" data-i="${i}" aria-pressed="${i === pickIndex}"${c.locked ? ` title="${escapeHTML(G.clueFor(c))}"` : ''}>
         <canvas width="16" height="16"></canvas>${escapeHTML(c.locked ? tx.lockedChar : c.name)}</button>`).join('')}</div>
-      <small>${escapeHTML(G.text('pickHint'))}</small>
+      <p class="game-clue" hidden></p>
+      <small>${G.keysHTML(G.text('pickHint'))}</small>
       ${eggs.total ? `<small class="game-picker-eggs"><i class="egg-icon"></i>${eggs.found}/${eggs.total}</small>` : ''}</div>`;
     ui.picker.hidden = false;
     ui.picker.querySelectorAll('.game-picker-item').forEach((b) => b.addEventListener('click', () => { pickIndex = +b.dataset.i; confirm(); }));
     list.forEach(spriteFor);
+    showClue();
+  };
+  /** a locked character is selected: where to find it (like the empty garage tells where the car is) */
+  const showClue = () => {
+    const c = characters()[pickIndex], box = ui.picker.querySelector('.game-clue');
+    if (!box) return;
+    box.hidden = !c?.locked;
+    box.textContent = c?.locked ? G.clueFor(c) : '';
   };
   G.closePicker = () => { if (G.menu === 'picker') G.menu = null; ui.picker.hidden = true; ui.picker.innerHTML = ''; };
   const confirm = () => {
     const c = characters()[pickIndex];
-    if (c?.locked) { G.errorSound(); G.showToast(`${G.T().lockedChar} — ${G.T().lockedCharHint}`, 2.5); return; }
+    if (c?.locked) { G.errorSound(); showClue(); ui.picker.querySelector('.game-clue')?.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 180, iterations: 2 }); ui.picker.querySelectorAll('.game-picker-item').forEach((b, i) => b.setAttribute('aria-pressed', String(i === pickIndex))); return; }
     G.closePicker();
     if (c) G.setCharacter(c.id, { announce: true });
   };
@@ -71,6 +80,7 @@ export function installCharacters(G) {
     if (k === 'act' || k === 'jump') { confirm(); return; }
     if (k === 'pick' || k === 'quit') { G.closePicker(); return; }
     ui.picker.querySelectorAll('.game-picker-item').forEach((b, i) => b.setAttribute('aria-pressed', String(i === pickIndex)));
+    showClue();
   };
 
   /** animates the small previews: idle, the selected one waves; locked = black silhouette */

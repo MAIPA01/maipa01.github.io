@@ -22,7 +22,8 @@ export function installHud(G) {
         const total = G.coins.filter((c) => c.alive || c.taken).length, got = G.coins.filter((c) => c.taken).length;
         const best = store.get(`maipa-best:${G.pageKey}`);
         hud.innerHTML = `<span class="coin-icon"></span><span class="hud-count">${got}/${total}</span><span class="hud-sep"></span>
-          <span class="hud-time"></span>${best ? `<span class="hud-best">${escapeHTML(tx.best)} ${fmtTime(best)}</span>` : ''}`;
+          <span class="hud-time"></span>${best ? `<span class="hud-best">${escapeHTML(tx.best)} ${fmtTime(best)}</span>` : ''}
+          <span class="hud-sep"></span><span class="hud-hint">${G.keysHTML(tx.hintChallenge)}</span>`;
       }
       const time = hud.querySelector('.hud-time');
       if (time) time.textContent = `${tx.time} ${fmtTime(G.run.time)}`;
@@ -40,7 +41,7 @@ export function installHud(G) {
       const level = G.isLevel() ? (p.done[G.pageKey] ? tx.levelDone : G.isUnlocked(G.pageKey) ? tx.levelOpen : tx.levelLocked) : '';
       hud.innerHTML = `<span class="hud-wallet"><span class="coin-icon"></span>${p.wallet}</span>
         ${level ? `<span class="hud-sep"></span><span>${escapeHTML(level)}</span>` : ''}
-        <span class="hud-sep"></span><span class="hud-hint">${escapeHTML(G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel)}${G.isLevel() && p.done[G.pageKey] ? ' · N →' : ''}</span>
+        <span class="hud-sep"></span><span class="hud-hint">${G.keysHTML(`${G.isLevel() ? tx.hintFree : tx.hintFreeNoLevel}${G.isLevel() && p.done[G.pageKey] ? ' · N →' : ''}`)}</span>
         ${eggs.total ? `<span class="hud-sep"></span><span class="hud-eggs" title="Easter eggs"><i class="egg-icon"></i>${eggs.found}/${eggs.total}</span>` : ''}
         ${G.hasCar() ? carIcon : ''}`;
     }

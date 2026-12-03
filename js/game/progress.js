@@ -8,6 +8,9 @@
    Levels: home page = hub, then every project page in the order of the
    cards. A level is unlocked when the previous one is done. Locks only
    exist while the play mode is on — normal visitors can browse everything.
+   In the play mode a locked project is hidden (cards, 3D tiles, related
+   cards); a "locked" card says which challenge opens the next one, and a
+   project that just got unlocked pops in when it comes into view.
    ========================================================= */
 import { store, fill } from './util.js';
 import { PROGRESS_KEY, readProgress, isPortfolioComplete } from '../core/levels.js';
@@ -36,17 +39,68 @@ export function installProgress(G) {
       return id ? `project:${id}` : null;
     } catch { return null; }
   };
-  G.clearLocks = () => document.querySelectorAll('.game-locked, .game-done').forEach((n) => n.classList.remove('game-locked', 'game-done'));
+  const wasHidden = new WeakSet();   // cards hidden earlier in this visit → pop in once unlocked
+  const appear = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('game-appear');
+    appear.unobserve(e.target);
+    G.blip(784, 0.08, 'square', 2);
+  }), { threshold: 0.4 });
+  G.clearLocks = () => {
+    document.querySelectorAll('.game-locked, .game-done').forEach((n) => n.classList.remove('game-locked', 'game-done'));
+    document.querySelectorAll('.game-lock-card, .game-lock-note').forEach((n) => n.remove());
+    document.querySelectorAll('.filter-chip[data-all]').forEach((b) => {   // the filters count everything again
+      b.hidden = false; b.querySelector('.count').textContent = b.dataset.all; delete b.dataset.all;
+    });
+  };
+  /** play mode: the filters count only the projects you can see; empty ones disappear */
+  const recountFilters = () => {
+    const cards = [...document.querySelectorAll('.projects-grid .project-card')].filter((c) => !c.classList.contains('game-locked'));
+    let activeGone = false;
+    document.querySelectorAll('.filter-chip').forEach((b) => {
+      const f = b.dataset.filter, count = b.querySelector('.count');
+      if (!count) return;
+      const n = cards.filter((c) => f === '*' || c.dataset.category === f || (f === '@playstore' && c.dataset.play === '1')).length;
+      b.dataset.all ??= count.textContent;
+      count.textContent = n;
+      b.hidden = !n && f !== '*';
+      if (b.hidden && b.getAttribute('aria-pressed') === 'true') activeGone = true;
+    });
+    if (activeGone) document.querySelector('.filter-chip[data-filter="*"]')?.click();
+  };
   G.applyLocks = () => {
     G.clearLocks();
     if (!G.active) return;
+    const tx = G.T();
     const { done } = G.progress();
+    const groups = new Map();   // grid → its first locked level (for the "locked" card)
     document.querySelectorAll('.project-card[data-id], .model-tile[data-id], .pp-related-card[data-pid]').forEach((n) => {
       const key = `project:${n.dataset.id || n.dataset.pid}`;
       if (!G.isLevel(key)) return;
-      n.classList.toggle('game-locked', !G.isUnlocked(key));
+      const locked = !G.isUnlocked(key);
+      n.classList.toggle('game-locked', locked);
       n.classList.toggle('game-done', !!done[key]);
+      if (locked && n.matches('.pp-related-card')) {   // related projects stay, with a note what unlocks them
+        n.insertAdjacentHTML('beforeend', `<span class="game-lock-note">${G.keysHTML(fill(tx.relatedLocked, { level: G.previousLevel(key)?.title || '' }))}</span>`);
+      } else if (locked) {
+        wasHidden.add(n);
+        const grid = n.parentElement;
+        if (!groups.has(grid) || G.levelIndex(key) < G.levelIndex(groups.get(grid))) groups.set(grid, key);
+      } else if (wasHidden.has(n)) {
+        wasHidden.delete(n);
+        appear.observe(n);
+      }
     });
+    // one "locked" card per grid: which challenge unlocks the next project
+    groups.forEach((key, grid) => {
+      const prev = G.previousLevel(key);
+      const here = prev?.key === G.pageKey;
+      const card = document.createElement('div');
+      card.className = 'game-lock-card';
+      card.innerHTML = `<strong>${G.keysHTML(tx.sectionLocked)}</strong><span>${G.keysHTML(here ? tx.unlockHere : fill(tx.unlockAt, { level: prev?.title || '' }))}</span>`;
+      grid.appendChild(card);
+    });
+    recountFilters();
   };
 
   /** true (and a message) when leaving the page is not allowed right now */

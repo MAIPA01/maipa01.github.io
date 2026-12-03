@@ -9,7 +9,10 @@ import { $, $$, esc } from './dom.js';
    Lightbox (single image or gallery with ← →)
    ========================================================= */
 const lb = { list: [], i: 0 };
+/** play mode (P): the page is a level — no image viewer and no videos then */
+export const inPlayMode = () => document.body.classList.contains('play-mode');
 export function openLightbox(list, index = 0) {
+  if (inPlayMode()) return;
   lb.list = Array.isArray(list) ? list : [list];
   lb.i = index;
   showLightboxItem();
@@ -41,6 +44,7 @@ export function parseVideo(url) {
   return null;
 }
 export function openVideo(url, title = '') {
+  if (inPlayMode()) return;
   const v = parseVideo(url);
   if (!v) { window.open(url, '_blank', 'noopener'); return; }
   const box = $('.video-modal');

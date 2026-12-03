@@ -94,18 +94,23 @@
         "properties": {
           "id": {"type": "string", "description": "Id (postacie i części auta odwołują się do niego polem \"unlock\")."},
           "name": {"$ref": "common.schema.json#/definitions/text"},
-          "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać)."},
+          "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać). Pusty = jajko jeszcze nie działa i nie jest liczone."},
+          "page": {"type": "string", "enum": ["home", "project", "team", "notfound", "finale"], "description": "Na jakiej stronie jest jajko (brak = na każdej, na której istnieje \"at\")."},
+          "pageId": {"type": "string", "description": "Przy page project / team: id projektu / zespołu (np. the-wizards = project.html?id=the-wizards)."},
           "action": {
             "type": "string",
-            "enum": ["unlock", "car-game"],
-            "description": "unlock (domyślne) = tylko odblokowanie; car-game = start gry autem."
+            "enum": ["unlock", "car-game", "dance"],
+            "description": "unlock (domyślne) = tylko odblokowanie; car-game = start gry autem; dance = postać tańczy (za każdym razem, E jeszcze raz przerywa)."
           },
           "hint": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek nad postacią — pokazuje się dopiero PO znalezieniu."},
           "message": {"$ref": "common.schema.json#/definitions/text", "description": "Komunikat przy pierwszym znalezieniu."},
+          "nearby": {"$ref": "common.schema.json#/definitions/text", "description": "Dymek, gdy postać jest blisko nieznalezionego jajka (np. „Słychać w pobliżu odgłos silnika…”). Na samym jajku: „E: sprawdź”."},
+          "clue": {"$ref": "common.schema.json#/definitions/text", "description": "Podpowiedź, gdzie szukać — przy zablokowanej postaci (C) i zablokowanych częściach auta w garażu, które odblokowuje to jajko."},
           "hidden": {"type": "boolean"}
         }
       }
     },
+    "spawnAt": {"type": "object", "description": "Gdzie ląduje postać po wejściu na stronę danego rodzaju: selektor CSS albo lista (pierwszy istniejący), np. project: blok „O projekcie”, a jak go nie ma — pierwszy blok.", "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}, "propertyNames": {"enum": ["home", "project", "team", "notfound", "finale"]}},
     "platforms": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, których górne krawędzie są platformami."},
     "coinsOn": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, nad którymi pojawiają się monety w wyzwaniu."},
     "interact": {

@@ -8,12 +8,19 @@ import { clamp, session } from './util.js';
 export function installPlayer(G) {
   const { phys, input, player: p, S } = G;
 
-  /** puts the player at the top of the page, or above the card we came from */
-  G.spawn = ({ top = false } = {}) => {
+  /** puts the player at the top of the page, or above the card we came from;
+      entry = the game starts on this page (P, or came here playing): land on its "spawnAt" block
+      (project pages: "About the project") — unless you have already scrolled past it */
+  G.spawn = ({ top = false, entry = false } = {}) => {
     const navH = document.querySelector('.site-nav')?.offsetHeight || 0;
     const sp = session.get('maipa-spawn');
     let target = null;
     if (!top && sp && sp.page === G.pageKey) { target = document.querySelector(sp.sel); session.remove('maipa-spawn'); }
+    if (!target && entry) {   // the first selector from "spawnAt" that exists on this page
+      const at = [G.cfg.spawnAt?.[String(G.pageKey).split(':')[0]] || []].flat().map((s) => document.querySelector(s)).find(Boolean);
+      const ar = at && G.rectOf(at);
+      if (ar && ar.y > scrollY + navH - 10) target = at;   // still below the top of the screen
+    }
     const r = target && G.rectOf(target);
     if (r) {
       window.scrollTo({ top: Math.max(0, r.y - innerHeight * 0.45), behavior: 'instant' });
@@ -24,20 +31,21 @@ export function installPlayer(G) {
       p.x = clamp(innerWidth * 0.5 - p.w / 2, 10, innerWidth - p.w - 10);
       p.y = (top ? 0 : scrollY) + navH + 30;
     }
-    Object.assign(p, { vx: 0, vy: 0, ground: null, jumps: 0, wall: null, stamina: phys.climbStamina, emote: 0 });
+    Object.assign(p, { vx: 0, vy: 0, ground: null, jumps: 0, wall: null, stamina: phys.climbStamina, emote: 0, dance: null, danceFx: null });
     G.burst(p.x + p.w / 2, p.y + p.h / 2, 14);
   };
 
   /** ↓ on a platform: fall through it (hold ↓ to keep falling through the next ones) */
   G.dropDown = () => {
     if (!p.ground || p.ground === document.documentElement) return;
-    G.dropEl = p.ground; G.dropTimer = 0.25; p.ground = null; p.vy = 60;
+    G.dropY = p.y + p.h; G.dropTimer = 0.25; p.ground = null; p.vy = 60;
   };
 
   G.updatePlayer = (dt) => {
     const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     p.lockT -= dt;
     if (p.emote > 0) p.emote = (dir || !p.ground || G.jumpBuffer > 0) ? 0 : p.emote - dt;
+    if (p.dance && (dir || !p.ground || G.jumpBuffer > 0)) G.stopDance();   // moving ends the dance
     if (p.ground) p.stamina = phys.climbStamina;
 
     if (p.wall && updateWall(dt, dir)) { animate(dt); return; }
@@ -75,7 +83,7 @@ export function installPlayer(G) {
     }
     if (!p.ground) {
       const vyBefore = p.vy;
-      const landed = G.fall(p, dt, G.dropEl);
+      const landed = G.fall(p, dt, G.dropY);
       if (landed) { p.jumps = 0; if (vyBefore > 500) G.burst(p.x + p.w / 2, landed.y, 4); }
     }
     animate(dt);
@@ -127,6 +135,8 @@ export function installPlayer(G) {
   }
 
   function animate(dt) {
+    if (p.dance && G.updateDance(dt)) return;   // dance.js picks the frames
+    p.danceFx = null;
     let next;
     if (p.wall) next = p.climbing ? 'climb' : 'wallslide';
     else if (!p.ground) next = p.vy < 0 ? 'jump' : 'fall';

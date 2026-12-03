@@ -6,24 +6,26 @@
    ========================================================= */
 export function installPhysics(G) {
   /** lands the body on the highest platform crossed since prevBottom */
-  G.landCheck = (b, prevBottom, ignoreEl) => {
+  G.landCheck = (b, prevBottom, ignoreY = null) => {
     const bottom = b.y + b.h;
     let hit = null;
     for (const q of G.platforms) {
-      if (q.el === ignoreEl) continue;
+      if (ignoreY !== null && Math.abs(q.y - ignoreY) <= 3) continue;   // dropping through (every platform at that height)
       if (b.x + b.w <= q.x + 2 || b.x >= q.x + q.w - 2) continue;
-      if (prevBottom <= q.y + 1 && bottom >= q.y && (!hit || q.y < hit.y)) hit = q;
+      // a platform that moved up since the last scan (page still settling) still catches a body that was above it
+      if (prevBottom <= Math.max(q.y, q.py ?? q.y) + 1 && bottom >= q.y && (!hit || q.y < hit.y)) hit = q;
     }
     if (hit) { b.y = hit.y - b.h; b.vy = 0; b.ground = hit.el; }
     return hit;
   };
 
-  /** gravity + landing; ignoreEl = platform we are dropping through (↓) */
-  G.fall = (b, dt, ignoreEl) => {
+  /** gravity + landing; ignoreY = height of the platform(s) we are dropping through (↓) —
+      all of them: standing across two cards (or a card and the block inside it) used to keep you up */
+  G.fall = (b, dt, ignoreY) => {
     const prevBottom = b.y + b.h;
     b.vy = Math.min(b.vy + G.phys.gravity * dt, G.phys.maxFallSpeed);
     b.y += b.vy * dt;
-    const hit = b.vy >= 0 ? G.landCheck(b, prevBottom, ignoreEl) : null;
+    const hit = b.vy >= 0 ? G.landCheck(b, prevBottom, ignoreY) : null;
     if (b.y < 0) { b.y = 0; b.vy = Math.max(0, b.vy); }
     return hit;
   };

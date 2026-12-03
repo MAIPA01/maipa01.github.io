@@ -29,7 +29,7 @@ export {
   personLink, teamLogoHTML, categoryOf, projectCardHTML, homeProjectOrder,
 } from './content.js';
 export { markdown, inlineMD, loadMarkdownFiles } from './markdown.js';
-export { openLightbox, parseVideo, openVideo, hydrateVideoCovers } from './media.js';
+export { openLightbox, parseVideo, openVideo, hydrateVideoCovers, inPlayMode } from './media.js';
 export { loadModelViewer, resolveModelUrl, mountModel } from './viewer3d.js';
 export {
   PROJECT_LAYOUTS, projectVideos, projectBlocks, galleryItems, levelList, readProgress, isPortfolioComplete,

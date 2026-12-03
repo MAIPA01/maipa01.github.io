@@ -35,7 +35,7 @@ export function renderChrome(page) {
           <ul class="lang-menu" hidden></ul>
         </div>
         <button class="btn-pixel play-toggle" type="button" data-i18n-attr="title:nav.playTitle" title="Play this page (P)">
-          <span class="mini-sprite" aria-hidden="true"></span><span class="play-label" data-i18n="nav.play">Play</span>
+          <span class="mini-sprite" aria-hidden="true"></span><span class="play-label" data-i18n="nav.play">Play</span><span class="play-label-stop" data-i18n="nav.playStop">Leave</span><kbd class="key-hint" aria-hidden="true">P</kbd>
         </button>
       </div>
     </nav>`;
@@ -122,7 +122,29 @@ export function initNav() {
   toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
   $$('.nav-links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-  addEventListener('resize', () => { if (innerWidth > 800) setOpen(false); });
+
+  // the links in one row → tighter (nav-dense) → burger (nav-compact), whichever fits first
+  // (any width, any language, any number of links)
+  const root = document.documentElement, logo = $('.logo', nav), bar = $('.nav-links', nav);
+  const overflows = () => nav.scrollWidth > nav.clientWidth + 1 || logo.getBoundingClientRect().right + 24 > bar.getBoundingClientRect().left;
+  const fit = () => {
+    root.classList.remove('nav-compact', 'nav-dense'); root.classList.add('nav-measure');
+    let level = '';
+    if (overflows()) { root.classList.add('nav-dense'); level = overflows() ? 'nav-compact' : 'nav-dense'; }
+    const was = root.classList.contains('nav-compact');
+    root.classList.remove('nav-measure', 'nav-dense');
+    if (level) root.classList.add(level);
+    if (was !== (level === 'nav-compact')) {   // switching: no fade (the row of links would flash while fading out)
+      root.classList.add('nav-switching');
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('nav-switching')));
+    }
+    if (level !== 'nav-compact') setOpen(false);
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+  const ro = new ResizeObserver(() => requestAnimationFrame(fit));   // texts change with the language
+  $$('.nav-links > a, .nav-tools, .logo').forEach((n) => ro.observe(n));
 
   if (site.page !== 'home') return;
   // highlight the section you are in: the last one whose top has passed the middle of the screen.

@@ -1,17 +1,22 @@
 /* =========================================================
    EASTER EGGS — data/game.json → "easterEggs".
    Each egg is a place on a page (CSS selector "at"): stand on it / touch it
-   and press E. The first time it is "found" (saved in localStorage
+   and press E. "page" (+ "pageId") limits it to one page: "project" + "the-wizards"
+   = only on project.html?id=the-wizards; without "page" it works wherever "at" exists. The first time it is "found" (saved in localStorage
    "maipa-secrets") and everything with "unlock": "<egg id>" becomes
    available: characters (C) and car parts in the garage (free).
-   action "car-game" also starts the secret car game (every time).
+   action "car-game" also starts the secret car game (every time),
+   action "dance" makes the character dance (dance.js; E again stops it).
    ========================================================= */
 import { fill, overlaps } from './util.js';
 import { isEggFound, markEggFound } from '../core/levels.js';
 
 export function installEggs(G) {
   const { player } = G;
-  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && e.at);
+  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && e.at);   // all of them (counter, car)
+  const [pageType, pageId] = String(G.pageKey).split(':');
+  const onThisPage = (e) => !e.page || (e.page === pageType && (!e.pageId || e.pageId === pageId));
+  G.pageEggs = () => G.eggs().filter(onThisPage);
   G.eggFound = (id) => isEggFound(id);
   G.eggCount = () => {
     const list = G.eggs();
@@ -19,12 +24,14 @@ export function installEggs(G) {
   };
   /** for characters / car parts: locked until their easter egg is found */
   G.isUnlockedBy = (item) => !item?.unlock || isEggFound(item.unlock);
+  /** where to look for a locked character / car part: its egg's "clue" (or the general hint) */
+  G.clueFor = (item) => G.tr((G.cfg.easterEggs || []).find((e) => e.id === item?.unlock)?.clue) || G.T().lockedCharHint;
 
   /** the egg the player is standing on / touching right now */
   G.eggHere = () => {
     if (G.mode !== 'free') return null;
     const p = player;
-    for (const egg of G.eggs()) {
+    for (const egg of G.pageEggs()) {
       if (egg.action === 'car-game' && !G.carReady()) continue;
       for (const node of document.querySelectorAll(egg.at)) {
         const r = G.rectOf(node);
@@ -34,6 +41,23 @@ export function installEggs(G) {
       }
     }
     return null;
+  };
+
+  /** an egg not found yet within `radius` px of the player — for the "you can hear … nearby" hint */
+  G.eggNear = (radius = 320) => {
+    if (G.mode !== 'free') return null;
+    const cx = player.x + player.w / 2, cy = player.y + player.h / 2;
+    let best = null, bestD = radius;
+    for (const egg of G.pageEggs()) {
+      if (G.eggFound(egg.id) || !egg.nearby || (egg.action === 'car-game' && !G.carReady())) continue;
+      for (const node of document.querySelectorAll(egg.at)) {
+        const r = G.rectOf(node);
+        if (!r) continue;
+        const d = Math.hypot(Math.max(r.x - cx, 0, cx - r.x - r.w), Math.max(r.y - cy, 0, cy - r.y - r.h));
+        if (d < bestD) { bestD = d; best = egg; }
+      }
+    }
+    return best;
   };
 
   /** E on an egg */
@@ -50,6 +74,7 @@ export function installEggs(G) {
       G.updateHud(true);
     }
     if (egg.action === 'car-game') { G.startCarGame({ first }); return; }
+    if (egg.action === 'dance') { if (player.dance && !first) G.stopDance(); else G.startDance(); return; }
     if (!first) {
       const c = G.eggCount();
       player.emote = 1.6; G.blip(880, 0.05);

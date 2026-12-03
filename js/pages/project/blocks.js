@@ -31,11 +31,12 @@ export const BLOCKS = {
         <button type="button" class="pp-play-start" ${poster ? `style="--poster:url('${esc(new URL(poster, location.href).href)}')"` : ''}>
           <span class="btn-pixel btn-pixel-lg">${icon('play')}${esc(t('project.playStart'))}</span>
           <small>${esc(t('project.playNote'))}</small>
+          <small class="pp-play-blocked">${esc(t('project.playBlocked'))}</small>
         </button>
       </div>
       <div class="pp-play-tools">
         <button type="button" class="project-link pp-fullscreen">${icon('expand')}${esc(t('project.fullscreen'))}</button>
-        <a class="project-link" href="${esc(w.url)}" target="_blank" rel="noopener">${icon('external')}${esc(t('project.newTab'))}</a>
+        <a class="project-link pp-newtab" href="${esc(w.url)}" target="_blank" rel="noopener">${icon('external')}${esc(t('project.newTab'))}</a>
       </div>`);
   },
   videos(p) {

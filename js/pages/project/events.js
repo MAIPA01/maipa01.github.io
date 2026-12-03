@@ -1,7 +1,7 @@
 /* =========================================================
    Project page — clicks: start web build, fullscreen, inline videos, gallery variants, lightbox.
    ========================================================= */
-import { $, $$, esc, t, tr, visible, openLightbox } from '../../core/index.js';
+import { $, $$, esc, t, tr, visible, openLightbox, inPlayMode } from '../../core/index.js';
 import { galleryState } from './blocks.js';
 import { startWebBuild } from './web-build.js';
 
@@ -15,7 +15,8 @@ export function initEvents(getProject) {
       navigator.clipboard?.writeText(copy.dataset.copy).then(done, () => window.getSelection()?.selectAllChildren(copy.previousElementSibling));
       return;
     }
-    // web build: load only on click
+    // web build: load only on click — and not in the play mode (the page itself is the game then)
+    if (inPlayMode() && e.target.closest('.pp-play-start, .pp-fullscreen, .pp-newtab')) { e.preventDefault(); return; }
     const start = e.target.closest('.pp-play-start');
     if (start) {
       startWebBuild(start.closest('.pp-play-frame'), tr(getProject()?.title));
@@ -29,6 +30,7 @@ export function initEvents(getProject) {
     }
     // inline videos
     const vs = e.target.closest('.pp-video-start');
+    if (vs && inPlayMode()) return;   // no videos in the play mode
     if (vs) {
       vs.outerHTML = `<iframe class="pp-video-iframe" src="${esc(vs.dataset.embed)}" title="${esc(vs.dataset.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
       return;

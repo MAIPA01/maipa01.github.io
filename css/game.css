@@ -2,9 +2,11 @@
    PLAY MODE (js/game/): canvas, HUD, messages, touch buttons, character picker,
    garage, level locks. Loaded on every page because the game works everywhere.
    ========================================================= */
-.game-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; image-rendering: pixelated; }
+/* 100% (not 100vh): on phones 100vh is taller than the visible area while the address bar shows — the drawing was stretched and slid below the platforms */
+.game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; image-rendering: pixelated; }
+:root { --g-top: calc(var(--nav-h) + 10px); }   /* top of the status bar (under the page bar; html.game-full: the screen edge) */
 .game-hud {
-  position: fixed; top: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%); z-index: 60;
+  position: fixed; top: var(--g-top); left: 50%; transform: translateX(-50%); z-index: 60;
   display: flex; gap: 14px; align-items: center; font-family: var(--font-pixel); font-size: 10px; color: #fff; background: rgba(11,11,11,.88);
   padding: 10px 14px; border: 2px solid var(--red); pointer-events: none; white-space: nowrap;
 }
@@ -12,9 +14,12 @@
 .game-hud .hud-sep { width: 2px; height: 14px; background: #444; }
 .game-hud .hud-best { color: #aaa; }
 .game-hud .hud-car { width: 32px; height: auto; max-height: 22px; image-rendering: pixelated; }
-.game-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60; width: max-content; max-width: 92vw; font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; text-align: center; color: #fff; background: rgba(11,11,11,.92); border: 2px solid var(--red); padding: 12px 16px; pointer-events: none; transition: opacity .4s; }
+.game-toast { position: fixed; left: 50%; top: calc(var(--g-top) + 52px); transform: translateX(-50%); z-index: 90;  /* above the picker / garage backdrop */ width: max-content; max-width: 92vw; font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; text-align: center; color: #fff; background: rgba(11,11,11,.92); border: 2px solid var(--red); padding: 12px 16px; pointer-events: none; transition: opacity .4s; }
 .game-toast.hide { opacity: 0; }
-.game-toast.touch { bottom: 170px; }
+/* ---------- touch screens: the status bar across the whole width, ✕ / ? under it, messages under them ---------- */
+html.game-touchui .game-hud { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); transform: none; max-width: none; justify-content: center; overflow: hidden; }
+html.game-touchui .game-toast { top: calc(var(--g-top) + 104px); }
+.game-bubble.near { color: #ffd34d; background: rgba(11,11,11,.92); border: 2px dashed #ffd34d; white-space: normal; width: max-content; max-width: 230px; line-height: 1.7; text-align: center; }
 .game-bubble { position: fixed; z-index: 61; pointer-events: none; transform: translate(-50%, -100%); font-family: var(--font-pixel); font-size: 9px; color: #fff; background: var(--red); padding: 6px 8px; white-space: nowrap; }
 .game-touch { position: fixed; inset: auto 0 14px 0; z-index: 61; display: none; justify-content: space-between; align-items: flex-end; padding: 0 12px; pointer-events: none; }
 .game-touch .pad { display: grid; gap: 8px; grid-auto-flow: column; }
@@ -24,13 +29,25 @@
 .game-touch button.small { height: 40px; font-size: 11px; background: rgba(20,20,20,.88); }
 .game-touch button.jump { background: rgba(255,255,255,.9); color: #111; }
 .game-touch button:active, .game-touch button.down { filter: brightness(.7); }
-.game-touch button.help { position: fixed; top: calc(var(--nav-h) + 10px); right: 62px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
-.game-touch button.quit { position: fixed; top: calc(var(--nav-h) + 10px); right: 12px; width: 44px; height: 44px; font-size: 12px; background: rgba(20,20,20,.88); }
+/* pictograms instead of key letters (touch buttons and, on phones, in the texts) */
+.key-icon { display: inline-block; width: 1.6em; height: 1.6em; margin: 0 .1em; vertical-align: -.5em; fill: currentColor; }
+.game-touch .key-icon { display: block; width: 22px; height: 22px; margin: auto; }
+body.game-car .game-touch [data-k="act"] .key-icon { width: 28px; height: 28px; }
+/* ✕ (leave the play mode) and ? (help): solid colours with a white edge, visible on any background */
+.game-touch button.help { position: fixed; top: calc(var(--g-top) + 52px); right: 66px; width: 44px; height: 44px; font-size: 16px; color: #111; background: #fff; border: 3px solid #111; box-shadow: 0 0 0 2px #fff; }
+.game-touch button.quit { position: fixed; top: calc(var(--g-top) + 52px); right: max(14px, env(safe-area-inset-right)); width: 44px; height: 44px; color: #fff; background: var(--red); border: 3px solid #fff; box-shadow: 0 0 0 2px #111; }
+.game-touch button.quit .key-icon { width: 26px; height: 26px; }
 body.play-mode .game-touch.enabled { display: flex; }
-body.play-mode .play-label::after { content: " ■"; }
+/* PLAY buttons: "Leave" while playing; the P key next to the label (not on touch screens) */
+.play-label-stop, body.play-mode .play-label { display: none; }
+body.play-mode .play-label-stop { display: inline; }
+.key-hint { display: inline-block; margin-left: 8px; padding: 2px 5px 1px; font: inherit; font-size: .85em; line-height: 1.3; color: currentColor; border: 2px solid currentColor; border-radius: 3px; opacity: .85; }
+@media (hover: none), (pointer: coarse) { .key-hint { display: none; } }
 body.play-mode .scroll-hint { display: none; }
 body.play-mode { overscroll-behavior: none; touch-action: none; }
-body.play-mode .reveal { opacity: 1; transform: none; }
+body.play-mode .reveal { opacity: 1; transform: none; transition: none; }   /* no sliding platforms in the play mode */
+/* the page is a level: no image viewer, no videos (js/core/media.js → inPlayMode) */
+body.play-mode :is(.pp-gallery-item, .pp-gallery-item img, .character-img, [data-video], .pp-video-start) { cursor: default; }
 .game-picker { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(0,0,0,.72); }
 .game-picker-box { background: #111; border: 3px solid var(--red); padding: 22px; max-width: 94vw; text-align: center; color: #fff; }
 .game-picker h2 { font-family: var(--font-pixel); font-size: 13px; color: var(--red); margin-bottom: 18px; }
@@ -38,10 +55,11 @@ body.play-mode .reveal { opacity: 1; transform: none; }
 .game-picker-item { width: 120px; padding: 12px 8px 10px; border: 3px solid #2a2a2a; background: #181818; color: #ddd; font-family: var(--font-pixel); font-size: 8px; line-height: 1.6; transition: .1s; }
 .game-picker-item canvas { width: 64px; height: 64px; image-rendering: pixelated; display: block; margin: 0 auto 10px; }
 .game-picker-item[aria-pressed="true"] { border-color: var(--red); background: #241010; color: #fff; transform: translateY(-3px); }
+.game-picker .game-clue { max-width: 460px; margin: 18px auto 0; font-family: var(--font-pixel); font-size: 9px; line-height: 1.8; color: #ffd34d; }
 .game-picker small { display: block; margin-top: 16px; font-family: var(--font-pixel); font-size: 8px; color: #888; }
 @media (max-width: 560px) {
-  .game-hud { left: 10px; right: 64px; transform: none; font-size: 8px; gap: 8px; padding: 8px 10px; overflow: hidden; }
-  .game-hud .hud-best, .game-hud .hud-hint { display: none; }
+  .game-hud { left: 8px; right: 8px; transform: none; justify-content: center; font-size: 8px; gap: 8px; padding: 8px 10px; overflow: hidden; }
+  .game-hud .hud-hint { display: none; }
   .game-toast { font-size: 9px; }
 }
 /* ---------- element under the player (E target) + level locks ---------- */
@@ -53,10 +71,33 @@ body.play-mode .reveal { opacity: 1; transform: none; }
 }
 .game-locked::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M4 1h4v1H4zM3 2h1v3H3zM8 2h1v3H8zM2 5h8v6H2z'/%3E%3Cpath fill='%23d11717' d='M5 7h2v2H5z'/%3E%3C/svg%3E"); }
 .game-done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M9 3h1v1H9zM8 4h1v1H8zM7 5h1v1H7zM6 6h1v1H6zM5 7h1v1H5zM4 8h1v1H4zM3 7h1v1H3zM2 6h1v1H2z'/%3E%3C/svg%3E"); }
-body.play-mode .game-locked { filter: grayscale(.85); }
-body.play-mode .game-locked .card-link { cursor: not-allowed; }
+/* play mode: locked projects are hidden until their level opens; a card says how to unlock the next one */
+body.play-mode :is(.project-card, .model-tile).game-locked { display: none !important; }
+body.play-mode .pp-related-card.game-locked { cursor: not-allowed; flex-wrap: wrap; border-style: dashed; }
+body.play-mode .pp-related-card.game-locked > :not(.game-lock-note) { filter: grayscale(.9); opacity: .7; }
+.game-lock-note { flex-basis: 100%; padding-top: 8px; border-top: 1px dashed var(--border); font-family: var(--font-pixel); font-size: 8px; line-height: 1.8; color: var(--red); }
+.game-lock-card { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 180px; padding: 24px; text-align: center; font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; color: #bbb; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px), #111; border: 3px dashed #555; }
+.game-lock-card strong { font-size: 12px; color: #ffd34d; }
+.game-lock-card strong::before { content: ""; display: block; width: 36px; height: 36px; margin: 0 auto 10px; image-rendering: pixelated; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd34d' d='M4 1h4v1H4zM3 2h1v3H3zM8 2h1v3H8zM2 5h8v6H2z'/%3E%3Cpath fill='%23111' d='M5 7h2v2H5z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.game-appear { animation: game-appear .7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes game-appear { from { transform: scale(.5) translateY(30px); opacity: 0; filter: brightness(2.5); } 60% { filter: brightness(1.6); } }
 
 /* ---------- play mode: garage & car game ---------- */
+/* level complete popup (challenge.js) */
+.game-won { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(0,0,0,.6); }
+.game-won-box { position: relative; width: min(440px, 92vw); max-height: 90vh; overflow: auto; padding: 26px 22px 20px; text-align: center; color: #ddd; background: #111; border: 3px solid var(--red); font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; animation: game-won-in .35s cubic-bezier(.2,1.4,.4,1); }
+@keyframes game-won-in { from { transform: scale(.6); opacity: 0; } }
+.game-won h2 { font-size: 15px; color: #ffd34d; margin-bottom: 6px; }
+.game-won-level { color: #fff; font-size: 11px; margin-bottom: 16px; }
+.game-won-time b { display: block; color: var(--red-bright, #ff3b3b); }
+.game-won-best { color: #999; }
+.game-won-reward { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; color: #ffd34d; }
+.game-won-reward .coin-icon { width: 16px; height: 16px; background: url("../assets/game/coin/coin.png") 0 0 / auto 16px no-repeat; image-rendering: pixelated; }
+.game-won-unlocked { margin-top: 14px; padding: 10px; border: 2px dashed #444; }
+.game-won-unlocked strong { display: block; color: #fff; }
+.game-won-actions { margin-top: 18px; }
+.game-won-actions:empty { display: none; }
+.game-won small { display: block; margin-top: 14px; font-size: 8px; color: #888; }
 .game-garage { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(0,0,0,.75); }
 .game-garage-box { background: #111; border: 3px solid var(--red); padding: 22px; width: min(640px, 94vw); max-height: 88vh; overflow: auto; color: #ddd; font-family: var(--font-pixel); }
 .game-garage h2 { font-size: 13px; color: var(--red); margin-bottom: 6px; }
@@ -89,7 +130,8 @@ body.play-mode .game-locked .card-link { cursor: not-allowed; }
 /* garage before the car is found */
 .game-garage-empty { text-align: center; padding: 18px 6px 6px; font-size: 9px; line-height: 2; color: #bbb; }
 .game-garage-empty canvas { width: 128px; height: 64px; image-rendering: pixelated; display: block; margin: 0 auto 16px; }
-.game-garage-item.secret { opacity: .55; }
+.game-garage-item.secret { opacity: .85; }
+.game-garage-item.secret small { color: #ffd34d; }   /* the clue: where to find it */
 .game-garage-item.secret canvas, .game-garage-item.secret img { filter: brightness(0); }
 
 /* shields left in the car game */
@@ -116,13 +158,14 @@ body.game-car .game-touch { bottom: max(14px, env(safe-area-inset-bottom)); padd
 /* full view (car game on phones): no page bar, no scrolling, the game covers the screen */
 html.game-full { overflow: hidden; }
 html.game-full .site-nav, html.game-full .skip-link { display: none; }
-html.game-full .game-hud { top: 8px; left: max(12px, env(safe-area-inset-left)); transform: none; max-width: calc(100vw - 150px); overflow: hidden; }
+/* status bar across the whole top, ✕ / ? and messages under it (nothing covers the score or the car) */
+html.game-full { --g-top: max(8px, env(safe-area-inset-top)); --full-under: calc(var(--g-top) + 52px); }
 html.game-full .game-canvas { pointer-events: auto; touch-action: none; }   /* taps don't reach the page below */
-html.game-full .game-toast { top: 52px; bottom: auto; }
-html.game-full .game-touch button.quit, html.game-full .game-touch button.help { top: 8px; }
+html.game-full:has(.game-rotate:not([hidden])) .game-toast { top: calc(var(--full-under) + 84px); }   /* the (taller) "turn your phone" box is in that row */
 .game-rotate {
   position: fixed; left: 50%; top: 128px; transform: translateX(-50%); z-index: 62; width: max-content; max-width: 92vw;
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-family: var(--font-pixel); font-size: 8px; line-height: 1.6;
   color: #fff; background: rgba(11,11,11,.9); border: 2px solid #ffd34d;
 }
 .game-rotate button { font-family: inherit; font-size: 8px; color: #111; background: #ffd34d; padding: 8px; white-space: nowrap; }
+html.game-full .game-rotate { top: var(--full-under); left: max(8px, env(safe-area-inset-left)); right: 118px; transform: none; width: auto; max-width: none; min-height: 44px; }   /* next to ✕ / ? */

@@ -62,7 +62,7 @@ export function installGarage(G) {
       const name = it.secret ? tx.lockedChar : G.tr(it.part.name) || it.part.id;
       return `<button type="button" class="game-garage-item${own ? ' owned' : ''}${equipped ? ' equipped' : ''}${it.secret ? ' secret' : ''}${!own && !it.secret && p.wallet < it.price ? ' cant' : ''}" data-i="${i}" aria-pressed="${i === index}">
         ${preview}
-        <span>${escapeHTML(name)}${!it.secret && it.part.description ? `<small>${escapeHTML(G.tr(it.part.description))}</small>` : ''}</span>
+        <span>${escapeHTML(name)}${it.secret ? `<small>${escapeHTML(G.clueFor(it.part))}</small>` : it.part.description ? `<small>${escapeHTML(G.tr(it.part.description))}</small>` : ''}</span>
         <span class="price">${escapeHTML(label)}</span></button>`;
     };
     const section = (kind, title) => {
@@ -73,7 +73,7 @@ export function installGarage(G) {
       ${G.closeButton()}<h2>${escapeHTML(tx.garage)}</h2>
       <div class="wallet"><i></i>${escapeHTML(fill(tx.wallet, { coins: p.wallet, total }))}</div>
       ${section('body', tx.garageBodies)}${section('wheels', tx.garageWheels)}${section('upgrade', tx.garageUpgrades)}
-      <small class="hint">${escapeHTML(G.text('garageHint'))}</small></div>`;
+      <small class="hint">${G.keysHTML(G.text('garageHint'))}</small></div>`;
 
     // previews: a body with your wheels / your body with these wheels
     ui.garage.querySelectorAll('canvas[data-kind]').forEach((cv) => {
@@ -88,7 +88,7 @@ export function installGarage(G) {
   function buyOrEquip() {
     const tx = G.T(), p = G.progress(), it = G.shopItems()[index];
     if (!it) return;
-    if (it.secret) { G.errorSound(); G.showToast(`${tx.lockedChar} — ${tx.lockedCharHint}`, 2.5); return; }
+    if (it.secret) { G.errorSound(); G.showToast(`${tx.lockedChar} — ${G.clueFor(it.part)}`, 3.5); return; }
     if (!G.partOwned(it.kind, it.part, p)) {
       if (p.wallet < it.price) { G.errorSound(); G.showToast(fill(tx.notEnough, { coins: it.price - p.wallet }), 2.5); return; }
       p.wallet -= it.price; p.owned.push(it.id);

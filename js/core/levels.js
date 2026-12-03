@@ -53,7 +53,8 @@ export function levelList(data = site.data) {
   const skills = (data.profile.skills || []).filter(visible).length;
   const timeline = ['education', 'work'].reduce((a, k) => a + (data.timeline?.[k] || []).filter(visible).length, 0);
   const hobbies = (data.profile.hobbies || []).filter(visible).length;
-  const levels = [{ key: 'home', title: t('nav.home'), url: 'index.html', coins: grid.length + models.length + chars + skills + timeline + hobbies }];
+  // no coins on the project cards / 3D tiles: in the play mode they stay hidden until their level opens
+  const levels = [{ key: 'home', title: t('game.homeLevel'), url: 'index.html', coins: chars + skills + timeline + hobbies }];
   [...grid, ...models].forEach((p) => {
     levels.push({ key: `project:${p.id}`, id: p.id, title: tr(p.title), url: projectUrl(p.id), coins: projectBlocks(p).length + galleryItems(p).length });
   });
@@ -74,7 +75,7 @@ export function isPortfolioComplete(data = site.data) {
 
 /* ---------- Easter eggs (data/game.json → easterEggs, found ones in localStorage "maipa-secrets") ---------- */
 export const SECRETS_KEY = 'maipa-secrets';
-export const eggList = (data = site.data) => (data?.game?.easterEggs || []).filter(visible);
+export const eggList = (data = site.data) => (data?.game?.easterEggs || []).filter((e) => visible(e) && e.at);  // no place yet = not counted
 export const foundEggs = () => store.get(SECRETS_KEY, {}) || {};
 export const isEggFound = (id) => !!foundEggs()[id];
 /** marks an easter egg as found; returns true the first time */

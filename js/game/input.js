@@ -18,6 +18,7 @@ export function installInput(G) {
     // menus first: ESC closes the menu instead of quitting the game
     if (G.menu === 'picker') { G.pickerKey(k); return; }
     if (G.menu === 'garage') { G.garageKey(k); return; }
+    if (G.menu === 'won') { G.wonKey(k); return; }
     if (k === 'quit') { G.stop(); return; }
     if (k === 'help') { G.toggleHelp(); return; }
     if (k in input) { input[k] = true; if (k !== 'down') G.markRun(); }
@@ -36,7 +37,10 @@ export function installInput(G) {
         else { G.spawn({ top: true }); G.showToast(G.T().toTop, 1.5); }
         break;
       case 'next': G.nextLevel(); break;
-      case 'challenge': G.finishWonChallenge(); G.startChallenge(G.mode === 'challenge'); break;
+      case 'challenge':   // T: start — during a challenge: stop it and stay in the free mode (like E in the car)
+        if (G.mode === 'challenge' && !G.challengeWon()) G.giveUpChallenge();
+        else { G.finishWonChallenge(); G.startChallenge(); }
+        break;
       case 'garage': G.openGarage(); break;
       default:
     }
@@ -55,6 +59,8 @@ export function installInput(G) {
   addEventListener('wheel', (e) => { if (G.active) e.preventDefault(); }, { passive: false });
   addEventListener('blur', G.releaseAll);
   addEventListener('resize', () => { if (G.active) { G.resizeCanvas(); G.scanPlatforms(); } });
+  // phones: the address bar shows / hides → the visible area changes size (not always with a resize event)
+  new ResizeObserver(() => { if (G.active) G.resizeCanvas(); }).observe(G.ui.canvas);
   document.addEventListener('portfolio:layout', () => { if (G.active) requestAnimationFrame(() => { G.scanPlatforms(); G.applyLocks(); }); });
 
   ui.touch.querySelectorAll('button').forEach((b) => {

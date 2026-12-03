@@ -266,31 +266,49 @@ Strona jest poziomem: górne krawędzie elementów to platformy, a **boki strony
 | E | użyj: otwórz projekt / zespół, wróć, wybierz postać, kliknij link |
 | F | machnij |
 | C | wybór postaci |
-| **T** | **wyzwanie** na tej stronie |
+| **T** | **wyzwanie** na tej stronie; w trakcie wyzwania **T przerywa je** (zostajesz w trybie swobodnym, jak E przy wysiadaniu z auta) |
 | **G** | **garaż** (tuning auta za monety) |
 | R | bez wyzwania (i po wygranym wyzwaniu): na górę strony · w trakcie wyzwania: od nowa · w grze autem: od nowa |
 | **N** | **następny poziom** (gdy ten jest ukończony) — od razu, bez startu wyzwania |
-| **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
-| Esc | zamyka garaż / wybór postaci, poza tym wyjście z trybu gry |
+| **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie, wyzwanie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
+| Esc | zamyka garaż / wybór postaci / okienko „Poziom ukończony”, poza tym wyjście z trybu gry |
+| **P** | **start i wyjście z trybu gry** (przyciski GRAJ mają obok literę **P**, a w trybie gry zmieniają się na „Wyjdź”) |
 
-**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma.
+**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma. W trybie gry nie otwierają się obrazki (galerie, postacie), filmy
+ani gry przeglądarkowe (zamiast przycisku jest informacja „wyjdź z trybu gry (P)”). Po wejściu na stronę projektu postać ląduje
+na bloku „O projekcie” (`spawnAt` w `data/game.json`; gdy go nie ma — na pierwszym bloku). Filtry projektów liczą w trybie gry
+tylko odblokowane projekty, a puste filtry znikają. „Powiązane projekty” zostają widoczne, ale zablokowany ma kłódkę i dopisek,
+które wyzwanie go odblokuje. Strona główna jako poziom nazywa się „Strona główna” (`game.homeLevel`).
+Komunikaty i pomoc (H / ?) pokazują się u góry, pod paskiem statusu.
 
 **Wyzwanie (T):** teleport na górę strony, pojawiają się monety, czas rusza przy pierwszym ruchu. Zbierz wszystkie →
-rekord czasu, monety do garażu (tylko za pierwsze ukończenie) i odblokowanie następnego poziomu.
+rekord czasu, monety do garażu (tylko za pierwsze ukończenie) i odblokowanie następnego poziomu. Na koniec wyskakuje okienko
+**„Poziom ukończony”**: czas (+ rekord), monety, nazwa odblokowanego poziomu, przycisk **Następny poziom** (N / E) i **✕** (ESC).
+Po ostatnim poziomie zamiast „Następny poziom” jest „Zobacz finał”.
 W trakcie wyzwania nie da się przejść na inną stronę (ani E, ani kliknięciem), filtry projektów są wyłączone, auto jest niedostępne.
 Wyjście z trybu gry (Esc) przerywa wyzwanie.
 
 **Poziomy:** strona główna to hub. Podstrony projektów odblokowują się po kolei, w kolejności kart na stronie głównej
-(najpierw siatka projektów, potem modele 3D). Zablokowane mają kłódkę, ukończone — ptaszka. Blokady działają **tylko w trybie gry** —
+(najpierw siatka projektów, potem modele 3D). **W trybie gry zablokowane projekty są ukryte** (karty, kafelki 3D, „podobne projekty”),
+a na końcu siatki stoi karta „ZABLOKOWANE” z informacją, które wyzwanie odblokuje kolejny („ukończ wyzwanie na tej stronie” na stronie głównej).
+Odblokowany projekt „wskakuje” z animacją, gdy pojawi się na ekranie. Ukończone mają ptaszka. Na kartach projektów **nie ma monet**.
+Blokady działają **tylko w trybie gry** —
 zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 nie są poziomami (można po nich chodzić, ale nie ma wyzwania).
 
 **Easter eggi** (`data/game.json` → `easterEggs`): miejsce na stronie (selektor CSS `at`) — stań na nim / dotknij go i wciśnij **E**.
 ```jsonc
 { "id": "folk-dance", "name": {...}, "at": ".hobby-card[data-hobby=\"folk-dance\"]",
-  "hint": {...},      // dymek nad postacią — pokazuje się dopiero PO znalezieniu (przed znalezieniem nic nie zdradza)
-  "message": {...} }  // komunikat przy pierwszym znalezieniu
+  "nearby": {...},    // dymek, gdy jesteś BLISKO nieznalezionego egga („Słychać w pobliżu odgłos silnika…”); na nim: „E: sprawdź”
+  "hint": {...},      // dymek nad postacią — pokazuje się PO znalezieniu
+  "message": {...},   // komunikat przy pierwszym znalezieniu
+  "clue": {...} }     // podpowiedź, GDZIE szukać — przy zablokowanej postaci (C) i zablokowanych częściach w garażu
 { "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
+{ "id": "folk-dance", ..., "action": "dance" }            // postać tańczy (za każdym razem; ruch albo E przerywa)
+{ "id": "red-wizard", "page": "project", "pageId": "the-wizards", "at": ".pp-icon", ... }   // tylko na project.html?id=the-wizards
 ```
+`page` = rodzaj strony: `home`, `project`, `team`, `notfound`, `finale`; `pageId` = id projektu / zespołu (przy `project` / `team`).
+Bez `page` egg działa na każdej stronie, na której istnieje `at`. Pusty `at` = egg jeszcze nie działa i nie wlicza się do licznika.
+`tools/validate-data.py` sprawdza, czy `pageId` istnieje.
 Wszystko, co ma `"unlock": "<id egga>"` (postacie w `characters`, karoserie/koła/tuning w `car`), jest zablokowane
 (czarne / „???”) do znalezienia egga, a potem darmowe. Licznik znalezionych jest w HUD, pod **C** i na stronie finału
 (aktualizuje się też po przejściu gry). Nowy egg = nowy wpis w JSON, bez zmian w kodzie.
@@ -298,7 +316,8 @@ Wszystko, co ma `"unlock": "<id egga>"` (postacie w `characters`, karoserie/koł
 **Garaż (G):** zamknięty, dopóki nie znajdziesz auta („nie masz jeszcze auta”). Auto składa się z **karoserii** i **kół**
 (każde osobno do kupienia, koła mają wspólną animację obrotu) oraz **tuningu**. **Ceny są stałe** (`"price"` w monetach,
 0 = darmowe od początku) — dodanie projektów nie zmienia trudności, najwyżej zostanie graczowi trochę monet.
-Teraz wszystko kosztuje razem 173, a do zdobycia jest 187 (`python tools/validate-data.py` pokazuje sumę cen).
+Teraz do zdobycia jest **166** monet (strona główna 17 + projekty) i tyle samo kosztuje razem wszystko w garażu
+(`python tools/validate-data.py` pokazuje sumę cen).
 Domyślnie założona jest pierwsza darmowa karoseria i pierwsze darmowe koła z listy.
 
 W grze autem: przeszkody na ziemi przeskakujesz, **drony** latają tuż nad dachem — przelatują nad autem na ziemi,
@@ -391,8 +410,22 @@ tools/                  optimize-images.py, obfuscate-model.py, validate-data.py
 **Nowa funkcja gry:** nowy plik w `js/game/` z `export function installCośTam(G) { G.mojaFunkcja = … }`
 i jedno wywołanie w `js/game/index.js`.
 
-**Na telefonie:** przyciski na dole ekranu, menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
+**Na telefonie:** przyciski na dole ekranu są **piktogramami** (postać, od nowa, stoper = wyzwanie, auto = garaż, dłoń = użyj,
+machanie, ⏭ następny poziom, ✕ wyjście, ? pomoc); tymi samymi piktogramami są zastąpione litery klawiszy w napisach
+(„E: otwórz” → [dłoń] otwórz). Przycisk E pokazuje, co E zrobi w tym miejscu: dłoń, **drzwi auta** (wsiadanie / wysiadanie)
+albo **tancerkę** (pole folkowe) — dopiero po znalezieniu danego easter egga. Strzałki i **A** (skok) zostają. Menu (garaż, wybór postaci) zamyka **✕** albo dotknięcie ciemnego tła.
 Gra autem włącza się na **cały ekran**: znika pasek strony, widok jest przeskalowany tak, by zmieściły się skoki z rampy,
 droga biegnie przy dolnej krawędzi, a pod nią są tylko przyciski: **▼** (docisk) po lewej, **E** (wysiądź) i **▲** (skok) po prawej,
 **✕** i **?** u góry. Telefon obraca się poziomo, jeśli przeglądarka na to pozwala (Android/Chrome — pełny ekran);
 na iPhonie pojawia się prośba „Obróć telefon poziomo” z przyciskiem pełnego ekranu.
+
+**Taniec** (`js/game/dance.js`): na polu folkowym E = taniec dowolnej postaci z jej własnych klatek (idle / run / jump / wave),
+bez dodatkowego pixel-artu — 8 taktów à la krakowiak: hołubiec (podskok ze stuknięciem obcasami), kroki na boki, obrót
+(postać „zwęża się” i odwraca), ręce w górę; wstążki w kolorach pasiaka łowickiego i krótka melodia. Trwa 2 pętle.
+
+**Widoczność postaci:** wokół postaci jest rysowana automatycznie cieniutka (1 px), półprzezroczysta biała obwódka
+z jej własnej sylwetki (`RIM` w `js/game/render.js`) — ciemne postacie nie znikają na ciemnej stronie, na jasnej prawie jej nie widać.
+
+**Pasek nawigacji:** burger włącza się nie od stałej szerokości, tylko gdy linki nie mieszczą się w jednym rzędzie
+(najpierw próbuje ciaśniejszego odstępu) — działa przy każdej liczbie linków i każdym języku. Menu burgera przewija się,
+gdy się nie mieści, a na niskim ekranie (telefon poziomo) linki są w dwóch kolumnach.
