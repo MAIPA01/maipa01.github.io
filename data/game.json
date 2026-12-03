@@ -233,6 +233,12 @@
     ".journey-head",
     ".game-lock-card"
   ],
+  "spawnAt": {
+    "project": [
+      ".pp-block--about",
+      ".pp-main .pp-block"
+    ]
+  },
   "coinsOn": [
     ".skill-card",
     ".character-card",

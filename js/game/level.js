@@ -15,12 +15,14 @@ export function installLevel(G) {
   };
 
   G.scanPlatforms = () => {
+    const before = new Map(G.platforms.map((q) => [q.el, q.y]));   // where each platform was at the last scan
     G.platforms = []; G.walls = [];
     document.querySelectorAll(G.platformSel).forEach((node) => {
       if (node.closest('[hidden]')) return;
       const r = G.rectOf(node);
       if (!r) return;
-      G.platforms.push({ x: r.x, y: Math.round(r.y), w: r.w, h: r.h, el: node });
+      const y = Math.round(r.y);
+      G.platforms.push({ x: r.x, y, py: before.get(node) ?? y, w: r.w, h: r.h, el: node });
       if (G.phys.elementWalls && r.h >= 28) {
         G.walls.push({ x: r.x, side: 1, top: r.y, bottom: r.y + r.h, el: node });
         G.walls.push({ x: r.x + r.w, side: -1, top: r.y, bottom: r.y + r.h, el: node });

@@ -22,14 +22,16 @@
     "themeNight": "Noc",
     "journey": "Droga",
     "toolbox": "Narzędzia",
-    "beyond": "Poza kodem"
+    "beyond": "Poza kodem",
+    "playStop": "Wyjdź"
   },
   "hero": {
     "greeting": "> witaj świecie_",
     "seeProjects": "Zobacz projekty",
     "play": "Zagraj w stronę",
     "scroll": "Przewiń w dół",
-    "playShort": "Graj"
+    "playShort": "Graj",
+    "playStop": "Wyjdź z gry"
   },
   "sections": {
     "about": {
@@ -127,7 +129,7 @@
     "pixelArtShort": "Pixel art: ja"
   },
   "game": {
-    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · H pomoc · ESC wyjście",
+    "start": "TRYB GRY — ← → ruch · SPACJA / ↑ skok (podwójny) · trzymaj ↓ by spadać w dół · złap krawędź strony i ↑ wspinaczka · E użyj · T wyzwanie · N następny poziom · G garaż · C postać · R na górę · H pomoc · P / ESC wyjście z gry",
     "startTouch": "TRYB GRY — przyciski na dole · T wyzwanie · G garaż · ? pomoc · X wychodzi",
     "open": "E: otwórz",
     "collected": "monet",
@@ -139,17 +141,17 @@
     "newRecord": "NOWY REKORD!",
     "car": "E: wsiądź",
     "carExit": "E: wysiądź",
-    "carFound": "SEKRET ZNALEZIONY! Wyścig Challengerem: SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki · R od nowa · E wysiądź",
+    "carFound": "SEKRET ZNALEZIONY! Wyścig Challengerem: SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki · R od nowa · E wysiądź · P wyjście z gry",
     "openProject": "E: otwórz projekt",
     "back": "E: wróć",
     "pickHere": "E: graj jako {name}",
     "toTop": "Z powrotem na górę!",
-    "hintFree": "T: wyzwanie · G: garaż · H: pomoc",
-    "hintFreeNoLevel": "G: garaż · tu nie ma wyzwania · H: pomoc",
+    "hintFree": "T: wyzwanie · G: garaż · H: pomoc · P: wyjście",
+    "hintFreeNoLevel": "G: garaż · tu nie ma wyzwania · H: pomoc · P: wyjście",
     "levelOpen": "poziom otwarty",
     "levelDone": "poziom ukończony",
     "levelLocked": "poziom zablokowany",
-    "challengeStart": "WYZWANIE! Zbierz wszystkie monety. Czas rusza, gdy się poruszysz. R od nowa, ESC wyjście.",
+    "challengeStart": "WYZWANIE! Zbierz wszystkie monety. Czas rusza, gdy się poruszysz. R od nowa · T przerwij · P / ESC wyjście z gry.",
     "challengeRestart": "Wyzwanie od nowa.",
     "challengeAborted": "Wyzwanie przerwane — strona się zmieniła.",
     "challengeBlock": "Najpierw ukończ wyzwanie (R od nowa, ESC wyjście).",
@@ -167,12 +169,14 @@
     "sectionLocked": "ZABLOKOWANE",
     "unlockHere": "Ukończ wyzwanie na tej stronie (T), aby odblokować projekty.",
     "unlockAt": "Kolejny projekt odblokujesz, kończąc wyzwanie na stronie: {level}",
+    "relatedLocked": "ZABLOKOWANY — ukończ wyzwanie na stronie: {level}",
+    "homeLevel": "Strona główna",
     "eggCheck": "E: sprawdź",
     "lockedShort": "ZABLOKOWANE",
     "reward": "+{coins} monet do garażu.",
     "unlocked": "Odblokowano: {level}.",
     "carHint": "E: wsiądź",
-    "carStart": "SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki + gwiazdki · R od nowa · E wysiądź · H pomoc",
+    "carStart": "SPACJA / ↑ skok · ↓ docisk pod dronami · rampy = wielkie skoki + gwiazdki · R od nowa · E wysiądź · H pomoc · P / ESC wyjście z gry",
     "carOver": "KRAKSA! Wynik: {score} · SPACJA jeszcze raz · E wysiądź",
     "score": "wynik",
     "garage": "GARAŻ",
@@ -206,7 +210,10 @@
     "pickHintTouch": "Dotknij postaci · ✕ zamyka",
     "close": "Zamknij",
     "rotate": "Obróć telefon poziomo — będzie widać więcej",
-    "fullscreen": "PEŁNY EKRAN"
+    "fullscreen": "PEŁNY EKRAN",
+    "challengeStartTouch": "WYZWANIE! Zbierz wszystkie monety. Czas rusza, gdy się poruszysz. R od nowa · T przerwij · X wyjście z gry.",
+    "hintChallenge": "T: przerwij · R: od nowa · P: wyjście",
+    "challengeGivenUp": "Wyzwanie przerwane — tryb swobodny. T zaczyna je od nowa."
   },
   "errors": {
     "load": "Nie udało się wczytać plików z danymi. Jeśli otworzyłeś index.html bezpośrednio z dysku, uruchom lokalny serwer: python -m http.server i wejdź na http://localhost:8000"
@@ -234,6 +241,7 @@
     "you": "ja",
     "play": "Zagraj w przeglądarce",
     "playStart": "Uruchom grę",
+    "playBlocked": "Strona jest teraz grą — wyjdź z trybu gry (P), żeby zagrać w tę.",
     "playNote": "Gra wczyta się dopiero po kliknięciu — może to chwilę potrwać.",
     "fullscreen": "Pełny ekran",
     "newTab": "Otwórz w nowej karcie",

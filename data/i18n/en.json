@@ -22,14 +22,16 @@
     "themeNight": "Night",
     "journey": "Journey",
     "toolbox": "Tools",
-    "beyond": "Beyond code"
+    "beyond": "Beyond code",
+    "playStop": "Leave"
   },
   "hero": {
     "greeting": "> hello world_",
     "seeProjects": "See projects",
     "play": "Play this page",
     "scroll": "Scroll down",
-    "playShort": "Play"
+    "playShort": "Play",
+    "playStop": "Leave the game"
   },
   "sections": {
     "about": {
@@ -127,7 +129,7 @@
     "pixelArtShort": "Pixel art by me"
   },
   "game": {
-    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · H help · ESC quit",
+    "start": "PLAY MODE — ← → move · SPACE / ↑ jump (twice) · hold ↓ to drop down · grab the page edge and ↑ climb · E use · T challenge · N next level · G garage · C character · R to the top · H help · P / ESC leave the game",
     "startTouch": "PLAY MODE — buttons below · T challenge · G garage · ? help · X quits",
     "open": "E: open",
     "collected": "coins",
@@ -139,17 +141,17 @@
     "newRecord": "NEW RECORD!",
     "car": "E: get in",
     "carExit": "E: get out",
-    "carFound": "SECRET FOUND! The Challenger runner: SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps · R restart · E get out",
+    "carFound": "SECRET FOUND! The Challenger runner: SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps · R restart · E get out · P leave the game",
     "openProject": "E: open project",
     "back": "E: go back",
     "pickHere": "E: play as {name}",
     "toTop": "Back to the top!",
-    "hintFree": "T: challenge · G: garage · H: help",
-    "hintFreeNoLevel": "G: garage · no challenge on this page · H: help",
+    "hintFree": "T: challenge · G: garage · H: help · P: leave",
+    "hintFreeNoLevel": "G: garage · no challenge on this page · H: help · P: leave",
     "levelOpen": "level open",
     "levelDone": "level done",
     "levelLocked": "level locked",
-    "challengeStart": "CHALLENGE! Collect every coin. The timer starts when you move. R restarts, ESC quits.",
+    "challengeStart": "CHALLENGE! Collect every coin. The timer starts when you move. R restart · T give up · P / ESC leave the game.",
     "challengeRestart": "Challenge restarted.",
     "challengeAborted": "Challenge stopped — the page changed.",
     "challengeBlock": "Finish the challenge first (R restarts, ESC quits).",
@@ -167,12 +169,14 @@
     "sectionLocked": "LOCKED",
     "unlockHere": "Complete the challenge on this page (T) to unlock the projects.",
     "unlockAt": "The next project unlocks when you complete the challenge on: {level}",
+    "relatedLocked": "LOCKED — complete the challenge on: {level}",
+    "homeLevel": "Home page",
     "eggCheck": "E: check",
     "lockedShort": "LOCKED",
     "reward": "+{coins} coins for the garage.",
     "unlocked": "Unlocked: {level}.",
     "carHint": "E: get in",
-    "carStart": "SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps + stars · R restart · E get out · H help",
+    "carStart": "SPACE / ↑ jump · ↓ slam down under drones · ramps = big jumps + stars · R restart · E get out · H help · P / ESC leave the game",
     "carOver": "CRASH! Score: {score} · SPACE again · E get out",
     "score": "score",
     "garage": "GARAGE",
@@ -206,7 +210,10 @@
     "pickHintTouch": "Tap a character · ✕ closes",
     "close": "Close",
     "rotate": "Turn your phone sideways for the best view",
-    "fullscreen": "FULL SCREEN"
+    "fullscreen": "FULL SCREEN",
+    "challengeStartTouch": "CHALLENGE! Collect every coin. The timer starts when you move. R restart · T give up · X leave the game.",
+    "hintChallenge": "T: give up · R: restart · P: leave",
+    "challengeGivenUp": "Challenge given up — free mode. T starts it again."
   },
   "errors": {
     "load": "Couldn't load the data files. If you opened index.html straight from disk, run a local server instead: python -m http.server and open http://localhost:8000"
@@ -234,6 +241,7 @@
     "you": "me",
     "play": "Play in browser",
     "playStart": "Start the game",
+    "playBlocked": "The page is a game right now — leave the play mode (P) to play this one.",
     "playNote": "The game loads only after you click — it may take a moment.",
     "fullscreen": "Fullscreen",
     "newTab": "Open in a new tab",

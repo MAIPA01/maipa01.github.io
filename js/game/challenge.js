@@ -21,6 +21,12 @@ export function installChallenge(G) {
   };
   /** true while the "GG" celebration is running (challenge done, coins still on screen) */
   G.challengeWon = () => G.mode === 'challenge' && run.done;
+  /** T during a challenge: give it up, stay where you are in the free mode */
+  G.giveUpChallenge = () => {
+    endChallenge();
+    G.showToast(G.text('challengeGivenUp'), 3);
+    G.blip(330, 0.12, 'square', 2);
+  };
   /** R after winning: no restart — end the challenge and go to the top */
   G.finishWonChallenge = () => { if (G.challengeWon()) endChallenge(); };
 

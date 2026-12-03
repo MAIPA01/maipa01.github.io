@@ -38,10 +38,14 @@ body.game-car .game-touch [data-k="act"] .key-icon { width: 28px; height: 28px; 
 .game-touch button.quit { position: fixed; top: calc(var(--g-top) + 52px); right: max(14px, env(safe-area-inset-right)); width: 44px; height: 44px; color: #fff; background: var(--red); border: 3px solid #fff; box-shadow: 0 0 0 2px #111; }
 .game-touch button.quit .key-icon { width: 26px; height: 26px; }
 body.play-mode .game-touch.enabled { display: flex; }
-body.play-mode .play-label::after { content: " ■"; }
+/* PLAY buttons: "Leave" while playing; the P key next to the label (not on touch screens) */
+.play-label-stop, body.play-mode .play-label { display: none; }
+body.play-mode .play-label-stop { display: inline; }
+.key-hint { display: inline-block; margin-left: 8px; padding: 2px 5px 1px; font: inherit; font-size: .85em; line-height: 1.3; color: currentColor; border: 2px solid currentColor; border-radius: 3px; opacity: .85; }
+@media (hover: none), (pointer: coarse) { .key-hint { display: none; } }
 body.play-mode .scroll-hint { display: none; }
 body.play-mode { overscroll-behavior: none; touch-action: none; }
-body.play-mode .reveal { opacity: 1; transform: none; }
+body.play-mode .reveal { opacity: 1; transform: none; transition: none; }   /* no sliding platforms in the play mode */
 /* the page is a level: no image viewer, no videos (js/core/media.js → inPlayMode) */
 body.play-mode :is(.pp-gallery-item, .pp-gallery-item img, .character-img, [data-video], .pp-video-start) { cursor: default; }
 .game-picker { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(0,0,0,.72); }
@@ -68,7 +72,10 @@ body.play-mode :is(.pp-gallery-item, .pp-gallery-item img, .character-img, [data
 .game-locked::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M4 1h4v1H4zM3 2h1v3H3zM8 2h1v3H8zM2 5h8v6H2z'/%3E%3Cpath fill='%23d11717' d='M5 7h2v2H5z'/%3E%3C/svg%3E"); }
 .game-done::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M9 3h1v1H9zM8 4h1v1H8zM7 5h1v1H7zM6 6h1v1H6zM5 7h1v1H5zM4 8h1v1H4zM3 7h1v1H3zM2 6h1v1H2z'/%3E%3C/svg%3E"); }
 /* play mode: locked projects are hidden until their level opens; a card says how to unlock the next one */
-body.play-mode .game-locked { display: none !important; }
+body.play-mode :is(.project-card, .model-tile).game-locked { display: none !important; }
+body.play-mode .pp-related-card.game-locked { cursor: not-allowed; flex-wrap: wrap; border-style: dashed; }
+body.play-mode .pp-related-card.game-locked > :not(.game-lock-note) { filter: grayscale(.9); opacity: .7; }
+.game-lock-note { flex-basis: 100%; padding-top: 8px; border-top: 1px dashed var(--border); font-family: var(--font-pixel); font-size: 8px; line-height: 1.8; color: var(--red); }
 .game-lock-card { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 180px; padding: 24px; text-align: center; font-family: var(--font-pixel); font-size: 10px; line-height: 1.8; color: #bbb; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px), #111; border: 3px dashed #555; }
 .game-lock-card strong { font-size: 12px; color: #ffd34d; }
 .game-lock-card strong::before { content: ""; display: block; width: 36px; height: 36px; margin: 0 auto 10px; image-rendering: pixelated; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd34d' d='M4 1h4v1H4zM3 2h1v3H3zM8 2h1v3H8zM2 5h8v6H2z'/%3E%3Cpath fill='%23111' d='M5 7h2v2H5z'/%3E%3C/svg%3E") center / contain no-repeat; }

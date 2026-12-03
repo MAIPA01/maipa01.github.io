@@ -37,7 +37,10 @@ export function installInput(G) {
         else { G.spawn({ top: true }); G.showToast(G.T().toTop, 1.5); }
         break;
       case 'next': G.nextLevel(); break;
-      case 'challenge': G.finishWonChallenge(); G.startChallenge(G.mode === 'challenge'); break;
+      case 'challenge':   // T: start — during a challenge: stop it and stay in the free mode (like E in the car)
+        if (G.mode === 'challenge' && !G.challengeWon()) G.giveUpChallenge();
+        else { G.finishWonChallenge(); G.startChallenge(); }
+        break;
       case 'garage': G.openGarage(); break;
       default:
     }

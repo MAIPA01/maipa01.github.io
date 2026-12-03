@@ -12,7 +12,8 @@ export function installPhysics(G) {
     for (const q of G.platforms) {
       if (ignoreY !== null && Math.abs(q.y - ignoreY) <= 3) continue;   // dropping through (every platform at that height)
       if (b.x + b.w <= q.x + 2 || b.x >= q.x + q.w - 2) continue;
-      if (prevBottom <= q.y + 1 && bottom >= q.y && (!hit || q.y < hit.y)) hit = q;
+      // a platform that moved up since the last scan (page still settling) still catches a body that was above it
+      if (prevBottom <= Math.max(q.y, q.py ?? q.y) + 1 && bottom >= q.y && (!hit || q.y < hit.y)) hit = q;
     }
     if (hit) { b.y = hit.y - b.h; b.vy = 0; b.ground = hit.el; }
     return hit;

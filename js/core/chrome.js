@@ -35,7 +35,7 @@ export function renderChrome(page) {
           <ul class="lang-menu" hidden></ul>
         </div>
         <button class="btn-pixel play-toggle" type="button" data-i18n-attr="title:nav.playTitle" title="Play this page (P)">
-          <span class="mini-sprite" aria-hidden="true"></span><span class="play-label" data-i18n="nav.play">Play</span>
+          <span class="mini-sprite" aria-hidden="true"></span><span class="play-label" data-i18n="nav.play">Play</span><span class="play-label-stop" data-i18n="nav.playStop">Leave</span><kbd class="key-hint" aria-hidden="true">P</kbd>
         </button>
       </div>
     </nav>`;

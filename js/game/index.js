@@ -58,8 +58,8 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     G.ui.playNodes.forEach((n) => { n.hidden = false; });
     G.resizeCanvas(); G.scanPlatforms();
     if (!G.look) await G.setCharacter(G.charId, { save: false });
-    G.spawn({ top: resumed && !session.get('maipa-spawn') });
-    G.applyLocks();
+    G.applyLocks(); G.scanPlatforms();      // locks change the layout (hidden cards, notes) — before placing the player
+    G.spawn({ top: resumed && !session.get('maipa-spawn'), entry: resumed });
     G.updateHud(true);
     G.showToast(G.text('start'), 8);
     G.blip(440, 0.1, 'square', 2);
@@ -96,7 +96,9 @@ export async function createPlayMode(cfg = {}, opts = {}) {
   /* ---------- main loop ---------- */
   function loop(now) {
     if (!G.active) return;
-    const dt = Math.min((now - last) / 1000, 1 / 30);
+    // the rAF time can be a bit EARLIER than performance.now() taken at start → never a negative step
+    // (it used to throw the player up on entering a page)
+    const dt = Math.max(0, Math.min((now - last) / 1000, 1 / 30));
     last = now; G.t += dt; G.frame++;
     if (G.frame % 20 === 0) G.scanPlatforms();
     G.tickToast(dt);                       // messages disappear even while a menu is open

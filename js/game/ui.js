@@ -89,7 +89,7 @@ export function installUI(G) {
   G.toggleHelp = () => {
     if (helpOpen && !ui.toast.classList.contains('hide')) { G.hideToast(); return; }
     const tx = G.T();
-    const text = G.mode === 'car' ? G.text('carStart') : G.text('start');
+    const text = G.text(G.mode === 'car' ? 'carStart' : G.mode === 'challenge' ? 'challengeStart' : 'start');
     G.showToast(text, 12);
     helpOpen = true;
   };

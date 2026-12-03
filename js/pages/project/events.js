@@ -15,7 +15,8 @@ export function initEvents(getProject) {
       navigator.clipboard?.writeText(copy.dataset.copy).then(done, () => window.getSelection()?.selectAllChildren(copy.previousElementSibling));
       return;
     }
-    // web build: load only on click
+    // web build: load only on click — and not in the play mode (the page itself is the game then)
+    if (inPlayMode() && e.target.closest('.pp-play-start, .pp-fullscreen, .pp-newtab')) { e.preventDefault(); return; }
     const start = e.target.closest('.pp-play-start');
     if (start) {
       startWebBuild(start.closest('.pp-play-frame'), tr(getProject()?.title));

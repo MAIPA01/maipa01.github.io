@@ -110,6 +110,7 @@
         }
       }
     },
+    "spawnAt": {"type": "object", "description": "Gdzie ląduje postać po wejściu na stronę danego rodzaju: selektor CSS albo lista (pierwszy istniejący), np. project: blok „O projekcie”, a jak go nie ma — pierwszy blok.", "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}, "propertyNames": {"enum": ["home", "project", "team", "notfound", "finale"]}},
     "platforms": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, których górne krawędzie są platformami."},
     "coinsOn": {"type": "array", "items": {"type": "string"}, "description": "Selektory CSS elementów, nad którymi pojawiają się monety w wyzwaniu."},
     "interact": {

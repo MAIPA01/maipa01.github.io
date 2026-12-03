@@ -266,14 +266,19 @@ Strona jest poziomem: górne krawędzie elementów to platformy, a **boki strony
 | E | użyj: otwórz projekt / zespół, wróć, wybierz postać, kliknij link |
 | F | machnij |
 | C | wybór postaci |
-| **T** | **wyzwanie** na tej stronie |
+| **T** | **wyzwanie** na tej stronie; w trakcie wyzwania **T przerywa je** (zostajesz w trybie swobodnym, jak E przy wysiadaniu z auta) |
 | **G** | **garaż** (tuning auta za monety) |
 | R | bez wyzwania (i po wygranym wyzwaniu): na górę strony · w trakcie wyzwania: od nowa · w grze autem: od nowa |
 | **N** | **następny poziom** (gdy ten jest ukończony) — od razu, bez startu wyzwania |
-| **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
-| Esc | zamyka garaż / wybór postaci, poza tym wyjście z trybu gry |
+| **H** | **pomoc**: sterowanie dla tego, co teraz robisz (chodzenie, wyzwanie albo auto); H jeszcze raz chowa. Na telefonie przycisk **?** |
+| Esc | zamyka garaż / wybór postaci / okienko „Poziom ukończony”, poza tym wyjście z trybu gry |
+| **P** | **start i wyjście z trybu gry** (przyciski GRAJ mają obok literę **P**, a w trybie gry zmieniają się na „Wyjdź”) |
 
-**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma. W trybie gry nie otwierają się obrazki (galerie, postacie) ani filmy.
+**Tryb swobodny** (po P): chodzisz po stronie, monet nie ma. W trybie gry nie otwierają się obrazki (galerie, postacie), filmy
+ani gry przeglądarkowe (zamiast przycisku jest informacja „wyjdź z trybu gry (P)”). Po wejściu na stronę projektu postać ląduje
+na bloku „O projekcie” (`spawnAt` w `data/game.json`; gdy go nie ma — na pierwszym bloku). Filtry projektów liczą w trybie gry
+tylko odblokowane projekty, a puste filtry znikają. „Powiązane projekty” zostają widoczne, ale zablokowany ma kłódkę i dopisek,
+które wyzwanie go odblokuje. Strona główna jako poziom nazywa się „Strona główna” (`game.homeLevel`).
 Komunikaty i pomoc (H / ?) pokazują się u góry, pod paskiem statusu.
 
 **Wyzwanie (T):** teleport na górę strony, pojawiają się monety, czas rusza przy pierwszym ruchu. Zbierz wszystkie →

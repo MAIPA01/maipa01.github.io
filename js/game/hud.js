@@ -22,7 +22,8 @@ export function installHud(G) {
         const total = G.coins.filter((c) => c.alive || c.taken).length, got = G.coins.filter((c) => c.taken).length;
         const best = store.get(`maipa-best:${G.pageKey}`);
         hud.innerHTML = `<span class="coin-icon"></span><span class="hud-count">${got}/${total}</span><span class="hud-sep"></span>
-          <span class="hud-time"></span>${best ? `<span class="hud-best">${escapeHTML(tx.best)} ${fmtTime(best)}</span>` : ''}`;
+          <span class="hud-time"></span>${best ? `<span class="hud-best">${escapeHTML(tx.best)} ${fmtTime(best)}</span>` : ''}
+          <span class="hud-sep"></span><span class="hud-hint">${G.keysHTML(tx.hintChallenge)}</span>`;
       }
       const time = hud.querySelector('.hud-time');
       if (time) time.textContent = `${tx.time} ${fmtTime(G.run.time)}`;

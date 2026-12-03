@@ -8,12 +8,16 @@ import { clamp, session } from './util.js';
 export function installPlayer(G) {
   const { phys, input, player: p, S } = G;
 
-  /** puts the player at the top of the page, or above the card we came from */
-  G.spawn = ({ top = false } = {}) => {
+  /** puts the player at the top of the page, or above the card we came from;
+      entry = just came to this page: land on its "spawnAt" block (project pages: "About the project") */
+  G.spawn = ({ top = false, entry = false } = {}) => {
     const navH = document.querySelector('.site-nav')?.offsetHeight || 0;
     const sp = session.get('maipa-spawn');
     let target = null;
     if (!top && sp && sp.page === G.pageKey) { target = document.querySelector(sp.sel); session.remove('maipa-spawn'); }
+    if (!target && entry && scrollY < 60) {   // the first selector from "spawnAt" that exists on this page
+      target = [G.cfg.spawnAt?.[String(G.pageKey).split(':')[0]] || []].flat().map((s) => document.querySelector(s)).find(Boolean) || null;
+    }
     const r = target && G.rectOf(target);
     if (r) {
       window.scrollTo({ top: Math.max(0, r.y - innerHeight * 0.45), behavior: 'instant' });
