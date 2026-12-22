@@ -7,16 +7,18 @@
    available: characters (C) and car parts in the garage (free).
    action "car-game" also starts the secret car game (every time),
    action "dance" makes the character dance (dance.js; E again stops it).
+   Instead of "at" an egg can have "buy": "<car part id>" — it is found by
+   buying that part in the garage (e.g. the pink car → Zuzia Bubu).
    ========================================================= */
 import { fill, overlaps } from './util.js';
 import { isEggFound, markEggFound } from '../core/levels.js';
 
 export function installEggs(G) {
   const { player } = G;
-  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && e.at);   // all of them (counter, car)
+  G.eggs = () => (G.cfg.easterEggs || []).filter((e) => e && !e.hidden && (e.at || e.buy));   // all of them (counter, car)
   const [pageType, pageId] = String(G.pageKey).split(':');
-  const onThisPage = (e) => !e.page || (e.page === pageType && (!e.pageId || e.pageId === pageId));
-  G.pageEggs = () => G.eggs().filter(onThisPage);
+  const onThisPage = (e) => e.at && (!e.page || (e.page === pageType && (!e.pageId || e.pageId === pageId)));
+  G.pageEggs = () => G.eggs().filter(onThisPage);   // the ones placed on this page
   G.eggFound = (id) => isEggFound(id);
   G.eggCount = () => {
     const list = G.eggs();
@@ -60,19 +62,30 @@ export function installEggs(G) {
     return best;
   };
 
+  /** eggs found by buying a car part ("buy"): after a purchase and when the game starts (bought before the egg existed) */
+  G.checkBuyEggs = () => {
+    const { owned } = G.progress();
+    for (const egg of G.eggs()) {
+      if (egg.buy && !G.eggFound(egg.id) && owned.some((id) => id.split(':')[1] === egg.buy)) celebrate(egg, markEggFound(egg.id));
+    }
+  };
+
+  function celebrate(egg, first) {
+    if (!first) return;
+    const tx = G.T(), c = G.eggCount();
+    const name = G.tr(egg.name) || egg.id;
+    if (egg.action !== 'car-game') G.showToast([fill(tx.eggFound, { count: c.found, total: c.total, name }), G.tr(egg.message)].filter(Boolean).join('  '), 7);
+    for (let i = 0; i < 5; i++) setTimeout(() => { G.burst(player.x + player.w / 2, player.y, 14, ['#ffd34d', '#d11717', '#ffffff', '#2f9e44'][i % 4]); G.blip(660 + i * 120, 0.08); }, i * 120);
+    player.emote = 2.5;
+    G.onEggFound?.(egg);
+    G.updateHud(true);
+  }
+
   /** E on an egg */
   G.useEgg = (egg) => {
     const tx = G.T();
     const first = markEggFound(egg.id);
-    if (first) {
-      const c = G.eggCount();
-      const name = G.tr(egg.name) || egg.id;
-      if (egg.action !== 'car-game') G.showToast([fill(tx.eggFound, { count: c.found, total: c.total, name }), G.tr(egg.message)].filter(Boolean).join('  '), 7);
-      for (let i = 0; i < 5; i++) setTimeout(() => { G.burst(player.x + player.w / 2, player.y, 14, ['#ffd34d', '#d11717', '#ffffff', '#2f9e44'][i % 4]); G.blip(660 + i * 120, 0.08); }, i * 120);
-      player.emote = 2.5;
-      G.onEggFound?.(egg);
-      G.updateHud(true);
-    }
+    celebrate(egg, first);
     if (egg.action === 'car-game') { G.startCarGame({ first }); return; }
     if (egg.action === 'dance') { if (player.dance && !first) G.stopDance(); else G.startDance(); return; }
     if (!first) {

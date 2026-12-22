@@ -18,3 +18,14 @@
 .tp-roles a:hover { color: var(--red); }
 .tp-roles span { color: var(--text-muted); font-size: 13px; }
 .tp-projects .pp-block-title { margin-top: 10px; }
+/* previous names / logos (teams.json → history), oldest first, the current one last */
+.tp-history { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.tp-history-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--surface-2); border-left: 3px solid var(--border); }
+.tp-history-item.now { border-left-color: var(--red); }
+.tp-history-logo { width: 64px; height: 64px; flex: none; object-fit: contain; }
+.tp-history-logo.team-logo-ph { display: grid; place-items: center; font-family: var(--font-pixel); font-size: 14px; color: var(--text-strong); background: var(--surface); border: 2px solid var(--border); }
+.tp-history-item h3 { font-size: 17px; color: var(--text-strong); }
+.tp-history-when { font-family: var(--font-pixel); font-size: 10px; color: var(--red); margin-top: 4px; }
+.tp-history-note, .tp-history-projects { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+.tp-history-projects a { color: var(--text-strong); }
+.tp-history-projects a:hover { color: var(--red); }

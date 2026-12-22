@@ -27,6 +27,23 @@
           "description": {"$ref": "common.schema.json#/definitions/markdown"},
           "members": {"type": "array", "items": {"type": "string"}, "description": "Id osób z data/people.json (kolejność = kolejność na stronie)."},
           "links": {"type": "array", "items": {"$ref": "common.schema.json#/definitions/link"}},
+          "history": {
+            "type": "array",
+            "description": "Poprzednie nazwy / logo zespołu (od najstarszej). Strona zespołu pokazuje je w sekcji „Poprzednie nazwy i logo” razem z projektami, które były pod nimi wydane (projekt z tą samą nazwą albo logo w \"team\").",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"$ref": "common.schema.json#/definitions/text"},
+                "logo": {"$ref": "common.schema.json#/definitions/image", "description": "Ówczesne logo (puste = znak z inicjałami)."},
+                "from": {"type": "string", "description": "Od kiedy, np. 2017 albo 2017-05. Puste = rok najstarszego projektu z tą nazwą / logo."},
+                "to": {"type": "string", "description": "Do kiedy. Puste = rok najnowszego projektu z tą nazwą / logo."},
+                "note": {"$ref": "common.schema.json#/definitions/text", "description": "Krótki dopisek, np. skąd zmiana nazwy."}
+              },
+              "defaultSnippets": [{"body": {"name": "$1", "logo": "images/teams/$2", "from": "$3", "to": "$4"}}]
+            }
+          },
           "hidden": {"$ref": "common.schema.json#/definitions/hidden"}
         }
       }

@@ -32,7 +32,7 @@ people = {p['id'] for p in data['people']['people']}
 teams = {t['id']: t for t in data['teams']['teams']}
 projects = {p['id'] for p in data['projects']['projects']}
 for t in teams.values():
-    for img in (t.get('logo'), t.get('banner')): missing(img, f'teams: {t["id"]}')
+    for img in (t.get('logo'), t.get('banner'), *(h.get('logo') for h in t.get('history', []))): missing(img, f'teams: {t["id"]}')
     for m in t.get('members', []):
         if m not in people: err(f'teams: {t["id"]} → unknown person "{m}"')
 for p in data['projects']['projects']:
@@ -71,7 +71,10 @@ for c in chars:
 if game.get('defaultCharacter') and game['defaultCharacter'] not in {c['id'] for c in chars}:
     err(f'game: defaultCharacter "{game["defaultCharacter"]}" is not in "characters"')
 for e in game.get('easterEggs', []):
-    if not e.get('at'): print(f'warn: game: easter egg {e["id"]} has no "at" yet (not counted, cannot be found)')
+    if not e.get('at') and not e.get('buy'): print(f'warn: game: easter egg {e["id"]} has no "at" / "buy" yet (not counted, cannot be found)')
+    if e.get('buy') and e['buy'] not in {it['id'] for k in ('bodies', 'wheels', 'upgrades') for it in car.get(k, [])}:
+        err(f'game: easter egg {e["id"]} → "buy": unknown car part "{e["buy"]}"')
+    if e.get('buy') and e.get('at'): err(f'game: easter egg {e["id"]} → use "at" or "buy", not both')
     if e.get('pageId') and e.get('page') not in ('project', 'team'): err(f'game: easter egg {e["id"]} → "pageId" needs "page": "project" or "team"')
     known = projects if e.get('page') == 'project' else teams
     if e.get('pageId') and e.get('page') in ('project', 'team') and e['pageId'] not in known: err(f'game: easter egg {e["id"]} → unknown {e["page"]} "{e["pageId"]}"')

@@ -280,7 +280,10 @@
     "projects": "Projekty",
     "counts": "członkowie: {members} · projekty: {projects}",
     "notFound": "Nie znaleziono zespołu",
-    "notFoundText": "Nie ma zespołu o takim identyfikatorze. Sprawdź link albo wróć do projektów."
+    "notFoundText": "Nie ma zespołu o takim identyfikatorze. Sprawdź link albo wróć do projektów.",
+    "history": "Poprzednie nazwy i logo",
+    "historyProjects": "Wydane pod tą nazwą:",
+    "historyNow": "obecnie"
   },
   "finale": {
     "link": "Portfolio ukończone!",

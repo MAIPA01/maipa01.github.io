@@ -31,6 +31,15 @@ function render() {
     return { person, roles };
   });
 
+  // previous names / logos: from "history", with the projects released under them (same name or logo in the project's "team")
+  const history = (team.history || []).map((h) => {
+    const under = projects.filter((p) => (p.team.name && tr(p.team.name) === tr(h.name)) || (h.logo && p.team.logo === h.logo));
+    const years = under.map((p) => +p.year).filter(Boolean);
+    const from = h.from || (years.length ? String(Math.min(...years)) : '');
+    const to = h.to || (years.length ? String(Math.max(...years)) : '');
+    return { ...h, under, when: from && to && from !== to ? `${from} – ${to}` : from || to };
+  });
+
   main.innerHTML = `${heroHTML({
     cls: ' tp-hero', banner: team.banner, back: ['index.html#projects', t('project.back')], media: teamLogoHTML(team, 'pp-icon tp-logo'),
     badges: `<span class="badge">${icon('users')}${esc(t('team.label'))}</span>
@@ -51,6 +60,24 @@ function render() {
             ${roles.length ? `<ul class="tp-roles">${roles.map((r) => `<li><a href="project.html?id=${esc(r.project.id)}">${txt(r.project.title)}</a><span>${txt(r.role)}</span></li>`).join('')}</ul>` : ''}
           </article>`).join('')}</div>
       </section>
+      ${history.length ? `<section class="pp-block reveal">
+        <h2 class="pp-block-title">${esc(t('team.history'))}</h2>
+        <div class="tp-history">${history.map((h) => `
+          <article class="tp-history-item">
+            ${teamLogoHTML({ ...team, name: h.name }, 'tp-history-logo', h.logo)}
+            <div>
+              <h3>${txt(h.name)}</h3>
+              ${h.when ? `<p class="tp-history-when">${esc(h.when)}</p>` : ''}
+              ${h.note ? `<p class="tp-history-note">${txt(h.note)}</p>` : ''}
+              ${h.under.length ? `<p class="tp-history-projects">${esc(t('team.historyProjects'))} ${h.under.map((p) => `<a href="project.html?id=${esc(p.id)}">${txt(p.title)}</a>`).join(', ')}</p>` : ''}
+            </div>
+          </article>`).join('')}
+          <article class="tp-history-item now">
+            ${teamLogoHTML(team, 'tp-history-logo')}
+            <div><h3>${esc(name)}</h3><p class="tp-history-when">${esc(t('team.historyNow'))}</p></div>
+          </article>
+        </div>
+      </section>` : ''}
       <section class="tp-projects reveal">
         <h2 class="pp-block-title">${esc(t('team.projects'))}</h2>
         <div class="projects-grid">${projects.map((p) => projectCardHTML(p, { reveal: false })).join('')}</div>

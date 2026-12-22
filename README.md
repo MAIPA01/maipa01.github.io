@@ -145,7 +145,10 @@ Wyłączysz to `"captureKeys": false`.
 
 ## Zespoły i osoby
 - `data/people.json` — każda osoba raz: `id`, `name`, `links`, opcjonalnie `avatar`, `title`, `"me": true`.
-- `data/teams.json` — `id`, `name`, `logo` (puste = pikselowy znak z inicjałami), `banner`, `summary`, `description`, `members` (id osób), `links`.
+- `data/teams.json` — `id`, `name`, `logo` (puste = pikselowy znak z inicjałami), `banner`, `summary`, `description`, `members` (id osób), `links`,
+  `history` — poprzednie nazwy i logo (od najstarszej): `{ "name", "logo", "from", "to", "note" }`. Na stronie zespołu jest z nich sekcja
+  „Poprzednie nazwy i logo” z projektami wydanymi pod daną nazwą (projekty, które w `"team"` mają tę nazwę albo to logo).
+  Bez `from` / `to` lata biorą się z tych projektów.
 - W projekcie podajesz tylko `team.id` i role osób w tym projekcie. Strona zespołu (`team.html?id=…`) sama zbiera
   wszystkie jego projekty i role każdej osoby we wszystkich projektach.
 
@@ -304,6 +307,7 @@ zwykły odwiedzający zawsze ma dostęp do wszystkiego. Strony zespołów i 404 
   "clue": {...} }     // podpowiedź, GDZIE szukać — przy zablokowanej postaci (C) i zablokowanych częściach w garażu
 { "id": "car", "at": ".band-1", "action": "car-game" }   // ten startuje grę autem (za każdym razem)
 { "id": "folk-dance", ..., "action": "dance" }            // postać tańczy (za każdym razem; ruch albo E przerywa)
+{ "id": "zuzia-bubu", "buy": "pink-bubu-rover", ... }     // bez "at": znajduje się przez KUPIENIE tej części auta w garażu
 { "id": "red-wizard", "page": "project", "pageId": "the-wizards", "at": ".pp-icon", ... }   // tylko na project.html?id=the-wizards
 ```
 `page` = rodzaj strony: `home`, `project`, `team`, `notfound`, `finale`; `pageId` = id projektu / zespołu (przy `project` / `team`).

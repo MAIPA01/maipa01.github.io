@@ -280,7 +280,10 @@
     "projects": "Projects",
     "counts": "{members} members · {projects} projects",
     "notFound": "Team not found",
-    "notFoundText": "There is no team with this id. Check the link or go back to the projects."
+    "notFoundText": "There is no team with this id. Check the link or go back to the projects.",
+    "history": "Previous names and logos",
+    "historyProjects": "Released under this name:",
+    "historyNow": "now"
   },
   "finale": {
     "link": "Portfolio completed!",

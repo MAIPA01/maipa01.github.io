@@ -62,6 +62,7 @@ export async function createPlayMode(cfg = {}, opts = {}) {
     G.spawn({ top: resumed && !session.get('maipa-spawn'), entry: true });
     G.updateHud(true);
     G.showToast(G.text('start'), 8);
+    setTimeout(() => { if (G.active) G.checkBuyEggs(); }, 1500);   // bought before the egg existed → found now
     G.blip(440, 0.1, 'square', 2);
     last = performance.now();
     raf = requestAnimationFrame(loop);
