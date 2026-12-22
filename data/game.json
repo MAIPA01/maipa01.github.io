@@ -192,6 +192,18 @@
         "en": "Red wizard joins the game (C) — and his dragon waits in the garage, free!",
         "pl": "Czerwony czarownik dołącza do gry (C) — a jego smok czeka w garażu, za darmo!"
       }
+    },
+    {
+      "id": "zuzia-bubu",
+      "name": "Zuzia Bubu",
+      "clue": {
+        "en": "Rumour has it someone is hiding in a pink car.",
+        "pl": "Podobno ktoś się chowa w różowym aucie."
+      },
+      "message": {
+        "en": "Zuzia joins the game (C).",
+        "pl": "Zuzia dołącza do gry (C)."
+      }
     }
   ],
   "platforms": [
