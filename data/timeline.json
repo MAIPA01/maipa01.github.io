@@ -83,6 +83,23 @@
       }
     },
     {
+      "start": "2022-10",
+      "end": "2026-09",
+      "title": {
+        "en": "Member",
+        "pl": "Członek"
+      },
+      "place": "Digital Night Studio",
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
+      },
+      "description": {
+        "en": "Game design and presentation.",
+        "pl": "Projektowanie gier i ich prezentacja."
+      }
+    },
+    {
       "start": "2024-10",
       "end": "2025-02",
       "title": {
@@ -97,6 +114,18 @@
       "description": {
         "en": "Programming a character on Tibia engine.",
         "pl": "Programowanie postaci na silniku Tibii."
+      }
+    },
+    {
+      "start": "2026-11",
+      "title": {
+        "en": "Programmer",
+        "pl": "Programista"
+      },
+      "place": "AGAT IT S.A.",
+      "location": {
+        "en": "Lodz, Poland",
+        "pl": "Łódź, Polska"
       }
     }
   ]

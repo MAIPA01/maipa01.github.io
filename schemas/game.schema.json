@@ -89,10 +89,12 @@
       "description": "Sekretne miejsca: stań tam i wciśnij E. Licznik znalezionych jest w HUD i na stronie finału.",
       "items": {
         "type": "object",
-        "required": ["id", "at"],
+        "required": ["id"],
+        "anyOf": [{"required": ["at"]}, {"required": ["buy"]}],
         "additionalProperties": false,
         "properties": {
           "id": {"type": "string", "description": "Id (postacie i części auta odwołują się do niego polem \"unlock\")."},
+          "buy": {"type": "string", "description": "Zamiast \"at\": jajko znajduje się przez kupienie w garażu części auta o tym id (np. pink-bubu-rover)."},
           "name": {"$ref": "common.schema.json#/definitions/text"},
           "at": {"type": "string", "description": "Selektor CSS miejsca (postać musi na nim stać albo je dotykać). Pusty = jajko jeszcze nie działa i nie jest liczone."},
           "page": {"type": "string", "enum": ["home", "project", "team", "notfound", "finale"], "description": "Na jakiej stronie jest jajko (brak = na każdej, na której istnieje \"at\")."},

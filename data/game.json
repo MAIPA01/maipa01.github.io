@@ -38,6 +38,12 @@
       },
       "sprite": "assets/game/characters/red-wizard/red-wizard.png",
       "unlock": "red-wizard"
+    },
+    {
+      "id": "zuzia-bubu",
+      "name": "Zuzia Bubu",
+      "sprite": "assets/game/characters/zuzia-bubu/zuzia-bubu.png",
+      "unlock": "zuzia-bubu"
     }
   ],
   "player": {
@@ -191,6 +197,19 @@
       "message": {
         "en": "Red wizard joins the game (C) — and his dragon waits in the garage, free!",
         "pl": "Czerwony czarownik dołącza do gry (C) — a jego smok czeka w garażu, za darmo!"
+      }
+    },
+    {
+      "id": "zuzia-bubu",
+      "name": "Zuzia Bubu",
+      "buy": "pink-bubu-rover",
+      "clue": {
+        "en": "Rumour has it someone is hiding in a pink car.",
+        "pl": "Podobno ktoś się chowa w różowym aucie."
+      },
+      "message": {
+        "en": "Zuzia joins the game (C).",
+        "pl": "Zuzia dołącza do gry (C)."
       }
     }
   ],

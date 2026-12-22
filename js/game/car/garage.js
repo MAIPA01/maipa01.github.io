@@ -99,6 +99,7 @@ export function installGarage(G) {
     G.saveProgress(p);
     render();
     G.updateHud(true);
+    G.checkBuyEggs();   // e.g. the pink car brings Zuzia Bubu
   }
 
   G.garageKey = (k) => {
